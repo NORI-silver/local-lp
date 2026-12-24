@@ -3,23 +3,14 @@
 import sys,datetime
 sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 HERE=__import__('os').path.dirname(__import__('os').path.abspath(__file__));OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/sakura-out'
+from theme import LOCAL_HEAD,LOCAL_CSS
 FIRST='2026-12-24'      # CHECKED にない話題の確認日
 UPDATED='2026-12-24'    # トップに出る「最後に確かめた日」
 CHECKED={}              # 例: {'nenmatsu-gomi':'2026-12-31'}
 def jd(s):
     d=datetime.date.fromisoformat(s);return f"{d.year}年{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）"
 import json,html,os,shutil,re
-CSS='''*{box-sizing:border-box}html{color-scheme:only light;background:#fff}body{margin:0;color:#1d2326;background:#fff;font:400 17px/1.9 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif}
-:lang(en) body,body:lang(en){font-family:Inter,system-ui,sans-serif;line-height:1.7}
-a{color:var(--ac)}.w{max-width:760px;margin:0 auto;padding:0 20px}header{border-bottom:1px solid #dfe4e4}header .w{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-top:12px;padding-bottom:12px}
-header a{color:inherit;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}header .b{font-weight:700;font-size:18px;margin-right:auto}
-h1{font-size:clamp(27px,6.4vw,40px);line-height:1.4;margin:36px 0 14px;text-wrap:balance;word-break:auto-phrase}h2{font-size:23px;line-height:1.5;margin:48px 0 12px;text-wrap:balance;word-break:auto-phrase}h3{font-size:18px;margin:26px 0 4px}p{margin:0 0 16px}
-ul,ol{padding-left:1.4em;margin:0 0 18px}li{margin:6px 0}.t{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid #dfe4e4}th{font-weight:700}
-.k{border:2px solid var(--ac);padding:18px 20px 4px;margin:24px 0}.k p:first-child{font-weight:700}.n{font-size:15px;color:#59646a}.go{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;margin:4px 0 18px}
-.cards a{display:block;border-top:1px solid #dfe4e4;padding:18px 0;text-decoration:none;color:inherit}.cards a:last-child{border-bottom:1px solid #dfe4e4}.cards b{display:block;font-size:19px;line-height:1.5;color:var(--ac)}
-label.c{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #dfe4e4;cursor:pointer}label.c input{width:22px;height:22px;margin:5px 0 0;accent-color:var(--ac)}button,input[type=date]{font:inherit;min-height:50px;padding:0 20px;border:1px solid var(--ac);background:#fff;color:var(--ac);font-weight:700;border-radius:0}#o{white-space:pre-wrap;background:#f4f7f6;padding:18px 20px;margin:20px 0}
-footer{border-top:1px solid #dfe4e4;margin-top:64px;padding:26px 0 44px;font-size:15px;color:#59646a}:focus-visible{outline:3px solid var(--ac);outline-offset:3px}'''
-def site(out,host,lang,name,ac,nav,foot,pages):
+def site(out,host,lang,name,head,css,nav,foot,pages):
     shutil.rmtree(out,ignore_errors=True);e=html.escape
     for p,t,d,body in pages:
         u=f'https://{host}{p}';h1=re.search(r'<h1>(.*?)</h1>',body)[1]
@@ -32,7 +23,7 @@ def site(out,host,lang,name,ac,nav,foot,pages):
 <meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="{e(name)}"><meta property="og:type" content="{'website' if p=='/' else 'article'}">
 <meta name="google-site-verification" content="MmM3OGz9LIPxBOmE4jR8GdP4vACP_FrchZwBLT3W0sM">
 <script src="/assets/ga.js" defer></script>
-<style>:root{{--ac:{ac}}}{CSS}</style><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head>
+{head}<style>{css}</style><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head>
 <body><header><div class="w"><a class="b" href="/">{name}</a>{''.join(f'<a href="{a}">{b}</a>' for a,b in nav)}</div></header><main class="w">{body}</main><footer><div class="w">{foot}</div></footer></body></html>''')
     open(out+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{host}{p[0]}</loc><lastmod>{UPDATED if p[0]=="/" else CHECKED.get(p[0].strip("/").split("/")[-1],FIRST)}</lastmod></url>' for p in pages)+'</urlset>\n')
     open(out+'/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: https://{host}/sitemap.xml\n');open(out+'/CNAME','w').write(host+'\n');open(out+'/.nojekyll','w').close()
@@ -42,12 +33,12 @@ T=lambda rows:'<div class="t"><table>'+''.join('<tr>'+''.join(f'<{"th" if i==0 o
 L=lambda xs,o='ul':f'<{o}>'+''.join(f'<li>{x}</li>' for x in xs)+f'</{o}>'
 JA='<h2>アクセス解析について</h2><p>サイトをよくするために、Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、道具を使った回数、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：入力した文字や、選んだ項目の中身</li><li><b>使う目的</b>：見られたページや回数を集計し、内容を直すため</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul>'
 EN='<h2>Analytics and cookies</h2><p>We use Google Analytics (Google LLC, USA) to see which pages help readers.</p><ul><li><b>Sent</b>: page address, previous page, how often a tool is used, browser and device type, IP address, and an ID stored in a cookie</li><li><b>Not sent</b>: your ticks and the dates you enter</li><li><b>EU, EEA, UK and Switzerland</b>: analytics cookies are turned off by default</li><li><b>Opt out</b>: use the <a href="https://tools.google.com/dlpage/gaoptout">Google opt-out add-on</a> or block cookies in your browser</li></ul>'
-CSS=CSS+'''
-header .b{font-size:20px}.d{color:#59646a;margin-bottom:22px}.old{border:2px solid #b3261e;padding:12px 16px;margin:0 0 20px}
-fieldset{border:0;padding:0;margin:0 0 10px}legend{font-weight:700;padding:0;margin-bottom:8px}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{cursor:pointer}.ch input{position:absolute;opacity:0}.ch span{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid #9fb0bd;font-size:15px}.ch input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}.ch input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
-.it{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 18px;padding:20px 0;border-top:1px solid #dfe4e4;text-decoration:none;color:inherit}.it:last-child{border-bottom:1px solid #dfe4e4}.it .w1{font-size:15px;font-weight:700;color:var(--ac);line-height:1.6;padding-top:3px}.it b{font-size:20px;line-height:1.5;display:block;text-wrap:balance;word-break:auto-phrase}.it p{margin:4px 0 0;font-size:16px;line-height:1.75}.it:hover b{text-decoration:underline}
-table.num td{font-variant-numeric:tabular-nums}.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 24px;margin:8px 0 22px}.ks div{border-top:2px solid var(--ac);padding:12px 0 16px}.ks b{display:block;white-space:nowrap;font-size:23px;line-height:1.35}.ks span{font-size:15px;line-height:1.6;color:#59646a;display:block}
-.bs{margin:14px 0 8px}.bs div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:5px 0;font-size:16px}.bs i{display:block;height:14px;background:#b8c4cf}.bs .me i{background:var(--ac)}.bs .me{font-weight:700}.bs b{font-weight:inherit;text-align:right;font-variant-numeric:tabular-nums}
+EXTRA='''
+.d{color:var(--sub);margin-bottom:22px}.old{border:2px solid #b3261e;padding:12px 16px;margin:0 0 20px}
+fieldset{border:0;padding:0;margin:0 0 10px}legend{font-weight:700;padding:0;margin-bottom:8px}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{cursor:pointer}.ch input{position:absolute;opacity:0}.ch span{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:2px solid #000;font-size:15px}.ch input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}.ch input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.it{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 18px;padding:20px 0;border-top:2px solid #000;text-decoration:none;color:inherit}.it:last-child{border-bottom:1px solid #dfe4e4}.it .w1{font-size:15px;font-weight:800;color:var(--ac);line-height:1.6;padding-top:3px}.it b{font-weight:800;font-size:21px;line-height:1.5;display:block;text-wrap:balance;word-break:auto-phrase}.it p{margin:4px 0 0;font-size:16px;line-height:1.75}.it:hover b{text-decoration:underline}
+table.num td{font-variant-numeric:tabular-nums}main>.ks{max-width:none}.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 24px;margin:8px 0 22px}.ks div{border-top:2px solid #000;padding:12px 0 16px}.ks b{display:block;white-space:nowrap;font-weight:800;letter-spacing:-.02em;font-size:clamp(23px,6vw,38px);line-height:1.35}.ks span{font-size:15px;line-height:1.6;color:var(--sub);display:block}
+.bs{margin:14px 0 8px}.bs div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:5px 0;font-size:16px}.bs i{display:block;height:22px;background:#c3cbdb}.bs .me i{background:var(--ac)}.bs .me{font-weight:700}.bs b{font-weight:inherit;text-align:right;font-variant-numeric:tabular-nums}
 .pl{border-top:1px solid #dfe4e4;padding:16px 0}.pl:last-of-type{border-bottom:1px solid #dfe4e4}.pl b{display:block;font-size:18px;line-height:1.55}.pl p{margin:4px 0 0;font-size:16px;line-height:1.75}.st{display:inline-block;font-size:14px;font-weight:700;border:1px solid #7d8a93;padding:1px 9px;margin-bottom:6px;color:#48535a}.st.a{background:var(--ac);border-color:var(--ac);color:#fff}.st.b{border-color:var(--ac);color:var(--ac)}
 @media(max-width:520px){.it{grid-template-columns:minmax(0,1fr)}}[hidden]{display:none!important}.when{font-weight:700;color:var(--ac);margin:-4px 0 18px}'''
 U='https://www.city.sakura.lg.jp/'
@@ -118,5 +109,5 @@ for i,u,w,h,s,t,b,o in N:
     P.append((f'/n/{i}/',h+'｜今週の佐倉',s.rstrip('。')+f'。{w}。佐倉市の公式情報をもとに、することを短くまとめました。',f'<h1>{h}</h1><p class="when">{w}</p><p class="old" id="old" hidden>この話題は終わっています。最新の情報は、下のリンク先で確かめてください。</p>{b}<h2>もとの情報</h2><ul>'+''.join(f'<li><a href="{x}">{y}</a></li>' for y,x in o)+f'</ul><p class="n">確認日：{jd(CHECKED.get(i,FIRST))}。変わることがあるので、手続きの前にリンク先を確かめてください。</p><p><a class="go" href="/sakura/">ほかの話題を見る</a></p><script>document.getElementById("old").hidden=new Date(Date.now()+324e5).toISOString().slice(0,10)<="{u}"</script>'))
 P+=city()
 P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。','<h1>このサイトについて</h1>'+T([['項目','内容'],['運営','個人（SHIOKONBU）。<b>市の公式サイトではありません</b>'],['記事の作り方','市や議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['市議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','市や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']])+GA_NOTE))
-site(OUT,'local.shiokonbu.com','ja','まちの今','#1d4e89',[('/','市を選ぶ'),('/about/','このサイトについて')],'<p>市の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>',P)
+site(OUT,'local.shiokonbu.com','ja','まちの今',LOCAL_HEAD,LOCAL_CSS+EXTRA,[('/','市を選ぶ'),('/about/','このサイトについて')],'<p>市の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>',P)
 print(len(P),'ページ')
