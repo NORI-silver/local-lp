@@ -1,4 +1,4 @@
-# 今週の佐倉
+# まちの今
 
 https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` は消さない。
 
