@@ -4,6 +4,7 @@ from art import img,CITY_COLOR
 HOST='local.shiokonbu.com';NAME='まちの今'
 # id: (名前, 説明)。色は style.css の .t-<id>
 THEMES={
+'news':('いま話題','ニュースになっている、まちの問題。決まった事実と、だれかの言い分を分け、いきさつと暮らしへの影響まで書いています。'),
 'zaisei':('財政','市や区の収入、借金、これから足りなくなるお金。家計に置きかえて読めるように書いています。'),
 'shicho':('市長・区長','市長や区長の公約、選挙の日程、公表された動き。良い悪いの判定はしません。'),
 'gikai':('議会','市議会や区議会で決まったこと、意見が分かれたこと。'),
@@ -18,10 +19,11 @@ THEMES={
 }
 # テーマのページと、トップの棚の見出しに使う問い。テーマを足したら、ここにも1行足す
 ASK={
+'news':'いま、ニュースになっている問題は？',
 'zaisei':'まちのお金は足りている？','muda':'むだに使われていない？','shicho':'市長や区長は、何をしている？','gikai':'議会で何が決まった？','katsuyaku':'だれが活躍し、何を指摘された？',
 'kosodate':'子育ての支援は何がある？','kenko':'休日の病院や健診は？','kotsu':'バスや電車はどう変わる？','bosai':'災害への備えは？','kurashi':'ごみ、窓口、手続きは？','sanka':'意見やイベントに参加するには？'}
 # トップに棚を出すテーマ
-SHELVES=['zaisei','muda','kosodate','katsuyaku','sanka']
+SHELVES=['news','zaisei','muda','kosodate','katsuyaku','sanka']
 def table(rows,c=''):return f'<div class="t"><table class="{c}">'+''.join('<tr>'+''.join(f'<{"th" if i==0 or j==0 else "td"}>{x}</{"th" if i==0 or j==0 else "td"}>' for j,x in enumerate(r))+'</tr>' for i,r in enumerate(rows))+'</table></div>'
 def bars(rows,me,unit,mx=None):
     m=mx or max(v for _,v,*_ in rows)
