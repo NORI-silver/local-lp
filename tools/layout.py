@@ -15,6 +15,11 @@ THEMES={
 'bosai':('防災・災害','災害への備えと、被害を受けた人への支援。'),
 'kurashi':('くらし','ごみ、窓口、手続き、地域の予定。'),
 }
+# トップの「知りたいことから探す」の見出しと問い。テーマを足したら、ここにも1行足す
+ASK=[('お金と政治',{
+'zaisei':'まちのお金は足りている？','muda':'むだに使われていない？','shicho':'市長や区長は、何をしている？','gikai':'議会で何が決まった？','katsuyaku':'だれが活躍し、何を指摘された？'}),
+('くらしと参加',{
+'kosodate':'子育ての支援は何がある？','kenko':'休日の病院や健診は？','kotsu':'バスや電車はどう変わる？','bosai':'災害への備えは？','kurashi':'ごみ、窓口、手続きは？','sanka':'意見やイベントに参加するには？'})]
 def table(rows,c=''):return f'<div class="t"><table class="{c}">'+''.join('<tr>'+''.join(f'<{"th" if i==0 or j==0 else "td"}>{x}</{"th" if i==0 or j==0 else "td"}>' for j,x in enumerate(r))+'</tr>' for i,r in enumerate(rows))+'</table></div>'
 def bars(rows,me,unit,mx=None):
     m=mx or max(v for _,v,*_ in rows)
@@ -40,28 +45,29 @@ def tag(k,link=False):
     n=THEMES[k][0];return f'<a class="tag t-{k}" href="/theme/{k}/">{n}</a>' if link else f'<span class="tag t-{k}">{n}</span>'
 def crumbs(l):
     return '<nav class="crumbs" aria-label="パンくず"><ol>'+''.join(f'<li><a href="{u}">{n}</a></li>' if u else f'<li><span aria-current="page">{n}</span></li>' for n,u in l)+'</ol></nav>'
-def card(a,city=True,fig=False,theme=True):
+def card(a,city=True,fig=False,theme=True,ex=None):
     w=f'<span class="when">{a["when"]}</span>' if a.get('when') else ''
     return (f'<li class="card" data-theme="{a["theme"]}" data-city="{a["cid"]}"'+(f' data-until="{a["until"]}"' if a.get('until') else '')+
-      f'><a href="{a["u"]}">{f"""<span class="fig">{a["fig"]}</span>""" if fig else ""}<span class="tags">{tag(a["theme"]) if theme else ""}{f"<span class=ct>{a["city"]}</span>" if city else ""}</span><b>{a["title"]}</b>{w}<span class="ex">{a["lead"]}</span></a></li>')
+      f'><a href="{a["u"]}">{f"""<span class="fig">{a["fig"]}<small>{a["cap"]}</small></span>""" if fig else ""}<span class="tags">{tag(a["theme"]) if theme else ""}{f"<span class=ct>{a["city"]}</span>" if city else ""}</span><b>{a["title"]}</b>{w}<span class="ex">{ex or a["lead"]}</span></a></li>')
 def cards(l,city=True,theme=True):return f'<ul class="cards">{"".join(card(a,city,theme=theme) for a in l)}</ul>'
 def leads(l):
     """トップの注目記事。先頭の1本は図つきで大きく、残りは見出しだけを並べる。"""
     return f'<ul class="leads">{"".join(card(a,fig=i==0) for i,a in enumerate(l))}</ul>'
 def cityindex(cities,cur=None):
-    """自治体の一覧。地域ごとに1行で、名前を並べる。"""
-    rs=list(dict.fromkeys(c['region'] for c in cities))  # 政令指定都市 / 東京23区 / そのほかの市
-    now=' aria-current="page"'
-    return '<div class="cities">'+''.join(f'<div><h3>{r}</h3><ul>'+''.join(f'<li><a href="/{c["id"]}/"{now if c["id"]==cur else ""}>{c["name"]}</a></li>' for c in cities if c['region']==r)+'</ul></div>' for r in rs)+'</div>'
+    """まちを選ぶボタン。cur のまちは出さない。"""
+    return '<ul class="cities">'+''.join(f'<li><a href="/{c["id"]}/">{c["name"]}</a></li>' for c in cities if c['id']!=cur)+'</ul>'
+def asks(themes):
+    """知りたいことから探す。問いの形で、テーマのページへ案内する。"""
+    return '<div class="asks">'+''.join(f'<div><h3>{g}</h3><ul>'+''.join(f'<li><a href="/theme/{k}/"><b>{q}</b><small>{THEMES[k][0]}</small></a></li>' for k,q in d.items() if k in themes)+'</ul></div>' for g,d in ASK)+'</div>'
 def picker(arts,cities=None,themes=True):
-    """選ぶ欄。自治体は数が増えるので選択リスト（JSが動くときだけ出す）、テーマは横に並べる。
+    """選ぶ欄。まちは数が増えるので選択リスト（JSが動くときだけ出す）、テーマは全部見えるように並べる。
     テーマは、JSが動かないときはテーマのページへのリンクとして働く。"""
     o=''
     if themes:
         ts=[(k,v[0]) for k,v in THEMES.items() if any(a['theme']==k for a in arts)]
         o+=f'<div class="ops" data-key="theme" role="group" aria-label="テーマを選ぶ"><a href="#list" data-v="" aria-current="true">すべて<small>{len(arts)}</small></a>'+''.join(f'<a href="/theme/{k}/" data-v="{k}">{n}<small>{sum(a["theme"]==k for a in arts)}</small></a>' for k,n in ts)+'</div>'
     if cities:
-        o+=f'<label class="sel" hidden>自治体<select id="pick-city" data-key="city"><option value="">すべて</option>'+''.join(f'<option value="{c["id"]}">{c["name"]}</option>' for c in cities if any(a['cid']==c['id'] for a in arts))+'</select></label>'
+        o+=f'<label class="sel" hidden>まち<select id="pick-city" data-key="city"><option value="">すべて</option>'+''.join(f'<option value="{c["id"]}">{c["name"]}</option>' for c in cities if any(a['cid']==c['id'] for a in arts))+'</select></label>'
     return f'<div class="pick">{o}</div><p class="cnt" role="status"></p>'
 def with_toc(body):
     hs=[]
@@ -88,5 +94,5 @@ def shell(p,title,desc,body,date=None,ver='',bc=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={ver}"><script src="/assets/ga.js" defer></script><script src="/assets/pick.js?v={ver}" defer></script>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False)}</script></head>
-<body><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a><nav aria-label="メインメニュー"><a href="/#city">自治体</a><a href="/#list">記事</a><a href="/about/">このサイト</a></nav></div></header>
+<body><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a><nav aria-label="メインメニュー"><a href="/#city">まち</a><a href="/#theme">テーマ</a><a href="/ranking/">ランキング</a></nav></div></header>
 <main>{body}</main><footer><div class="w">{FOOT}</div></footer></body></html>'''

@@ -14,35 +14,33 @@ LAST=max(a['date'] for a in ALL)
 # ---- トップ
 # 新着は、市が片寄らないように1本ずつ交互に並べる
 mixed=[a for i in range(max(len(c['arts']) for c in CITIES)) for c in CITIES for a in c['arts'][i:i+1]]
-# 注目記事は、テーマが重ならないように選ぶ。先頭は図のある記事。下の一覧では後ろに回す
+# 注目記事は、テーマが重ならないように選ぶ。先頭は図のある記事
 top=[]
 for a in mixed:
     if not a.get('until') and a['theme'] not in {x['theme'] for x in top} and (top or a.get('fig')):top.append(a)
-top=top[:5];rest=[a for a in mixed if a not in top]+top
+top=top[:5]
+assert {k for _,d in ASK for k in d}==set(THEMES)
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
-f'''<div class="kv"><img src="/assets/kv-1200.webp" srcset="/assets/kv-1200.webp 1200w,/assets/kv-2400.webp 2400w" sizes="100vw" width="2400" height="1165" alt="" fetchpriority="high"><div class="w"><div class="hero-copy"><p class="hero-kicker">地域の情報を、暮らしの目線で。</p><h1>自分のまちの今を知る</h1><p>財政、公約、むだの指摘、議会、参加できる機会、子育て。公表された資料をもとに、自治体ごとに記事にしています。</p><div class="hero-actions"><a class="hero-primary" href="#city">自治体を選ぶ <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#list">テーマから探す <span aria-hidden="true">↓</span></a></div></div></div></div>
-<div class="w hero"><section id="city" aria-label="自治体を選ぶ">{cityindex(CITIES)}</section></div>
-<div class="w"><section class="top"><h2 class="vh">注目の記事</h2>{leads(top)}</section>
-<section class="torank"><h2>比較とランキング</h2><p>財政、待機児童、人口、ごみの量。10の市と区を同じ年度の数字で並べ、うまくいっている所と苦しい所をまとめました。</p><p><a href="/ranking/">ランキングを見る</a></p></section>
-<section id="list"><h2>すべての記事</h2>{picker(ALL,CITIES)}{cards(rest)}{MORE}</section>
-<p class="n next">大きな都市から順に増やしています。次は神戸市、京都市、さいたま市と、東京の江戸川区、足立区の予定です。</p></div>''',None,LAST,None))
+f'''<div class="kv"><img src="/assets/kv-1200.webp" srcset="/assets/kv-1200.webp 1200w,/assets/kv-2400.webp 2400w" sizes="100vw" width="2400" height="1165" alt="" fetchpriority="high"><div class="w"><div class="hero-copy"><h1>あなたのまちで、いま何が起きている？</h1><p>まちのお金、市長や議会の動き、くらしの制度。市や区が出した資料を、短い記事にまとめています。</p><div class="hero-actions"><a class="hero-primary" href="#city">まちを選ぶ <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#theme">知りたいことから探す <span aria-hidden="true">↓</span></a></div></div></div></div>
+<div class="w home"><section id="city"><h2>まちを選ぶ</h2><p>まちごとに、いま起きていることを記事で読めます。</p>{cityindex(CITIES)}<p class="n">いま読めるのは、この{len(CITIES)}の市と区です。次は神戸市、京都市、さいたま市、江戸川区、足立区を予定しています。</p></section>
+<section id="theme"><h2>知りたいことから探す</h2>{asks({a['theme'] for a in ALL})}</section>
+<section id="rank"><h2>まちどうしを比べる</h2><p>財政、待機児童、人口、ごみの量で、{len(CITIES)}の市と区に順位を付けました。</p><p><a class="go" href="/ranking/">ランキングを見る</a></p></section>
+<section id="pickup"><h2>注目の記事</h2>{leads(top)}</section></div>''',None,LAST,None))
 # ---- 自治体
 for c in CITIES:
-    m={a['slug']:a for a in c['arts']};bc=[('トップ','/'),(c['name'],None)]
-    pts=''.join(f'<li{f" data-until={m[s]["until"]}" if m[s].get("until") else ""}><span>{k}</span><a href="{m[s]["u"]}">{t}</a></li>' for k,t,s in c['points'])
+    pt={u:t for _,t,u in c['points']};bc=[('トップ','/'),(c['name'],None)]
     old=f'<p class="old" data-checked="{c["updated"]}" hidden>最後の確認から2週間以上たっています。必ずリンク先で最新の情報を確かめてください。</p>' if c.get('weekly') else ''
-    pk=picker(c['arts']) if len(c['arts'])>5 else ''
-    P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="w">{crumbs(bc)}<div class="cityhead"><div><p class="pref">{c["pref"]}</p><h1>{c["name"]}</h1><p>{c["lead"]}</p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div>
-<section class="points" aria-labelledby="ph"><h2 id="ph">いまのポイント</h2><ul>{pts}</ul></section></div>
-<section id="list"><h2>{c["name"]}の記事</h2>{pk}{cards(c["arts"],False)}{MORE}</section>
+    P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="w">{crumbs(bc)}<div class="cityhead"><p class="pref">{c["pref"]}</p><h1>{c["name"]}でいま起きていること</h1><p>{c["lead"]}</p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div>
+<section id="list"><h2>知りたいことを選ぶ</h2>{picker(c["arts"])}<ul class="cards">{"".join(card(a,False,ex=pt.get(a["slug"])) for a in c["arts"])}</ul>{MORE}</section>
 <section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul></section>
-<section class="more"><h2>自治体を選ぶ</h2>{cityindex(CITIES,c["id"])}</section></div>''',None,max(a['date'] for a in c['arts']),bc))
+<section class="more"><h2>ほかのまちを見る</h2>{cityindex(CITIES,c["id"])}</section></div>''',None,max(a['date'] for a in c['arts']),bc))
 # ---- テーマ
+Q={k:q for _,d in ASK for k,q in d.items()}
 for k,(n,d) in THEMES.items():
     l=[a for a in mixed if a['theme']==k]
     if not l:continue
     cs=[c for c in CITIES if any(a['cid']==c['id'] for a in l)];bc=[('トップ','/'),(n,None)]
-    P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="w"><div class="themehead">{crumbs(bc)}<h1>{n}</h1><p>{d}</p></div>
+    P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="w"><div class="themehead">{crumbs(bc)}<h1>{n}</h1><p class="ask">{Q[k]}</p><p>{d}</p></div>
 <section id="list"><h2 class="vh">記事の一覧</h2>{picker(l,cs,False) if len(cs)>1 else ''}{cards(l,theme=False)}{MORE}</section>
 <section class="more"><h2>ほかのテーマ</h2><p class="tags all">{"".join(tag(x,True) for x in THEMES if x!=k and any(a["theme"]==x for a in ALL))}</p></section></div>''',None,max(a['date'] for a in l),bc))
 # ---- 記事
