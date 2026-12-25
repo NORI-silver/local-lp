@@ -6,7 +6,7 @@ https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` �
 
 - `/` まちを選ぶボタン、知りたいこと（テーマ）の一覧、ランキングへの入口、注目の記事
 - `/<自治体>/` 自治体ごとのページ（テーマで選べる記事の一覧）
-- `/ranking/` 比較とランキング（数字は `tools/ranking.py`）
+- `/ranking/` 全国の市区町村ランキング（数字は `python3 tools/ranking_data.py` で国のサイトから集めて `tools/data/ranking.json` に書く。計算と説明は `tools/ranking.py`、しぼり込みは `tools/assets/rank.js`）
 - `/theme/<テーマ>/` テーマごとのページ（自治体でしぼれる）
 - `/<自治体>/<記事>/`、佐倉市の期限つきの記事だけ `/n/<記事>/`
 
