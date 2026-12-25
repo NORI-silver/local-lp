@@ -70,7 +70,7 @@ def bysize():
     o=''
     for s,n in enumerate(SIZE):
         p=sorted((t for t in T if t['size']==s),key=lambda t:-t['v'][0]);f=lambda l:'、'.join(f'{t["name"]}（{PREF[t["pref"]-1]}、{t["v"][0]:.1f}点）' if s!=6 else f'{t["name"]}（{t["v"][0]:.1f}点）' for t in l)
-        o+=f'<div><dt>{n}<small>{len(p)}の自治体</small></dt><dd><b>点数が高い3つ</b>{f(p[:3])}</dd><dd class="bad"><b>点数が低い3つ</b>{f(p[:-4:-1])}</dd></div>'
+        o+=f'<div><dt>{n}<small>{len(p)}のまち</small></dt><dd><b>点数が高い3つ</b>{f(p[:3])}</dd><dd class="bad"><b>点数が低い3つ</b>{f(p[:-4:-1])}</dd></div>'
     return o
 def ours():
     """記事のある自治体の、強い項目と苦しい項目"""
