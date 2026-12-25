@@ -28,8 +28,8 @@ def bars(rows,me,unit,mx=None):
     return '<div class="bs">'+''.join(f'<div{" class=me" if n==me else ""}><span>{n}</span><span><i style="width:{max(v/m*100,.5):.1f}%"></i></span><b>{x[0] if x else f"{v}{unit}"}</b></div>' for n,v,*x in rows)+'</div>'
 PLS={'a':'実現した','b':'進んでいる','c':'確認できない','d':'延期'}
 def pl(l,st=PLS):
-    """約束を1つずつ見せる。l: [(進み具合, 約束, 根拠の説明)]"""
-    return ''.join(f'<div class="pl"><span class="st {k}">{st[k]}</span><b>{h}</b><p>{t}</p></div>' for k,h,t in l)
+    """約束や議案を1つずつ見せる。l: [(進み具合, 見出し, 説明, [(ことがら, くわしい説明)])]。最後の一覧はなくてもよい"""
+    return ''.join(f'<div class="pl"><span class="st {k}">{st[k]}</span><b>{h}</b><p>{t}</p>'+(f'<dl>{"".join(f"<dt>{a}</dt><dd>{b}</dd>" for a,b in d[0])}</dl>' if d else '')+'</div>' for k,h,t,*d in l)
 # ---- 記事の図（データから描く）
 # 色は style.css の .art が、テーマの色に置きかえる
 B,G,K='#0b3bd9','#c3cbdb','#0d1a3a'
