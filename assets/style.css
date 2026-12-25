@@ -55,3 +55,17 @@ footer{margin-top:96px;border-top:1px solid var(--ln);padding:32px 0 44px;font-s
 @media(max-width:760px){.w{padding-inline:20px}table:not(.num) th:first-child{min-width:5.6em}.ops{margin:0 -20px;padding:0 20px}.hero{padding-top:28px}.hero>p{margin-bottom:20px}.leads,.cards,.cityhead{grid-template-columns:minmax(0,1fr)}.leads{margin-top:32px}.leads .card:first-child{grid-row:auto;padding-bottom:22px}.leads .card:nth-child(2){border-top:1px solid var(--ln);padding-top:18px}.fig{padding:24px 16px}
 .cities>div{grid-template-columns:minmax(0,1fr);gap:0;padding:10px 0 4px}.cities ul{gap:0 22px}.cities a{font-size:17px}.cityhead{padding-top:20px}#list{padding-top:52px}.cards .card{padding:20px 0}.body{font-size:16px}.points li{grid-template-columns:4em minmax(0,1fr);gap:12px}}
 @media(max-width:400px){header.site nav a{padding:0 9px;font-size:14px}}
+
+/* Original editorial town illustration and primary paths. */
+.hero-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(16px,4vw,48px);margin-bottom:32px;padding:clamp(18px,3vw,36px);background:#f5f6f1;border-radius:18px;border:1px solid #e2e7db}
+.hero-copy .hero-kicker{font-size:14px;font-weight:700;letter-spacing:.06em;color:#163b88;margin:0 0 9px}
+.hero-copy h1{font-size:clamp(28px,4vw,42px);margin:0 0 12px}
+.hero-copy>p:not(.hero-kicker){margin-bottom:15px;line-height:1.75}
+.hero-picture{display:block;width:100%;height:auto;border-radius:10px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px 15px;align-items:center}
+.hero-actions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:700;text-decoration:none;font-size:15px}
+.hero-primary{padding:0 16px;background:#163b88;color:white;border-radius:6px}
+.hero-primary:hover{background:#102b65}
+.hero-secondary{color:#163b88;padding:0 4px}
+.hero-secondary:hover{text-decoration:underline}
+@media(max-width:700px){.hero-intro{grid-template-columns:minmax(0,1fr);gap:15px;margin-bottom:25px}.hero-picture{max-height:155px;object-fit:contain;object-position:center}.hero-copy h1{font-size:29px}.hero-copy>p:not(.hero-kicker){font-size:15px}}

@@ -19,7 +19,7 @@ for a in mixed:
     if not a.get('until') and a['theme'] not in {x['theme'] for x in top} and (top or a.get('fig')):top.append(a)
 top=top[:5];rest=[a for a in mixed if a not in top]+top
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
-f'''<div class="w hero"><h1>自分のまちの今を知る</h1><p>財政、公約、議会、子育て。公表された資料をもとに、自治体ごとに記事にしています。</p>
+f'''<div class="w hero"><div class="hero-intro"><div class="hero-copy"><p class="hero-kicker">地域の情報を、暮らしの目線で。</p><h1>自分のまちの今を知る</h1><p>財政、公約、議会、子育て。公表された資料をもとに、自治体ごとに記事にしています。</p><div class="hero-actions"><a class="hero-primary" href="#city">自治体を選ぶ <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#list">テーマから探す <span aria-hidden="true">↓</span></a></div></div><img class="hero-picture" src="/assets/machi-hero.svg" width="720" height="360" alt="" fetchpriority="high"></div>
 <section id="city" aria-label="自治体を選ぶ">{cityindex(CITIES)}</section></div>
 <div class="w"><section class="top"><h2 class="vh">注目の記事</h2>{leads(top)}</section>
 <section id="list"><h2>すべての記事</h2>{picker(ALL,CITIES)}{cards(rest)}{MORE}</section>
@@ -64,6 +64,7 @@ def wr(p,s):
     os.makedirs(os.path.dirname(OUT+p),exist_ok=True);open(OUT+p,'w').write(s)
 css,js=rd('style.css'),rd('pick.js');ver=hashlib.md5((css+js).encode()).hexdigest()[:8]
 wr('/assets/style.css',css);wr('/assets/pick.js',js);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
+wr('/assets/machi-hero.svg',rd('machi-hero.svg'))
 wr('/favicon.svg',LOGO.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"',1))
 for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b,date,ver,bc))
 wr('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{x[0]}</loc><lastmod>{x[5]}</lastmod></url>' for x in P)+'</urlset>\n')

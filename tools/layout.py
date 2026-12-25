@@ -66,7 +66,7 @@ def with_toc(body):
     body=re.sub(r'<h2>(.*?)</h2>',f,body)
     toc='<details class="toc"><summary>目次</summary><ol>'+''.join(f'<li><a href="#s{i}">{h}</a></li>' for i,h in enumerate(hs,1))+'</ol></details>' if len(hs)>2 else ''
     return toc,body
-LOGO='<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b3bd9"/><path d="M7 25V14h7v11zM16 25V7h9v18z" fill="#fff"/><path d="M19 11h3v3h-3zM19 17h3v3h-3zM9.5 17.5h2v3h-2z" fill="#0b3bd9"/></svg>'
+LOGO='<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#163b88"/><path d="M5 15l7-6 7 6v10H5zM20 7h7v18h-7z" fill="#fff"/><path d="M10 20h4v5h-4zM22 10h3v3h-3zM22 16h3v3h-3z" fill="#163b88"/><circle cx="7" cy="7" r="2" fill="#f9cb6d"/></svg>'
 FOOT='<p>自治体の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>'
 def shell(p,title,desc,body,date=None,ver='',bc=None):
     e=html.escape;u=f'https://{HOST}{p}';h1=re.sub('<.*?>','',re.search(r'<h1[^>]*>(.*?)</h1>',body)[1])

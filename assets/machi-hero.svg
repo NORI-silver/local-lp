@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+ <title>街の暮らしを描いたイラスト</title>
+ <defs>
+ <pattern id="windows" width="24" height="29" patternUnits="userSpaceOnUse"><rect x="4" y="6" width="12" height="16" rx="2" fill="#d9e8f1"/></pattern>
+ <pattern id="civic" width="36" height="31" patternUnits="userSpaceOnUse"><rect x="5" y="6" width="21" height="18" rx="2" fill="#d9e8f1"/></pattern>
+ </defs>
+ <rect width="720" height="360" rx="20" fill="#e7eee6"/>
+ <circle cx="580" cy="73" r="46" fill="#f7cc74"/>
+ <path d="M0 175Q98 83 203 167T390 156T584 153T720 132V255H0Z" fill="#c7d9cb"/>
+ <path d="M0 193Q115 156 203 191T446 183T720 173V263H0Z" fill="#afc8bb"/>
+ <g fill="#b5c9d2">
+ <path d="M17 104h49v134H17zM78 121h45v117H78zM604 88h49v150h-49zM664 135h39v103h-39z"/>
+ </g>
+ <g fill="url(#windows)">
+ <path d="M17 104h49v134H17zM78 121h45v117H78zM604 88h49v150h-49zM664 135h39v103h-39z"/>
+ </g>
+ <g stroke="#254477" stroke-width="4" stroke-linejoin="round">
+ <path d="M70 252V180l54-41 54 41v72z" fill="#fcf8eb"/>
+ <path d="M61 181l63-48 63 48" fill="none" stroke-linecap="round"/>
+ <path d="M104 252v-39h26v39" fill="#749991"/>
+ <rect x="137" y="189" width="25" height="24" rx="3" fill="#d9e8f1"/>
+ <path d="M478 252v-83l61-51 61 51v83z" fill="#f4dba0"/>
+ <path d="M467 169l72-58 72 58" fill="none" stroke-linecap="round"/>
+ <path d="M527 252v-44h27v44" fill="#749991"/>
+ <rect x="491" y="182" width="25" height="25" rx="3" fill="#fcf8eb"/>
+ <rect x="563" y="182" width="25" height="25" rx="3" fill="#fcf8eb"/>
+ </g>
+ <g>
+ <rect x="224" y="108" width="250" height="144" fill="#163b88" rx="4"/>
+ <rect x="232" y="115" width="234" height="115" fill="url(#civic)"/>
+ <path d="M215 110l134-62 134 62z" fill="#f7f6eb" stroke="#163b88" stroke-width="5" stroke-linejoin="round"/>
+ <circle cx="349" cy="85" r="16" fill="#f7cc74" stroke="#163b88" stroke-width="3"/>
+ <path d="M349 75v11l8 4" fill="none" stroke="#163b88" stroke-width="3" stroke-linecap="round"/>
+ <rect x="322" y="188" width="55" height="64" rx="3" fill="#fcf8eb"/>
+ <path d="M349 190v59" stroke="#163b88" stroke-width="3"/>
+ <path d="M305 252h88" stroke="#fcf8eb" stroke-width="6"/>
+ </g>
+ <g fill="#547d68" stroke="#547d68">
+ <path d="M29 253v-52M196 253v-44M634 253v-57M691 253v-37" stroke="#536e5d" stroke-width="8"/>
+ <circle cx="29" cy="185" r="24"/><circle cx="196" cy="195" r="25"/><circle cx="634" cy="177" r="31"/><circle cx="691" cy="203" r="22"/>
+ </g>
+ <path d="M0 254H720V360H0z" fill="#f6f2df"/>
+ <path d="M0 286H720V360H0z" fill="#9eacb0"/>
+ <path d="M0 325h720" stroke="#f6f2df" stroke-width="4" stroke-dasharray="30 20"/>
+ <g fill="#fff" opacity=".9" transform="translate(278 286)"><path d="M0 0h12l-9 74h-12zM22 0h12l-9 74H13zM44 0h12l-9 74H35zM66 0h12l-9 74H57z"/></g>
+ <g transform="translate(430 272)" stroke="#163b88" stroke-linejoin="round" stroke-width="3">
+ <rect width="173" height="49" rx="11" fill="#f7cc74"/>
+ <rect x="9" y="8" width="104" height="22" rx="3" fill="#f8fbf6"/><path d="M44 9v21M79 9v21" fill="none"/>
+ <path d="M122 8h32l10 9v13h-42z" fill="#f8fbf6"/>
+ <circle cx="32" cy="48" r="10" fill="#163b88"/><circle cx="143" cy="48" r="10" fill="#163b88"/>
+ </g>
+ <g transform="translate(103 270)" stroke="#163b88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <circle cx="0" cy="37" r="14"/><circle cx="52" cy="37" r="14"/><path d="M0 37l17-25 16 25H0l22-21h18l12 21M17 12l-3-6h-8M40 16l4-12h9"/>
+ <circle cx="29" cy="-9" r="7" fill="#f7cc74" stroke="none"/><path d="M29 0l-11 17 14 11M29 0l12 9h11M18 17l-2 17" stroke-width="6"/>
+ </g>
+ <g transform="translate(214 253)" stroke-linecap="round"><circle cy="0" r="7" fill="#b8795d"/><path d="M0 9v17l-8 20M0 26l10 20" fill="none" stroke="#163b88" stroke-width="6"/><path d="M-9 9h18v19H-9z" fill="#f7cc74"/></g>
+ <g transform="translate(385 247)" stroke-linecap="round"><circle cy="0" r="7" fill="#c89474"/><path d="M0 10v18l-9 18M0 28l11 18" stroke="#163b88" fill="none" stroke-width="6"/><path d="M-9 9h18v19H-9z" fill="#749991"/></g>
+ <g transform="translate(408 259)" stroke-linecap="round"><circle cy="0" r="5" fill="#c89474"/><path d="M0 7v12l-7 14M0 19l6 14" stroke="#163b88" fill="none" stroke-width="4"/><path d="M-7 6H7v14H-7z" fill="#efb66c"/></g>
+</svg>
