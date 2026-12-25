@@ -12,34 +12,39 @@ MORE='<button class="go more-btn" type="button" hidden>もっと見る</button>'
 P=[]  # (path,title,desc,body,記事の確認日 or None,sitemapの日付,パンくず)
 LAST=max(a['date'] for a in ALL)
 # ---- トップ
-def themes_of(c):return [k for k in THEMES if any(a['theme']==k for a in c['arts'])]
-def citycard(c):return f'<li><a href="/{c["id"]}/"><small>{c["pref"]}</small><b>{c["name"]}</b><span>{"、".join(c["name"][-1]+"長" if k=="shicho" else THEMES[k][0] for k in themes_of(c))}</span><em>{len(c["arts"])}本の記事</em></a></li>'
-regions=list(dict.fromkeys(c['region'] for c in CITIES))  # 政令指定都市 / 東京23区 / そのほかの市
-pick_city=''.join((f'<h3>{r}</h3>' if len(regions)>1 else '')+f'<ul class="cities">{"".join(citycard(c) for c in CITIES if c["region"]==r)}</ul>' for r in regions)
 # 新着は、市が片寄らないように1本ずつ交互に並べる
 mixed=[a for i in range(max(len(c['arts']) for c in CITIES)) for c in CITIES for a in c['arts'][i:i+1]]
+# 注目記事は、テーマが重ならないように選ぶ。先頭は図のある記事。下の一覧では後ろに回す
+top=[]
+for a in mixed:
+    if not a.get('until') and a['theme'] not in {x['theme'] for x in top} and (top or a.get('fig')):top.append(a)
+top=top[:5];rest=[a for a in mixed if a not in top]+top
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
-f'''<div class="band"><div class="w hero"><div><h1>自分のまちの今を、テーマで選んで読む</h1><p>財政、むだの指摘、市長と議員の動き、参加できる機会、子育て、手続きの締め切り。公表された資料をもとに、自治体ごとに記事にしています。</p></div>
-<section id="city" aria-labelledby="ch"><h2 id="ch">自治体を選ぶ</h2>{pick_city}<p class="n">大きな都市から順に増やしています。次は神戸市、京都市、さいたま市と、東京の江戸川区、足立区の予定です。</p></section></div></div>
-<div class="w"><section class="torank"><h2>比較とランキング</h2><p>財政、待機児童、人口、ごみの量。10の市と区を同じ年度の数字で並べ、うまくいっている所と苦しい所をまとめました。</p><p><a href="/ranking/">ランキングを見る</a></p></section>
-<section id="list"><h2>記事を選ぶ</h2>{picker(ALL,CITIES)}{cards(mixed)}{MORE}</section></div>''',None,LAST,None))
+f'''<div class="w hero"><div class="hero-intro"><div class="hero-copy"><p class="hero-kicker">地域の情報を、暮らしの目線で。</p><h1>自分のまちの今を知る</h1><p>財政、公約、むだの指摘、議会、参加できる機会、子育て。公表された資料をもとに、自治体ごとに記事にしています。</p><div class="hero-actions"><a class="hero-primary" href="#city">自治体を選ぶ <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#list">テーマから探す <span aria-hidden="true">↓</span></a></div></div><img class="hero-picture" src="/assets/machi-hero.svg" width="720" height="360" alt="" fetchpriority="high"></div>
+<section id="city" aria-label="自治体を選ぶ">{cityindex(CITIES)}</section></div>
+<div class="w"><section class="top"><h2 class="vh">注目の記事</h2>{leads(top)}</section>
+<section class="torank"><h2>比較とランキング</h2><p>財政、待機児童、人口、ごみの量。10の市と区を同じ年度の数字で並べ、うまくいっている所と苦しい所をまとめました。</p><p><a href="/ranking/">ランキングを見る</a></p></section>
+<section id="list"><h2>すべての記事</h2>{picker(ALL,CITIES)}{cards(rest)}{MORE}</section>
+<p class="n next">大きな都市から順に増やしています。次は神戸市、京都市、さいたま市と、東京の江戸川区、足立区の予定です。</p></div>''',None,LAST,None))
 # ---- 自治体
 for c in CITIES:
     m={a['slug']:a for a in c['arts']};bc=[('トップ','/'),(c['name'],None)]
     pts=''.join(f'<li{f" data-until={m[s]["until"]}" if m[s].get("until") else ""}><span>{k}</span><a href="{m[s]["u"]}">{t}</a></li>' for k,t,s in c['points'])
     old=f'<p class="old" data-checked="{c["updated"]}" hidden>最後の確認から2週間以上たっています。必ずリンク先で最新の情報を確かめてください。</p>' if c.get('weekly') else ''
-    P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="band"><div class="w">{crumbs(bc)}<div class="cityhead"><div><p class="pref">{c["pref"]}</p><h1>{c["name"]}の今</h1><p>{c["lead"]}</p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div>
-<section class="points" aria-labelledby="ph"><h2 id="ph">{c["name"]}のポイント</h2><ul>{pts}</ul></section></div></div></div>
-<div class="w"><section id="list"><h2>{c["name"]}の記事をテーマで選ぶ</h2>{picker(c["arts"])}{cards(c["arts"],False)}{MORE}</section>
-<section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul><p><a href="/#city">ほかの自治体を選ぶ</a></p></section></div>''',None,max(a['date'] for a in c['arts']),bc))
+    pk=picker(c['arts']) if len(c['arts'])>5 else ''
+    P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="w">{crumbs(bc)}<div class="cityhead"><div><p class="pref">{c["pref"]}</p><h1>{c["name"]}</h1><p>{c["lead"]}</p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div>
+<section class="points" aria-labelledby="ph"><h2 id="ph">いまのポイント</h2><ul>{pts}</ul></section></div>
+<section id="list"><h2>{c["name"]}の記事</h2>{pk}{cards(c["arts"],False)}{MORE}</section>
+<section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul></section>
+<section class="more"><h2>自治体を選ぶ</h2>{cityindex(CITIES,c["id"])}</section></div>''',None,max(a['date'] for a in c['arts']),bc))
 # ---- テーマ
 for k,(n,d) in THEMES.items():
     l=[a for a in mixed if a['theme']==k]
     if not l:continue
     cs=[c for c in CITIES if any(a['cid']==c['id'] for a in l)];bc=[('トップ','/'),(n,None)]
-    P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="band t-{k} tint"><div class="w">{crumbs(bc)}<h1>{n}の記事</h1><p>{d}</p></div></div>
-<div class="w"><section id="list"><h2 class="vh">記事の一覧</h2>{picker(l,cs,False) if len(cs)>1 else ''}{cards(l)}{MORE}</section>
-<section class="more"><h2>ほかのテーマ</h2><p class="tags">{"".join(tag(x,True) for x in THEMES if x!=k and any(a["theme"]==x for a in ALL))}</p></section></div>''',None,max(a['date'] for a in l),bc))
+    P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="w"><div class="themehead">{crumbs(bc)}<h1>{n}</h1><p>{d}</p></div>
+<section id="list"><h2 class="vh">記事の一覧</h2>{picker(l,cs,False) if len(cs)>1 else ''}{cards(l,theme=False)}{MORE}</section>
+<section class="more"><h2>ほかのテーマ</h2><p class="tags all">{"".join(tag(x,True) for x in THEMES if x!=k and any(a["theme"]==x for a in ALL))}</p></section></div>''',None,max(a['date'] for a in l),bc))
 # ---- 記事
 for a in ALL:
     c=BY[a['cid']];n=THEMES[a['theme']][0];toc,body=with_toc(a['body']);bc=[('トップ','/'),(c['name'],f'/{c["id"]}/'),(a['title'],None)]
@@ -47,18 +52,18 @@ for a in ALL:
     fig=f'<figure>{a["fig"]}'+(f'<figcaption>{a["cap"]}</figcaption>' if a.get('cap') else '')+'</figure>' if a.get('fig') else ''
     old=f'<p class="old" data-end="{a["until"]}" hidden>この話題は終わっています。最新の情報は、下のリンク先で確かめてください。</p>' if a.get('until') else ''
     desc=a['lead'].rstrip('。')+f'。{a["when"]}。{c["name"]}の公式情報をもとに、することを短くまとめました。' if a.get('when') else a['lead']
-    P.append((a['u'],f'{a["title"]}｜{c["name"]}｜まちの今',desc,f'''<div class="w narrow">{crumbs(bc)}<article><header class="ah"><p class="tags">{tag(a["theme"],True)}<a class="ct" href="/{c["id"]}/">{c["name"]}</a></p><h1>{a["title"]}</h1><p class="n"><time datetime="{a["date"]}">{jd(a["date"])}</time>に確認</p></header>{old}
-{"" if a.get("when") else f'<p class="ld">{a["lead"]}</p>'}<div class="sum t-{a["theme"]}"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div>{fig}{toc}<div class="body">{body}</div>
-<section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for t,u in a["src"])}</ul><p class="n">公表された資料と報道をもとに、AIが書いた記事です。変わることがあるので、手続きの前にリンク先を確かめてください。</p></section></article></div>
+    P.append((a['u'],f'{a["title"]}｜{c["name"]}｜まちの今',desc,f'''<div class="w">{crumbs(bc)}<article class="read"><div class="intro"><header class="ah"><p class="tags">{tag(a["theme"],True)}<a class="ct" href="/{c["id"]}/">{c["name"]}</a></p><h1>{a["title"]}</h1><p class="n"><time datetime="{a["date"]}">{jd(a["date"])}</time>に確認</p></header>{old}
+{"" if a.get("when") else f'<p class="ld">{a["lead"]}</p>'}<div class="sum"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div>{fig}</div>{toc}<div class="main"><div class="body">{body}</div>
+<section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for t,u in a["src"])}</ul><p class="n">公表された資料と報道をもとに、AIが書いた記事です。変わることがあるので、手続きの前にリンク先を確かめてください。</p></section></div></article></div>
 <div class="w rel"><h2>{c["name"]}のほかの記事</h2><ul class="cards" data-max="3">{"".join(card(x,False) for x in rel)}</ul><p><a class="go" href="/{c["id"]}/">{c["name"]}の記事をすべて見る</a></p></div>''',a['date'],a['date'],bc))
 # ---- 比較とランキング
 total,items,avg,pos,cn=ranking.page(CITIES);bc=[('トップ','/'),('比較とランキング',None)]
 RL=[('sogo','財政の総合')]+[(x[1],x[2]) for x in ranking.ITEMS]+[('taiki','待機児童の少なさ'),('jinko','人口の増え方'),('gomi','ごみの少なさ')]
-P.append(('/ranking/','市と東京の区のランキング｜財政・待機児童・人口・ごみの比較｜まちの今','横浜、大阪、名古屋、札幌、福岡、川崎、佐倉と、世田谷、練馬、大田の10の自治体を、財政、待機児童、人口、ごみの量で比べたランキングです。',f'''<div class="w narrow">{crumbs(bc)}<article class="rank"><h1>どこがうまくいっている？ 10の自治体ランキング</h1><p class="n"><time datetime="{LAST}">{jd(LAST)}</time>に確認</p>
+P.append(('/ranking/','市と東京の区のランキング｜財政・待機児童・人口・ごみの比較｜まちの今','横浜、大阪、名古屋、札幌、福岡、川崎、佐倉と、世田谷、練馬、大田の10の自治体を、財政、待機児童、人口、ごみの量で比べたランキングです。',f'''<div class="w">{crumbs(bc)}<article class="rank"><h1>どこがうまくいっている？ 10の自治体ランキング</h1><p class="n"><time datetime="{LAST}">{jd(LAST)}</time>に確認</p>
 <p class="ld">公表された数字を、同じ年度、同じ決まりでそろえて順位を付けました。財政でいちばん余裕があるのは{cn[min(avg,key=avg.get)]}、いちばん苦しいのは{cn[max(avg,key=avg.get)]}です。</p>
 <section id="sogo"><h2>財政の総合ランキング</h2><p>下にある財政の6項目の順位を、7つの市で平均しました。数字が小さいほど、全体に余裕があります。</p>{total}<p class="n">2024年度の決算。6項目を同じ重さで平均した、このサイト独自の順位です。東京の区は、都が消防や水道などを受け持ち、税の分け方も違うため、市とは分けて並べています。</p></section>
 <section id="matome"><h2>うまくいっている所、苦しい所</h2><dl class="gb">{"".join(f'<div><dt><a href="{u}">{cn[i]}</a></dt><dd><b>良い</b>{g}</dd><dd class="bad"><b>課題</b>{b}</dd></div>' for i,g,b,u in ranking.VOICE)}</dl></section>
-<nav class="toc" aria-label="項目"><p>項目から選ぶ</p><ol>{"".join(f'<li><a href="#{i}">{h}</a></li>' for i,h in RL[1:])}</ol></nav>
+<nav class="jump" aria-label="項目"><p>項目から選ぶ</p><ol>{"".join(f'<li><a href="#{i}">{h}</a></li>' for i,h in RL[1:])}</ol></nav>
 <h2>財政の項目ごとの順位</h2><p>2024年度の決算です。</p>{items}
 <h2>くらしの項目ごとの順位</h2>
 <section id="taiki"><h3>待機児童の少なさ</h3><p>保育所などに申し込み、条件を満たしているのに入れなかった子どもの数です。2026年4月1日の時点です。希望の園に入れず待っている子の一部は、国の決まりで数に入りません。ゼロでも、だれもが希望どおりに入れたという意味ではありません。</p>{ranking.rows(ranking.TAIKI,True,"{}人",cn)}</section>
@@ -68,7 +73,7 @@ P.append(('/ranking/','市と東京の区のランキング｜財政・待機児
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in ranking.SRC)}</ul><p class="n">順位、平均、まとめの文は、公表された数字をもとにAIが作りました。</p></section></article></div>''',None,LAST,bc))
 # ---- このサイトについて
 ABOUT=[['項目','内容'],['運営','個人（SHIOKONBU）。<b>自治体の公式サイトではありません</b>'],['記事の作り方','市や区、議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長・区長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','自治体や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']]
-P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w narrow">{crumbs([('トップ','/'),('このサイトについて',None)])}<article><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：「記事を選ぶ」で選んだ自治体やテーマ。選んだ内容は、この端末の中だけに残り、タブを閉じると消えます</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
+P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w">{crumbs([('トップ','/'),('このサイトについて',None)])}<article class="read"><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：記事の一覧で選んだ自治体やテーマ。選んだ内容は、この端末の中だけに残り、タブを閉じると消えます</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
 # ---- 書き出し
 shutil.rmtree(OUT,ignore_errors=True);os.makedirs(OUT+'/assets')
 rd=lambda f:open(f'{HERE}/assets/{f}').read()
@@ -76,6 +81,7 @@ def wr(p,s):
     os.makedirs(os.path.dirname(OUT+p),exist_ok=True);open(OUT+p,'w').write(s)
 css,js=rd('style.css'),rd('pick.js');ver=hashlib.md5((css+js).encode()).hexdigest()[:8]
 wr('/assets/style.css',css);wr('/assets/pick.js',js);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
+wr('/assets/machi-hero.svg',rd('machi-hero.svg'))
 wr('/favicon.svg',LOGO.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"',1))
 for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b,date,ver,bc))
 wr('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{x[0]}</loc><lastmod>{x[5]}</lastmod></url>' for x in P)+'</urlset>\n')
