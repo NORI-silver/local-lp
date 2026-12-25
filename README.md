@@ -15,6 +15,8 @@ https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` �
 HTMLは直接直さず、`tools/` を直して組み立てる。
 
 - 記事と自治体：`tools/cities/<自治体>.py`。同じ形のファイルを足すと、全部のページに自動で入る
+- さがす画面と検索バー：`finder` と `bar`（`tools/layout.py`）、動きは `tools/assets/pick.js`。トップに出すテーマの棚は `SHELVES`
+- イラスト：`tools/art.py`。まちやテーマを足したら、絵と地の色も足す
 - テーマ：`tools/layout.py` の `THEMES` と `ASK`（色は `tools/assets/style.css` の `.t-<id>`）
 
 ```
