@@ -81,8 +81,8 @@ def wr(p,s):
     os.makedirs(os.path.dirname(OUT+p),exist_ok=True);open(OUT+p,'w').write(s)
 css,js=rd('style.css'),rd('pick.js');ver=hashlib.md5((css+js).encode()).hexdigest()[:8]
 wr('/assets/style.css',css);wr('/assets/pick.js',js);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
-for x in ('kv-1200.webp','kv-2400.webp'):shutil.copy(f'{HERE}/assets/{x}',OUT+'/assets/')
-wr('/favicon.svg',LOGO.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"',1))
+for x in ('kv-1200.webp','kv-2400.webp','icon-64.png','icon-192.png'):shutil.copy(f'{HERE}/assets/{x}',OUT+'/assets/')
+for x in ('favicon.ico','apple-touch-icon.png'):shutil.copy(f'{HERE}/assets/{x}',OUT)
 for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b,date,ver,bc))
 wr('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{x[0]}</loc><lastmod>{x[5]}</lastmod></url>' for x in P)+'</urlset>\n')
 wr('/robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: https://{HOST}/sitemap.xml\n');wr('/CNAME',HOST+'\n');wr('/.nojekyll','')
