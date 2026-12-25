@@ -1,0 +1,64 @@
+"""ページの部品。見た目は tools/assets/style.css、テーマと自治体の選択は tools/assets/pick.js。"""
+import datetime,html,json,re
+HOST='local.shiokonbu.com';NAME='まちの今'
+# id: (名前, 説明)。色は style.css の .t-<id>
+THEMES={
+'zaisei':('財政','市の収入、借金、これから足りなくなるお金。家計に置きかえて読めるように書いています。'),
+'shicho':('市長','市長の公約と、公表された動き。良い悪いの判定はしません。'),
+'gikai':('議会','市議会で決まったこと、意見が分かれたこと。'),
+'kosodate':('子育て','医療費、給食、給付金など、子どもと家庭に関わること。'),
+'kenko':('医療・健康','休日や夜の診療、健診の補助など。'),
+'kotsu':('交通','バス、鉄道、免許の返納など、毎日の移動に関わること。'),
+'bosai':('防災・災害','災害への備えと、被害を受けた人への支援。'),
+'kurashi':('くらし','ごみ、窓口、手続き、地域の予定。'),
+}
+def table(rows,c=''):return f'<div class="t"><table class="{c}">'+''.join('<tr>'+''.join(f'<{"th" if i==0 or j==0 else "td"}>{x}</{"th" if i==0 or j==0 else "td"}>' for j,x in enumerate(r))+'</tr>' for i,r in enumerate(rows))+'</table></div>'
+def bars(rows,me,unit,mx=None):
+    m=mx or max(v for _,v,*_ in rows)
+    return '<div class="bs">'+''.join(f'<div{" class=me" if n==me else ""}><span>{n}</span><span><i style="width:{max(v/m*100,.5):.1f}%"></i></span><b>{x[0] if x else f"{v}{unit}"}</b></div>' for n,v,*x in rows)+'</div>'
+def jd(s):
+    d=datetime.date.fromisoformat(s);return f"{d.year}年{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）"
+def tag(k,link=False):
+    n=THEMES[k][0];return f'<a class="tag t-{k}" href="/theme/{k}/">{n}</a>' if link else f'<span class="tag t-{k}">{n}</span>'
+def crumbs(l):
+    return '<nav class="crumbs" aria-label="パンくず"><ol>'+''.join(f'<li><a href="{u}">{n}</a></li>' if u else f'<li><span aria-current="page">{n}</span></li>' for n,u in l)+'</ol></nav>'
+def card(a,city=True):
+    w=f'<span class="when">{a["when"]}</span>' if a.get('when') else ''
+    return (f'<li class="card t-{a["theme"]}" data-theme="{a["theme"]}" data-city="{a["cid"]}"'+(f' data-until="{a["until"]}"' if a.get('until') else '')+
+      f'><a href="{a["u"]}"><span class="tags">{tag(a["theme"])}{f"<span class=ct>{a["city"]}</span>" if city else ""}</span><b>{a["title"]}</b>{w}<span class="ex">{a["lead"]}</span><span class="dt"><time datetime="{a["date"]}">{a["date"].replace("-",".")}</time> 確認<i aria-hidden="true">→</i></span></a></li>')
+def cards(l,city=True):return f'<ul class="cards">{"".join(card(a,city) for a in l)}</ul>'
+def picker(arts,cities=None,themes=True):
+    """選ぶ欄。JSが動かないときは、市やテーマのページへのリンクとして働く。"""
+    def row(key,label,opts):
+        return f'<div class="row" data-key="{key}" role="group" aria-label="{label}を選ぶ"><span class="lb">{label}</span><div class="ops"><a href="#list" data-v="" aria-current="true">すべて<small>{len(arts)}</small></a>'+''.join(f'<a class="{c}" href="{u}" data-v="{v}">{n}<small>{sum(a[k]==v for a in arts)}</small></a>' for v,n,u,c,k in opts)+'</div></div>'
+    o=''
+    if cities:o+=row('city','自治体',[(c['id'],c['name'],f'/{c["id"]}/','','cid') for c in cities if any(a['cid']==c['id'] for a in arts)])
+    if themes:o+=row('theme','テーマ',[(k,v[0],f'/theme/{k}/',f't-{k}','theme') for k,v in THEMES.items() if any(a['theme']==k for a in arts)])
+    return f'<div class="pick">{o}</div><p class="cnt" role="status"></p>'
+def with_toc(body):
+    hs=[]
+    def f(m):hs.append(m[1]);return f'<h2 id="s{len(hs)}">{m[1]}</h2>'
+    body=re.sub(r'<h2>(.*?)</h2>',f,body)
+    toc='<nav class="toc" aria-label="目次"><p>目次</p><ol>'+''.join(f'<li><a href="#s{i}">{h}</a></li>' for i,h in enumerate(hs,1))+'</ol></nav>' if len(hs)>2 else ''
+    return toc,body
+LOGO='<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b3bd9"/><path d="M7 25V14h7v11zM16 25V7h9v18z" fill="#fff"/><path d="M19 11h3v3h-3zM19 17h3v3h-3zM9.5 17.5h2v3h-2z" fill="#0b3bd9"/></svg>'
+FOOT='<p>市の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>'
+def shell(p,title,desc,body,date=None,ver='',bc=None):
+    e=html.escape;u=f'https://{HOST}{p}';h1=re.sub('<.*?>','',re.search(r'<h1[^>]*>(.*?)</h1>',body)[1])
+    ty='WebSite' if p=='/' else 'Article' if date else 'WebPage' if p=='/about/' else 'CollectionPage'
+    ld={'@type':ty,'headline' if ty=='Article' else 'name':NAME if p=='/' else h1,'url':u,'inLanguage':'ja'}
+    if p!='/':ld['description']=desc
+    if date:ld['dateModified']=date
+    g=[ld]
+    if bc:g.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':re.sub('<.*?>','',n),'item':f'https://{HOST}{x or p}'} for i,(n,x) in enumerate(bc,1)]})
+    return f'''<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{u}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="{NAME}"><meta property="og:type" content="{'article' if date else 'website'}">
+<meta name="google-site-verification" content="MmM3OGz9LIPxBOmE4jR8GdP4vACP_FrchZwBLT3W0sM">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v={ver}"><script src="/assets/ga.js" defer></script><script src="/assets/pick.js?v={ver}" defer></script>
+<script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False)}</script></head>
+<body><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a><nav aria-label="メインメニュー"><a href="/#city">自治体<span>から選ぶ</span></a><a href="/#list">テーマ<span>から選ぶ</span></a></nav></div></header>
+<main>{body}</main><footer><div class="w">{FOOT}</div></footer></body></html>'''
