@@ -4,6 +4,7 @@ import hashlib,os,shutil,sys
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);sys.dont_write_bytecode=True
 from layout import *
 from cities import CITIES
+import ranking
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
 assert len({a['u'] for a in ALL})==len(ALL);assert all(a['theme'] in THEMES for a in ALL)
@@ -20,7 +21,8 @@ mixed=[a for i in range(max(len(c['arts']) for c in CITIES)) for c in CITIES for
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
 f'''<div class="band"><div class="w hero"><div><h1>自分のまちの今を、テーマで選んで読む</h1><p>財政、市長や区長の公約、議会、子育て、手続きの締め切り。公表された資料をもとに、自治体ごとに記事にしています。</p></div>
 <section id="city" aria-labelledby="ch"><h2 id="ch">自治体を選ぶ</h2>{pick_city}<p class="n">大きな都市から順に増やしています。次は神戸市、京都市、さいたま市と、東京の江戸川区、足立区の予定です。</p></section></div></div>
-<div class="w"><section id="list"><h2>記事を選ぶ</h2>{picker(ALL,CITIES)}{cards(mixed)}{MORE}</section></div>''',None,LAST,None))
+<div class="w"><section class="torank"><h2>比較とランキング</h2><p>財政、待機児童、人口、ごみの量。10の市と区を同じ年度の数字で並べ、うまくいっている所と苦しい所をまとめました。</p><p><a href="/ranking/">ランキングを見る</a></p></section>
+<section id="list"><h2>記事を選ぶ</h2>{picker(ALL,CITIES)}{cards(mixed)}{MORE}</section></div>''',None,LAST,None))
 # ---- 自治体
 for c in CITIES:
     m={a['slug']:a for a in c['arts']};bc=[('トップ','/'),(c['name'],None)]
@@ -49,6 +51,21 @@ for a in ALL:
 {"" if a.get("when") else f'<p class="ld">{a["lead"]}</p>'}<div class="sum t-{a["theme"]}"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div>{fig}{toc}<div class="body">{body}</div>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for t,u in a["src"])}</ul><p class="n">公表された資料と報道をもとに、AIが書いた記事です。変わることがあるので、手続きの前にリンク先を確かめてください。</p></section></article></div>
 <div class="w rel"><h2>{c["name"]}のほかの記事</h2><ul class="cards" data-max="3">{"".join(card(x,False) for x in rel)}</ul><p><a class="go" href="/{c["id"]}/">{c["name"]}の記事をすべて見る</a></p></div>''',a['date'],a['date'],bc))
+# ---- 比較とランキング
+total,items,avg,pos,cn=ranking.page(CITIES);bc=[('トップ','/'),('比較とランキング',None)]
+RL=[('sogo','財政の総合')]+[(x[1],x[2]) for x in ranking.ITEMS]+[('taiki','待機児童の少なさ'),('jinko','人口の増え方'),('gomi','ごみの少なさ')]
+P.append(('/ranking/','市と東京の区のランキング｜財政・待機児童・人口・ごみの比較｜まちの今','横浜、大阪、名古屋、札幌、福岡、川崎、佐倉と、世田谷、練馬、大田の10の自治体を、財政、待機児童、人口、ごみの量で比べたランキングです。',f'''<div class="w narrow">{crumbs(bc)}<article class="rank"><h1>どこがうまくいっている？ 10の自治体ランキング</h1><p class="n"><time datetime="{LAST}">{jd(LAST)}</time>に確認</p>
+<p class="ld">公表された数字を、同じ年度、同じ決まりでそろえて順位を付けました。財政でいちばん余裕があるのは{cn[min(avg,key=avg.get)]}、いちばん苦しいのは{cn[max(avg,key=avg.get)]}です。</p>
+<section id="sogo"><h2>財政の総合ランキング</h2><p>下にある財政の6項目の順位を、7つの市で平均しました。数字が小さいほど、全体に余裕があります。</p>{total}<p class="n">2024年度の決算。6項目を同じ重さで平均した、このサイト独自の順位です。東京の区は、都が消防や水道などを受け持ち、税の分け方も違うため、市とは分けて並べています。</p></section>
+<section id="matome"><h2>うまくいっている所、苦しい所</h2><dl class="gb">{"".join(f'<div><dt><a href="{u}">{cn[i]}</a></dt><dd><b>良い</b>{g}</dd><dd class="bad"><b>課題</b>{b}</dd></div>' for i,g,b,u in ranking.VOICE)}</dl></section>
+<nav class="toc" aria-label="項目"><p>項目から選ぶ</p><ol>{"".join(f'<li><a href="#{i}">{h}</a></li>' for i,h in RL[1:])}</ol></nav>
+<h2>財政の項目ごとの順位</h2><p>2024年度の決算です。</p>{items}
+<h2>くらしの項目ごとの順位</h2>
+<section id="taiki"><h3>待機児童の少なさ</h3><p>保育所などに申し込み、条件を満たしているのに入れなかった子どもの数です。2026年4月1日の時点です。希望の園に入れず待っている子の一部は、国の決まりで数に入りません。ゼロでも、だれもが希望どおりに入れたという意味ではありません。</p>{ranking.rows(ranking.TAIKI,True,"{}人",cn)}{ranking.TAIKI_NOTE}</section>
+<section id="jinko"><h3>人口の増え方</h3><p>2025年1月1日から2026年1月1日までの、住民の数の増減です。増えている街は選ばれているとも言えますが、保育所や学校が足りなくなる課題も出ます。</p>{ranking.rows(ranking.POP,False,"",cn,f=lambda v:"横ばい" if v==0 else f"{v:+.2f}%")}</section>
+<section id="gomi"><h3>ごみの少なさ</h3><p>2024年度に、1人が1日に出したごみの量です。お店や会社のごみも含むため、働く人や観光客が多い街は多くなります。20の政令指定都市の平均は852グラムです。</p>{ranking.rows(ranking.GOMI,True,"{}g",cn)}<p class="n">東京の区は23区をまとめて集計しているため、佐倉市は同じ形の数字を確認できていないため、入れていません。</p></section>
+<section><h2>順位を見るときの注意</h2><ul><li>順位は、この10の自治体の中だけのものです。全国の順位ではありません</li><li>数字は結果を表すもので、理由までは分かりません。市長や職員の良し悪しを決めるものではありません</li><li>街の大きさ、年齢の割合、受け持つ仕事が違うため、差がそのまま実力の差とは限りません</li></ul></section>
+<section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in ranking.SRC)}</ul><p class="n">順位、平均、まとめの文は、公表された数字をもとにAIが作りました。</p></section></article></div>''',None,LAST,bc))
 # ---- このサイトについて
 ABOUT=[['項目','内容'],['運営','個人（SHIOKONBU）。<b>自治体の公式サイトではありません</b>'],['記事の作り方','市や区、議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長・区長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','自治体や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']]
 P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w narrow">{crumbs([('トップ','/'),('このサイトについて',None)])}<article><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：「記事を選ぶ」で選んだ自治体やテーマ。選んだ内容は、この端末の中だけに残り、タブを閉じると消えます</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
