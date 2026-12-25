@@ -37,24 +37,34 @@ def tag(k,link=False):
     n=THEMES[k][0];return f'<a class="tag t-{k}" href="/theme/{k}/">{n}</a>' if link else f'<span class="tag t-{k}">{n}</span>'
 def crumbs(l):
     return '<nav class="crumbs" aria-label="パンくず"><ol>'+''.join(f'<li><a href="{u}">{n}</a></li>' if u else f'<li><span aria-current="page">{n}</span></li>' for n,u in l)+'</ol></nav>'
-def card(a,city=True):
+def card(a,city=True,fig=False,theme=True):
     w=f'<span class="when">{a["when"]}</span>' if a.get('when') else ''
-    return (f'<li class="card t-{a["theme"]}" data-theme="{a["theme"]}" data-city="{a["cid"]}"'+(f' data-until="{a["until"]}"' if a.get('until') else '')+
-      f'><a href="{a["u"]}"><span class="tags">{tag(a["theme"])}{f"<span class=ct>{a["city"]}</span>" if city else ""}</span><b>{a["title"]}</b>{w}<span class="ex">{a["lead"]}</span><span class="dt"><time datetime="{a["date"]}">{a["date"].replace("-",".")}</time> 確認<i aria-hidden="true">→</i></span></a></li>')
-def cards(l,city=True):return f'<ul class="cards">{"".join(card(a,city) for a in l)}</ul>'
+    return (f'<li class="card" data-theme="{a["theme"]}" data-city="{a["cid"]}"'+(f' data-until="{a["until"]}"' if a.get('until') else '')+
+      f'><a href="{a["u"]}">{f"""<span class="fig">{a["fig"]}</span>""" if fig else ""}<span class="tags">{tag(a["theme"]) if theme else ""}{f"<span class=ct>{a["city"]}</span>" if city else ""}</span><b>{a["title"]}</b>{w}<span class="ex">{a["lead"]}</span></a></li>')
+def cards(l,city=True,theme=True):return f'<ul class="cards">{"".join(card(a,city,theme=theme) for a in l)}</ul>'
+def leads(l):
+    """トップの注目記事。先頭の1本は図つきで大きく、残りは見出しだけを並べる。"""
+    return f'<ul class="leads">{"".join(card(a,fig=i==0) for i,a in enumerate(l))}</ul>'
+def cityindex(cities,cur=None):
+    """自治体の一覧。地域ごとに1行で、名前を並べる。"""
+    rs=list(dict.fromkeys(c['region'] for c in cities))  # 政令指定都市 / 東京23区 / そのほかの市
+    now=' aria-current="page"'
+    return '<div class="cities">'+''.join(f'<div><h3>{r}</h3><ul>'+''.join(f'<li><a href="/{c["id"]}/"{now if c["id"]==cur else ""}>{c["name"]}</a></li>' for c in cities if c['region']==r)+'</ul></div>' for r in rs)+'</div>'
 def picker(arts,cities=None,themes=True):
-    """選ぶ欄。JSが動かないときは、市やテーマのページへのリンクとして働く。"""
-    def row(key,label,opts):
-        return f'<div class="row" data-key="{key}" role="group" aria-label="{label}を選ぶ"><span class="lb">{label}</span><div class="ops"><a href="#list" data-v="" aria-current="true">すべて<small>{len(arts)}</small></a>'+''.join(f'<a class="{c}" href="{u}" data-v="{v}">{n}<small>{sum(a[k]==v for a in arts)}</small></a>' for v,n,u,c,k in opts)+'</div></div>'
+    """選ぶ欄。自治体は数が増えるので選択リスト（JSが動くときだけ出す）、テーマは横に並べる。
+    テーマは、JSが動かないときはテーマのページへのリンクとして働く。"""
     o=''
-    if cities:o+=row('city','自治体',[(c['id'],c['name'],f'/{c["id"]}/','','cid') for c in cities if any(a['cid']==c['id'] for a in arts)])
-    if themes:o+=row('theme','テーマ',[(k,v[0],f'/theme/{k}/',f't-{k}','theme') for k,v in THEMES.items() if any(a['theme']==k for a in arts)])
+    if themes:
+        ts=[(k,v[0]) for k,v in THEMES.items() if any(a['theme']==k for a in arts)]
+        o+=f'<div class="ops" data-key="theme" role="group" aria-label="テーマを選ぶ"><a href="#list" data-v="" aria-current="true">すべて<small>{len(arts)}</small></a>'+''.join(f'<a href="/theme/{k}/" data-v="{k}">{n}<small>{sum(a["theme"]==k for a in arts)}</small></a>' for k,n in ts)+'</div>'
+    if cities:
+        o+=f'<label class="sel" hidden>自治体<select id="pick-city" data-key="city"><option value="">すべて</option>'+''.join(f'<option value="{c["id"]}">{c["name"]}</option>' for c in cities if any(a['cid']==c['id'] for a in arts))+'</select></label>'
     return f'<div class="pick">{o}</div><p class="cnt" role="status"></p>'
 def with_toc(body):
     hs=[]
     def f(m):hs.append(m[1]);return f'<h2 id="s{len(hs)}">{m[1]}</h2>'
     body=re.sub(r'<h2>(.*?)</h2>',f,body)
-    toc='<nav class="toc" aria-label="目次"><p>目次</p><ol>'+''.join(f'<li><a href="#s{i}">{h}</a></li>' for i,h in enumerate(hs,1))+'</ol></nav>' if len(hs)>2 else ''
+    toc='<details class="toc"><summary>目次</summary><ol>'+''.join(f'<li><a href="#s{i}">{h}</a></li>' for i,h in enumerate(hs,1))+'</ol></details>' if len(hs)>2 else ''
     return toc,body
 LOGO='<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b3bd9"/><path d="M7 25V14h7v11zM16 25V7h9v18z" fill="#fff"/><path d="M19 11h3v3h-3zM19 17h3v3h-3zM9.5 17.5h2v3h-2z" fill="#0b3bd9"/></svg>'
 FOOT='<p>自治体の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>'
@@ -72,8 +82,8 @@ def shell(p,title,desc,body,date=None,ver='',bc=None):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="{NAME}"><meta property="og:type" content="{'article' if date else 'website'}">
 <meta name="google-site-verification" content="MmM3OGz9LIPxBOmE4jR8GdP4vACP_FrchZwBLT3W0sM">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={ver}"><script src="/assets/ga.js" defer></script><script src="/assets/pick.js?v={ver}" defer></script>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False)}</script></head>
-<body><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a><nav aria-label="メインメニュー"><a href="/#city">自治体<span>から選ぶ</span></a><a href="/#list">テーマ<span>から選ぶ</span></a></nav></div></header>
+<body><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a><nav aria-label="メインメニュー"><a href="/#city">自治体</a><a href="/#list">記事</a><a href="/about/">このサイト</a></nav></div></header>
 <main>{body}</main><footer><div class="w">{FOOT}</div></footer></body></html>'''
