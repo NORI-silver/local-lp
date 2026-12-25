@@ -1,5 +1,6 @@
 """ページの部品。見た目は tools/assets/style.css、テーマと自治体の選択は tools/assets/pick.js。"""
 import datetime,html,json,re
+from art import img,CITY_COLOR
 HOST='local.shiokonbu.com';NAME='まちの今'
 # id: (名前, 説明)。色は style.css の .t-<id>
 THEMES={
@@ -15,16 +16,18 @@ THEMES={
 'bosai':('防災・災害','災害への備えと、被害を受けた人への支援。'),
 'kurashi':('くらし','ごみ、窓口、手続き、地域の予定。'),
 }
-# トップの「知りたいことから探す」の見出しと問い。テーマを足したら、ここにも1行足す
-ASK=[('お金と政治',{
-'zaisei':'まちのお金は足りている？','muda':'むだに使われていない？','shicho':'市長や区長は、何をしている？','gikai':'議会で何が決まった？','katsuyaku':'だれが活躍し、何を指摘された？'}),
-('くらしと参加',{
-'kosodate':'子育ての支援は何がある？','kenko':'休日の病院や健診は？','kotsu':'バスや電車はどう変わる？','bosai':'災害への備えは？','kurashi':'ごみ、窓口、手続きは？','sanka':'意見やイベントに参加するには？'})]
+# テーマのページと、トップの棚の見出しに使う問い。テーマを足したら、ここにも1行足す
+ASK={
+'zaisei':'まちのお金は足りている？','muda':'むだに使われていない？','shicho':'市長や区長は、何をしている？','gikai':'議会で何が決まった？','katsuyaku':'だれが活躍し、何を指摘された？',
+'kosodate':'子育ての支援は何がある？','kenko':'休日の病院や健診は？','kotsu':'バスや電車はどう変わる？','bosai':'災害への備えは？','kurashi':'ごみ、窓口、手続きは？','sanka':'意見やイベントに参加するには？'}
+# トップに棚を出すテーマ
+SHELVES=['zaisei','muda','kosodate','katsuyaku','sanka']
 def table(rows,c=''):return f'<div class="t"><table class="{c}">'+''.join('<tr>'+''.join(f'<{"th" if i==0 or j==0 else "td"}>{x}</{"th" if i==0 or j==0 else "td"}>' for j,x in enumerate(r))+'</tr>' for i,r in enumerate(rows))+'</table></div>'
 def bars(rows,me,unit,mx=None):
     m=mx or max(v for _,v,*_ in rows)
     return '<div class="bs">'+''.join(f'<div{" class=me" if n==me else ""}><span>{n}</span><span><i style="width:{max(v/m*100,.5):.1f}%"></i></span><b>{x[0] if x else f"{v}{unit}"}</b></div>' for n,v,*x in rows)+'</div>'
 # ---- 記事の図（データから描く）
+# 色は style.css の .art が、テーマの色に置きかえる
 B,G,K='#0b3bd9','#c3cbdb','#0d1a3a'
 def svg(b,l,h=200):return f'<svg class="art" viewBox="0 0 320 {h}" role="img" aria-label="{l}">{b}</svg>'
 def _t(x,y,t,s,f=K,a='middle'):return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{s}" fill="{f}" text-anchor="{a}" font-weight="700">{t}</text>'
@@ -45,30 +48,46 @@ def tag(k,link=False):
     n=THEMES[k][0];return f'<a class="tag t-{k}" href="/theme/{k}/">{n}</a>' if link else f'<span class="tag t-{k}">{n}</span>'
 def crumbs(l):
     return '<nav class="crumbs" aria-label="パンくず"><ol>'+''.join(f'<li><a href="{u}">{n}</a></li>' if u else f'<li><span aria-current="page">{n}</span></li>' for n,u in l)+'</ol></nav>'
-def card(a,city=True,fig=False,theme=True,ex=None):
-    w=f'<span class="when">{a["when"]}</span>' if a.get('when') else ''
-    return (f'<li class="card" data-theme="{a["theme"]}" data-city="{a["cid"]}"'+(f' data-until="{a["until"]}"' if a.get('until') else '')+
-      f'><a href="{a["u"]}">{f"""<span class="fig">{a["fig"]}<small>{a["cap"]}</small></span>""" if fig else ""}<span class="tags">{tag(a["theme"]) if theme else ""}{f"<span class=ct>{a["city"]}</span>" if city else ""}</span><b>{a["title"]}</b>{w}<span class="ex">{ex or a["lead"]}</span></a></li>')
-def cards(l,city=True,theme=True):return f'<ul class="cards">{"".join(card(a,city,theme=theme) for a in l)}</ul>'
-def leads(l):
-    """トップの注目記事。先頭の1本は図つきで大きく、残りは見出しだけを並べる。"""
-    return f'<ul class="leads">{"".join(card(a,fig=i==0) for i,a in enumerate(l))}</ul>'
+def cicon(i,n,c=''):
+    """まちの小さな絵。白い絵も見えるように、まちの色の丸に置く"""
+    return img('c-'+i,n,('cc '+c).strip()).replace('<img ',f'<img{citybg(i)} ')
+def card(a,city=True,theme=True,ex=None):
+    """画像が主役のカード。theme=False のときは、まちの絵を大きく出す。city と theme の両方を出すときは、まちの絵を小さく添える。"""
+    cc="c-"+a["cid"]
+    pic=(f'<span class="pic">{img(a["theme"],150)}{cicon(a["cid"],44,"ci") if city else ""}' if theme else f'<span class="pic"{citybg(a["cid"])}>{img(cc,150)}')+(f'<span class="when">{a["when"]}</span>' if a.get('when') else '')+'</span>'
+    return (f'<li class="card t-{a["theme"]}" data-theme="{a["theme"]}" data-city="{a["cid"]}"'+(f' data-until="{a["until"]}"' if a.get('until') else '')+
+      f'><a href="{a["u"]}">{pic}<span class="tx"><span class="tags">{f"<span class=ct>{a['city']}</span>" if city else ""}{tag(a["theme"]) if theme else ""}</span><b>{a["title"]}</b><span class="ex">{ex or a["lead"]}</span></span></a></li>')
+def cards(l,city=True,theme=True):return f'<ul class="cards">{"".join(card(a,city,theme) for a in l)}</ul>'
+def shelf(title,l,u=None,**k):
+    """横に送って見る棚。PCでは左右のボタンも出す（pick.js）。"""
+    h=f'<a href="{u}">{title}<span class="ar" aria-hidden="true"></span></a>' if u else title
+    return f'<section class="shelf"><div class="sh"><h2>{h}</h2><div class="mv" hidden><button type="button" data-d="-1" aria-label="前へ"></button><button type="button" data-d="1" aria-label="次へ"></button></div></div><ul class="cards row">{"".join(card(a,**k) for a in l)}</ul></section>'
+def citybg(i):return f' style="--cb:{CITY_COLOR[i]}"' if i in CITY_COLOR else ''
 def cityindex(cities,cur=None):
-    """まちを選ぶボタン。cur のまちは出さない。"""
-    return '<ul class="cities">'+''.join(f'<li><a href="/{c["id"]}/">{c["name"]}</a></li>' for c in cities if c['id']!=cur)+'</ul>'
-def asks(themes):
-    """知りたいことから探す。問いの形で、テーマのページへ案内する。"""
-    return '<div class="asks">'+''.join(f'<div><h3>{g}</h3><ul>'+''.join(f'<li><a href="/theme/{k}/"><b>{q}</b><small>{THEMES[k][0]}</small></a></li>' for k,q in d.items() if k in themes)+'</ul></div>' for g,d in ASK)+'</div>'
-def picker(arts,cities=None,themes=True):
-    """選ぶ欄。まちは数が増えるので選択リスト（JSが動くときだけ出す）、テーマは全部見えるように並べる。
-    テーマは、JSが動かないときはテーマのページへのリンクとして働く。"""
-    o=''
-    if themes:
-        ts=[(k,v[0]) for k,v in THEMES.items() if any(a['theme']==k for a in arts)]
-        o+=f'<div class="ops" data-key="theme" role="group" aria-label="テーマを選ぶ"><a href="#list" data-v="" aria-current="true">すべて<small>{len(arts)}</small></a>'+''.join(f'<a href="/theme/{k}/" data-v="{k}">{n}<small>{sum(a["theme"]==k for a in arts)}</small></a>' for k,n in ts)+'</div>'
-    if cities:
-        o+=f'<label class="sel" hidden>まち<select id="pick-city" data-key="city"><option value="">すべて</option>'+''.join(f'<option value="{c["id"]}">{c["name"]}</option>' for c in cities if any(a['cid']==c['id'] for a in arts))+'</select></label>'
-    return f'<div class="pick">{o}</div><p class="cnt" role="status"></p>'
+    """まちを選ぶボタン。絵と地の色は art.py。cur のまちは出さない。"""
+    return '<ul class="cities">'+''.join(f'<li><a href="/{c["id"]}/"{citybg(c["id"])}>{img("c-"+c["id"],96)}<b>{c["name"]}</b></a></li>' for c in cities if c['id']!=cur)+'</ul>'
+def strip(arts,cur=None,pick=False):
+    """横に並ぶテーマのアイコン。pick=True はその場でしぼり込む（JSが動かないときはテーマのページへのリンク）。"""
+    now=lambda k:' aria-current="true"' if (cur or '')==k and cur is not None else ''
+    n=lambda k:f'<small>{sum(a["theme"]==k or not k for a in arts)}</small>' if pick else ''
+    li=[('','すべて','#list' if pick else '/search/','all')]+[(k,v[0],f'/theme/{k}/',k) for k,v in THEMES.items() if any(a['theme']==k for a in arts)]
+    return f'<nav class="strip" aria-label="テーマを選ぶ"><div class="w"{" data-key=theme" if pick else ""}>'+''.join(f'<a href="{u}" data-v="{k}"{now(k)}>{img(i,34)}<span>{t}{n(k)}</span></a>' for k,t,u,i in li)+'</div></nav>'
+def citypick(arts,cities):
+    """まちでしぼり込む欄（JSが動くときだけ出す）"""
+    cs=[c for c in cities if any(a['cid']==c['id'] for a in arts)]
+    return '<div class="ops" data-key="city" role="group" aria-label="まちを選ぶ" hidden><a href="#list" data-v="">すべて<small></small></a>'+''.join(f'<a href="/{c["id"]}/" data-v="{c["id"]}">{cicon(c["id"],30)}{c["name"]}<small></small></a>' for c in cs)+'</div>'
+CNT='<p class="cnt" role="status"></p>'
+NONE='<p class="zero" hidden>当てはまる記事がありません。条件を減らしてください。</p>'
+def finder(cities,arts):
+    """さがす画面。どのページでも、上の検索バーから開く。選んだ中身は pick.js がこの端末の中だけで受け渡す。"""
+    op=lambda n,v,t,i='',on='':f'<label class="op"><input type="radio" name="{n}" value="{v}"{on}><span>{i}{t}</span></label>'
+    ts=[k for k in THEMES if any(a['theme']==k for a in arts)]
+    return f'''<dialog class="find" id="find" aria-labelledby="fh"><form method="dialog"><div class="fh"><h2 id="fh">記事をさがす</h2><button class="x" type="button" aria-label="閉じる"></button></div>
+<div class="fb"><label class="fq">言葉でさがす<input type="search" name="q" placeholder="例：給食、ごみ、借金" autocomplete="off" enterkeyhint="search"></label>
+<fieldset><legend>どのまち？</legend><div>{op("city","","すべて",on=" checked")}{"".join(op("city",c["id"],c["name"],cicon(c["id"],40)) for c in cities)}</div></fieldset>
+<fieldset><legend>何を知りたい？</legend><div>{op("theme","","すべて",on=" checked")}{"".join(op("theme",k,THEMES[k][0],img(k,40)) for k in ts)}</div></fieldset>
+<label class="sw"><input type="checkbox" name="due" value="1"><span>締め切りや日程がある記事だけ</span></label></div>
+<div class="ff"><button class="clr" type="button">すべて消す</button><button class="go" type="submit">記事を見る</button></div></form></dialog>'''
 def with_toc(body):
     hs=[]
     def f(m):hs.append(m[1]);return f'<h2 id="s{len(hs)}">{m[1]}</h2>'
@@ -77,7 +96,14 @@ def with_toc(body):
     return toc,body
 LOGO='<img src="/assets/icon-64.png" width="32" height="32" alt="">'
 FOOT='<p>自治体の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>'
-def shell(p,title,desc,body,date=None,ver='',bc=None):
+_i=lambda d:f'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+LENS=_i('<circle cx="10.5" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>')
+TABS=[('/','ホーム',_i('<path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4Z"/>')),('/search/','さがす',LENS),('/#city','まち',_i('<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>')),('/ranking/','ランキング',_i('<path d="M4 20v-7h4.500v7M9.500 20V5h5v15M15.500 20v-10H20v10M3 20h18"/>'))]
+def bar(big=False,city='',theme=''):
+    """検索バー。押すと finder が開く。JSが動かないときは /search/ へのリンク。"""
+    f=lambda k,h,v,d:f'<span class="sg"><small>{h}</small><b data-s="{k}"{" class=set" if v else ""}>{v or d}</b></span>'
+    return f'<a class="bar{" big" if big else ""}" href="/search/" data-city="{city}" data-theme="{theme}" aria-haspopup="dialog">{f("city","まち",city,"どのまち？")}{f("theme","知りたいこと",theme and THEMES[theme][0],"何を知りたい？")}<span class="go-i">{LENS}<i>さがす</i></span></a>'
+def shell(p,title,desc,body,date=None,ver='',bc=None,find='',ctx=('','')):
     e=html.escape;u=f'https://{HOST}{p}';h1=re.sub('<.*?>','',re.search(r'<h1[^>]*>(.*?)</h1>',body)[1])
     ty='WebSite' if p=='/' else 'Article' if date else 'WebPage' if p=='/about/' else 'CollectionPage'
     ld={'@type':ty,'headline' if ty=='Article' else 'name':NAME if p=='/' else h1,'url':u,'inLanguage':'ja'}
@@ -91,8 +117,8 @@ def shell(p,title,desc,body,date=None,ver='',bc=None):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="{NAME}"><meta property="og:type" content="{'article' if date else 'website'}">
 <meta name="google-site-verification" content="MmM3OGz9LIPxBOmE4jR8GdP4vACP_FrchZwBLT3W0sM">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={ver}"><script src="/assets/ga.js" defer></script><script src="/assets/pick.js?v={ver}" defer></script>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False)}</script></head>
-<body><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a><nav aria-label="メインメニュー"><a href="/#city">まち</a><a href="/#theme">テーマ</a><a href="/ranking/">ランキング</a></nav></div></header>
-<main>{body}</main><footer><div class="w">{FOOT}</div></footer></body></html>'''
+<body{' class=top' if p=='/' else ''}><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a>{bar(False,*ctx)}<nav aria-label="メインメニュー"><a href="/#city">まち</a><a href="/search/">記事</a><a href="/ranking/">ランキング</a></nav></div></header>
+<main>{body}</main><div class="sky" aria-hidden="true"></div><footer><div class="w">{FOOT}</div></footer><nav class="tabs" aria-label="下のメニュー">{"".join(f'<a href="{u}"'+(' aria-current="page"' if u==p else '')+f'>{i}{n}</a>' for u,n,i in TABS)}</nav>{find}</body></html>'''
