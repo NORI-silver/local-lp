@@ -7,19 +7,20 @@ from cities import CITIES
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
 assert len({a['u'] for a in ALL})==len(ALL);assert all(a['theme'] in THEMES for a in ALL)
+MORE='<button class="go more-btn" type="button" hidden>もっと見る</button>'
 P=[]  # (path,title,desc,body,記事の確認日 or None,sitemapの日付,パンくず)
 LAST=max(a['date'] for a in ALL)
 # ---- トップ
 def themes_of(c):return [k for k in THEMES if any(a['theme']==k for a in c['arts'])]
-def citycard(c):return f'<li><a href="/{c["id"]}/"><small>{c["pref"]}</small><b>{c["name"]}</b><span>{"・".join(THEMES[k][0] for k in themes_of(c))}</span><em>{len(c["arts"])}本の記事</em></a></li>'
-regions=list(dict.fromkeys(c['region'] for c in CITIES))
+def citycard(c):return f'<li><a href="/{c["id"]}/"><small>{c["pref"]}</small><b>{c["name"]}</b><span>{"、".join(c["name"][-1]+"長" if k=="shicho" else THEMES[k][0] for k in themes_of(c))}</span><em>{len(c["arts"])}本の記事</em></a></li>'
+regions=list(dict.fromkeys(c['region'] for c in CITIES))  # 政令指定都市 / 東京23区 / そのほかの市
 pick_city=''.join((f'<h3>{r}</h3>' if len(regions)>1 else '')+f'<ul class="cities">{"".join(citycard(c) for c in CITIES if c["region"]==r)}</ul>' for r in regions)
 # 新着は、市が片寄らないように1本ずつ交互に並べる
 mixed=[a for i in range(max(len(c['arts']) for c in CITIES)) for c in CITIES for a in c['arts'][i:i+1]]
-P.append(('/','まちの今｜自治体ごとに、財政・市長の公約・議会・くらしを記事で','市の財政、市長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
-f'''<div class="band"><div class="w hero"><div><h1>自分のまちの今を、テーマで選んで読む</h1><p>市の財政、市長の公約、議会、子育て、手続きの締め切り。公表された資料をもとに、自治体ごとに記事にしています。</p></div>
-<section id="city" aria-labelledby="ch"><h2 id="ch">自治体を選ぶ</h2>{pick_city}<p class="n">人口の多い市から順に増やしています。次は大阪市、名古屋市、札幌市の予定です。</p></section></div></div>
-<div class="w"><section id="list"><h2>記事を選ぶ</h2>{picker(ALL,CITIES)}{cards(mixed)}</section></div>''',None,LAST,None))
+P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
+f'''<div class="band"><div class="w hero"><div><h1>自分のまちの今を、テーマで選んで読む</h1><p>財政、市長や区長の公約、議会、子育て、手続きの締め切り。公表された資料をもとに、自治体ごとに記事にしています。</p></div>
+<section id="city" aria-labelledby="ch"><h2 id="ch">自治体を選ぶ</h2>{pick_city}<p class="n">大きな都市から順に増やしています。次は神戸市、京都市、さいたま市と、東京の江戸川区、足立区の予定です。</p></section></div></div>
+<div class="w"><section id="list"><h2>記事を選ぶ</h2>{picker(ALL,CITIES)}{cards(mixed)}{MORE}</section></div>''',None,LAST,None))
 # ---- 自治体
 for c in CITIES:
     m={a['slug']:a for a in c['arts']};bc=[('トップ','/'),(c['name'],None)]
@@ -27,7 +28,7 @@ for c in CITIES:
     old=f'<p class="old" data-checked="{c["updated"]}" hidden>最後の確認から2週間以上たっています。必ずリンク先で最新の情報を確かめてください。</p>' if c.get('weekly') else ''
     P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="band"><div class="w">{crumbs(bc)}<div class="cityhead"><div><p class="pref">{c["pref"]}</p><h1>{c["name"]}の今</h1><p>{c["lead"]}</p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div>
 <section class="points" aria-labelledby="ph"><h2 id="ph">{c["name"]}のポイント</h2><ul>{pts}</ul></section></div></div></div>
-<div class="w"><section id="list"><h2>{c["name"]}の記事をテーマで選ぶ</h2>{picker(c["arts"])}{cards(c["arts"],False)}</section>
+<div class="w"><section id="list"><h2>{c["name"]}の記事をテーマで選ぶ</h2>{picker(c["arts"])}{cards(c["arts"],False)}{MORE}</section>
 <section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul><p><a href="/#city">ほかの自治体を選ぶ</a></p></section></div>''',None,max(a['date'] for a in c['arts']),bc))
 # ---- テーマ
 for k,(n,d) in THEMES.items():
@@ -35,7 +36,7 @@ for k,(n,d) in THEMES.items():
     if not l:continue
     cs=[c for c in CITIES if any(a['cid']==c['id'] for a in l)];bc=[('トップ','/'),(n,None)]
     P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="band t-{k} tint"><div class="w">{crumbs(bc)}<h1>{n}の記事</h1><p>{d}</p></div></div>
-<div class="w"><section id="list"><h2 class="vh">記事の一覧</h2>{picker(l,cs,False) if len(cs)>1 else ''}{cards(l)}</section>
+<div class="w"><section id="list"><h2 class="vh">記事の一覧</h2>{picker(l,cs,False) if len(cs)>1 else ''}{cards(l)}{MORE}</section>
 <section class="more"><h2>ほかのテーマ</h2><p class="tags">{"".join(tag(x,True) for x in THEMES if x!=k and any(a["theme"]==x for a in ALL))}</p></section></div>''',None,max(a['date'] for a in l),bc))
 # ---- 記事
 for a in ALL:
@@ -49,7 +50,7 @@ for a in ALL:
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for t,u in a["src"])}</ul><p class="n">公表された資料と報道をもとに、AIが書いた記事です。変わることがあるので、手続きの前にリンク先を確かめてください。</p></section></article></div>
 <div class="w rel"><h2>{c["name"]}のほかの記事</h2><ul class="cards" data-max="3">{"".join(card(x,False) for x in rel)}</ul><p><a class="go" href="/{c["id"]}/">{c["name"]}の記事をすべて見る</a></p></div>''',a['date'],a['date'],bc))
 # ---- このサイトについて
-ABOUT=[['項目','内容'],['運営','個人（SHIOKONBU）。<b>市の公式サイトではありません</b>'],['記事の作り方','市や議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['市議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','市や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']]
+ABOUT=[['項目','内容'],['運営','個人（SHIOKONBU）。<b>自治体の公式サイトではありません</b>'],['記事の作り方','市や区、議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長・区長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','自治体や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']]
 P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w narrow">{crumbs([('トップ','/'),('このサイトについて',None)])}<article><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：「記事を選ぶ」で選んだ自治体やテーマ。選んだ内容は、この端末の中だけに残り、タブを閉じると消えます</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
 # ---- 書き出し
 shutil.rmtree(OUT,ignore_errors=True);os.makedirs(OUT+'/assets')

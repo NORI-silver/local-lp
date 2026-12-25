@@ -3,9 +3,9 @@ import datetime,html,json,re
 HOST='local.shiokonbu.com';NAME='まちの今'
 # id: (名前, 説明)。色は style.css の .t-<id>
 THEMES={
-'zaisei':('財政','市の収入、借金、これから足りなくなるお金。家計に置きかえて読めるように書いています。'),
-'shicho':('市長','市長の公約と、公表された動き。良い悪いの判定はしません。'),
-'gikai':('議会','市議会で決まったこと、意見が分かれたこと。'),
+'zaisei':('財政','市や区の収入、借金、これから足りなくなるお金。家計に置きかえて読めるように書いています。'),
+'shicho':('市長・区長','市長や区長の公約、選挙の日程、公表された動き。良い悪いの判定はしません。'),
+'gikai':('議会','市議会や区議会で決まったこと、意見が分かれたこと。'),
 'kosodate':('子育て','医療費、給食、給付金など、子どもと家庭に関わること。'),
 'kenko':('医療・健康','休日や夜の診療、健診の補助など。'),
 'kotsu':('交通','バス、鉄道、免許の返納など、毎日の移動に関わること。'),
@@ -16,6 +16,21 @@ def table(rows,c=''):return f'<div class="t"><table class="{c}">'+''.join('<tr>'
 def bars(rows,me,unit,mx=None):
     m=mx or max(v for _,v,*_ in rows)
     return '<div class="bs">'+''.join(f'<div{" class=me" if n==me else ""}><span>{n}</span><span><i style="width:{max(v/m*100,.5):.1f}%"></i></span><b>{x[0] if x else f"{v}{unit}"}</b></div>' for n,v,*x in rows)+'</div>'
+# ---- 記事の図（データから描く）
+B,G,K='#0b3bd9','#c3cbdb','#0d1a3a'
+def svg(b,l,h=200):return f'<svg class="art" viewBox="0 0 320 {h}" role="img" aria-label="{l}">{b}</svg>'
+def _t(x,y,t,s,f=K,a='middle'):return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{s}" fill="{f}" text-anchor="{a}" font-weight="700">{t}</text>'
+def fig_cols(rows,label,me=-1):
+    """棒グラフ。rows: [(下の名前, 値, 棒の上の文字)]。高さは0からの比例。me: 青くする棒"""
+    n=len(rows);w=320/n;m=max(r[1] for r in rows);me%=n;s=14 if n<5 else 12
+    return svg(''.join(f'<rect x="{i*w+w*.1:.1f}" y="{176-v/m*146:.1f}" width="{w*.8:.1f}" height="{v/m*146:.1f}" rx="3" fill="{B if i==me else G}"/>'+_t(i*w+w/2,168-v/m*146,t,s+1)+_t(i*w+w/2,195,k,s-1) for i,(k,v,t) in enumerate(rows)),label)
+def fig_big(num,unit,label):
+    """1つの数字を大きく見せる図"""
+    return svg(_t(160,82,num,min(84,int(300/max(len(num)*.62,1))),B)+_t(160,120,unit,17),label,136)
+def maker(cid,date):
+    """記事を作る関数を返す。u は /<自治体>/<slug>/"""
+    def art(slug,theme,title,lead,points,body,src,fig='',cap=''):return dict(slug=slug,u=f'/{cid}/{slug}/',theme=theme,title=title,lead=lead,points=points,body=body,src=src,fig=fig,cap=cap,date=date)
+    return art
 def jd(s):
     d=datetime.date.fromisoformat(s);return f"{d.year}年{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）"
 def tag(k,link=False):
@@ -42,7 +57,7 @@ def with_toc(body):
     toc='<nav class="toc" aria-label="目次"><p>目次</p><ol>'+''.join(f'<li><a href="#s{i}">{h}</a></li>' for i,h in enumerate(hs,1))+'</ol></nav>' if len(hs)>2 else ''
     return toc,body
 LOGO='<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b3bd9"/><path d="M7 25V14h7v11zM16 25V7h9v18z" fill="#fff"/><path d="M19 11h3v3h-3zM19 17h3v3h-3zM9.5 17.5h2v3h-2z" fill="#0b3bd9"/></svg>'
-FOOT='<p>市の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>'
+FOOT='<p>自治体の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>'
 def shell(p,title,desc,body,date=None,ver='',bc=None):
     e=html.escape;u=f'https://{HOST}{p}';h1=re.sub('<.*?>','',re.search(r'<h1[^>]*>(.*?)</h1>',body)[1])
     ty='WebSite' if p=='/' else 'Article' if date else 'WebPage' if p=='/about/' else 'CollectionPage'

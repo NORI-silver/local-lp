@@ -8,6 +8,7 @@
   all("[data-max]").forEach(function(l){ all(".card", l).slice(+l.dataset.max).forEach(function(e){ e.remove(); }); });
 
   var pick = document.querySelector(".pick");
+  var more = document.querySelector(".more-btn"), STEP = 18, shown = STEP;
   if (!pick) return;
   var rows = all(".row", pick), items = all("#list .card"), cnt = document.querySelector(".cnt"), key = "pick:" + location.pathname, sel = {};
   try { sel = JSON.parse(sessionStorage.getItem(key)) || {}; } catch (e) {}
@@ -21,7 +22,7 @@
   }
   function draw(){
     var n = 0;
-    items.forEach(function(c){ c.hidden = !match(c); n += !c.hidden; });
+    items.forEach(function(c){ var ok = match(c); n += ok; c.hidden = !ok || n > shown; });
     rows.forEach(function(r){
       var k = r.dataset.key;
       all("a", r).forEach(function(a){
@@ -32,6 +33,7 @@
       });
     });
     cnt.textContent = n + "本の記事";
+    if (more) more.hidden = n <= shown;
   }
   pick.addEventListener("click", function(e){
     var a = e.target.closest("a");
@@ -39,10 +41,17 @@
     e.preventDefault();
     var k = a.closest(".row").dataset.key, v = a.dataset.v;
     sel[k] = v;
+    shown = STEP;
     // 記事のない組み合わせになったら、もう一方の選択を外す
     if (!items.some(function(c){ return match(c); })) rows.forEach(function(r){ if (r.dataset.key !== k) sel[r.dataset.key] = ""; });
     try { sessionStorage.setItem(key, JSON.stringify(sel)); } catch (e) {}
     draw();
+  });
+  if (more) more.addEventListener("click", function(){
+    var next = items.filter(function(c){ return match(c); })[shown];
+    shown += STEP;
+    draw();
+    if (next) next.querySelector("a").focus({preventScroll: true});
   });
   draw();
 })();
