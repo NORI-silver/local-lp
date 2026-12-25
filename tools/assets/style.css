@@ -1,5 +1,5 @@
 :root{--ink:#0d1a3a;--fg:#1d2538;--sub:#566077;--ln:#dfe4ee;--soft:#f3f6fc;--ac:#0b3bd9;--c:var(--ac);--cb:#eaf0ff;--f:"LINE Seed JP","Hiragino Sans","Noto Sans JP",sans-serif}
-.t-zaisei{--c:#0b3bd9;--cb:#e8eeff}.t-shicho{--c:#7a2fc4;--cb:#f4eafd}.t-gikai{--c:#4a5568;--cb:#edf0f5}.t-kosodate{--c:#c02a6b;--cb:#fdeaf2}.t-kenko{--c:#0b7a5b;--cb:#e3f6ef}.t-kotsu{--c:#0a7396;--cb:#e2f4fa}.t-bosai{--c:#c2361b;--cb:#fdece8}.t-kurashi{--c:#8a5a00;--cb:#fdf3dc}
+.t-zaisei{--c:#0b3bd9;--cb:#e8eeff}.t-shicho{--c:#7a2fc4;--cb:#f4eafd}.t-gikai{--c:#4a5568;--cb:#edf0f5}.t-muda{--c:#5a6400;--cb:#f2f5d6}.t-katsuyaku{--c:#1d5480;--cb:#e4eff8}.t-sanka{--c:#2f7520;--cb:#e8f5e2}.t-kosodate{--c:#c02a6b;--cb:#fdeaf2}.t-kenko{--c:#0b7a5b;--cb:#e3f6ef}.t-kotsu{--c:#0a7396;--cb:#e2f4fa}.t-bosai{--c:#c2361b;--cb:#fdece8}.t-kurashi{--c:#8a5a00;--cb:#fdf3dc}
 *{box-sizing:border-box}html{color-scheme:only light;background:#fff;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 body{margin:0;color:var(--fg);font:400 16px/1.85 var(--f);font-feature-settings:"palt";overflow-wrap:break-word}
 a{color:var(--ac);text-underline-offset:.2em;text-decoration-thickness:1px}:focus-visible{outline:3px solid #7d9dff;outline-offset:2px;border-radius:4px}[hidden]{display:none!important}

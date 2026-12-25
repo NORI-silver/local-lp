@@ -19,7 +19,7 @@ pick_city=''.join((f'<h3>{r}</h3>' if len(regions)>1 else '')+f'<ul class="citie
 # 新着は、市が片寄らないように1本ずつ交互に並べる
 mixed=[a for i in range(max(len(c['arts']) for c in CITIES)) for c in CITIES for a in c['arts'][i:i+1]]
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
-f'''<div class="band"><div class="w hero"><div><h1>自分のまちの今を、テーマで選んで読む</h1><p>財政、市長や区長の公約、議会、子育て、手続きの締め切り。公表された資料をもとに、自治体ごとに記事にしています。</p></div>
+f'''<div class="band"><div class="w hero"><div><h1>自分のまちの今を、テーマで選んで読む</h1><p>財政、むだの指摘、市長と議員の動き、参加できる機会、子育て、手続きの締め切り。公表された資料をもとに、自治体ごとに記事にしています。</p></div>
 <section id="city" aria-labelledby="ch"><h2 id="ch">自治体を選ぶ</h2>{pick_city}<p class="n">大きな都市から順に増やしています。次は神戸市、京都市、さいたま市と、東京の江戸川区、足立区の予定です。</p></section></div></div>
 <div class="w"><section class="torank"><h2>比較とランキング</h2><p>財政、待機児童、人口、ごみの量。10の市と区を同じ年度の数字で並べ、うまくいっている所と苦しい所をまとめました。</p><p><a href="/ranking/">ランキングを見る</a></p></section>
 <section id="list"><h2>記事を選ぶ</h2>{picker(ALL,CITIES)}{cards(mixed)}{MORE}</section></div>''',None,LAST,None))
@@ -61,7 +61,7 @@ P.append(('/ranking/','市と東京の区のランキング｜財政・待機児
 <nav class="toc" aria-label="項目"><p>項目から選ぶ</p><ol>{"".join(f'<li><a href="#{i}">{h}</a></li>' for i,h in RL[1:])}</ol></nav>
 <h2>財政の項目ごとの順位</h2><p>2024年度の決算です。</p>{items}
 <h2>くらしの項目ごとの順位</h2>
-<section id="taiki"><h3>待機児童の少なさ</h3><p>保育所などに申し込み、条件を満たしているのに入れなかった子どもの数です。2026年4月1日の時点です。希望の園に入れず待っている子の一部は、国の決まりで数に入りません。ゼロでも、だれもが希望どおりに入れたという意味ではありません。</p>{ranking.rows(ranking.TAIKI,True,"{}人",cn)}{ranking.TAIKI_NOTE}</section>
+<section id="taiki"><h3>待機児童の少なさ</h3><p>保育所などに申し込み、条件を満たしているのに入れなかった子どもの数です。2026年4月1日の時点です。希望の園に入れず待っている子の一部は、国の決まりで数に入りません。ゼロでも、だれもが希望どおりに入れたという意味ではありません。</p>{ranking.rows(ranking.TAIKI,True,"{}人",cn)}</section>
 <section id="jinko"><h3>人口の増え方</h3><p>2025年1月1日から2026年1月1日までの、住民の数の増減です。増えている街は選ばれているとも言えますが、保育所や学校が足りなくなる課題も出ます。</p>{ranking.rows(ranking.POP,False,"",cn,f=lambda v:"横ばい" if v==0 else f"{v:+.2f}%")}</section>
 <section id="gomi"><h3>ごみの少なさ</h3><p>2024年度に、1人が1日に出したごみの量です。お店や会社のごみも含むため、働く人や観光客が多い街は多くなります。20の政令指定都市の平均は852グラムです。</p>{ranking.rows(ranking.GOMI,True,"{}g",cn)}<p class="n">東京の区は23区をまとめて集計しているため、佐倉市は同じ形の数字を確認できていないため、入れていません。</p></section>
 <section><h2>順位を見るときの注意</h2><ul><li>順位は、この10の自治体の中だけのものです。全国の順位ではありません</li><li>数字は結果を表すもので、理由までは分かりません。市長や職員の良し悪しを決めるものではありません</li><li>街の大きさ、年齢の割合、受け持つ仕事が違うため、差がそのまま実力の差とは限りません</li></ul></section>

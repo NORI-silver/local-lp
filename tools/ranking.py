@@ -9,6 +9,7 @@ SRC=[('地方公共団体の主要財政指標一覧（総務省）','https://ww
 ('待機児童（川崎市）','https://www.city.kawasaki.jp/templates/prs/450/0000186972.html'),
 ('待機児童（名古屋市）','https://www.city.nagoya.jp/houdou/_res/projects/project_houdou/_page_/003/004/631/hoikuhoudou.pdf'),
 ('待機児童（札幌市）','https://kosodate.city.sapporo.jp/mokuteki/azukeru/hoiku/ninka/838.html'),
+('待機児童（福岡県内）','https://www.pref.fukuoka.lg.jp/uploaded/attachment/296495.pdf'),
 ('待機児童の確認に使ったページ（佐倉市、保活の味方）','https://www.hokatsunomikata.com/taiki_infos/584'),
 ('1人1日のごみの量（川崎市）','https://www.city.kawasaki.jp/300/page/0000186331.html'),
 ('1人1日のごみの量、政令指定都市（東京23区のごみ問題を考える）','https://wa8823.hatenablog.com/entry/2026/03/28/%E3%80%90_%E6%94%BF%E4%BB%A4%E6%8C%87%E5%AE%9A%E9%83%BD%E5%B8%82%E3%80%91%E4%B8%80%E8%88%AC%E5%BB%83%E6%A3%84%E7%89%A9%E5%87%A6%E7%90%86%E5%AE%9F%E6%85%8B%E8%AA%BF%E6%9F%BB%E7%B5%90%E6%9E%9C%EF%BC%88')]
@@ -18,7 +19,7 @@ FIN=dict(yokohama=(.95,99.0,9.2,114.9,65.5,1.9),osaka=(.94,89.8,.1,None,52.7,12.
  fukuoka=(.87,93.6,7.7,58.8,66.9,8.3),kawasaki=(1.06,99.3,8.4,111.4,56.0,2.0),sakura=(.84,95.6,2.2,None,16.7,8.3),
  setagaya=(.68,81.8,-1.5,None,4.4,16.7),nerima=(.45,81.3,-2.1,None,6.3,16.2),ota=(.54,78.7,-2.3,None,3.0,15.8))
 POP=dict(fukuoka=.79,osaka=.71,nerima=.62,ota=.61,setagaya=.59,kawasaki=.48,nagoya=.34,yokohama=0,sapporo=-.06,sakura=-.60)
-TAIKI=dict(yokohama=0,osaka=0,sapporo=0,sakura=0,nagoya=0,kawasaki=0,nerima=6,ota=48,setagaya=166)
+TAIKI=dict(yokohama=0,osaka=0,sapporo=0,sakura=0,nagoya=0,kawasaki=0,fukuoka=1,nerima=6,ota=48,setagaya=166)
 GOMI=dict(kawasaki=705,yokohama=752,sapporo=794,nagoya=833,fukuoka=852,osaka=954)
 # 項目: 列, id, 見出し, 小さいほど良いか, 書式, 説明, 区も並べるか
 ITEMS=[
@@ -61,4 +62,3 @@ VOICE=[ # うまくいっている所 / 苦しい所
 ('ota','決まった支出の割合が最も低く、借金も少ない','待機児童が48人いる','/ota/zaisei/'),
 ('nerima','返済の負担がなく、貯金も多い','区は、いまの使い方なら基金が数年で底をつくと見込む','/nerima/zaisei/'),
 ('setagaya','1人あたりの貯金が、10の中でいちばん多い','待機児童が166人で、全国でも多い','/setagaya/zaisei/')]
-TAIKI_NOTE='<p class="n">福岡市は、同じ日の数字をまだ確認できていないため、入れていません。</p>'
