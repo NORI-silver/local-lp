@@ -28,7 +28,7 @@ due=sorted((a for a in ALL if a.get('until') and a.get('when')),key=lambda a:a['
 assert set(ASK)==set(THEMES)
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
 f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/assets/kv-1200.webp 1200w,/assets/kv-2400.webp 2400w" sizes="100vw" width="2400" height="1165" alt="" fetchpriority="high"></div><div class="w"><div class="hero-copy"><h1>あなたのまちで、いま何が起きている？</h1><p>まちのお金、市長や議会の動き、くらしの制度。市や区が出した資料を、短い記事にまとめています。</p>{bar(True)}</div></div></div>
-<div class="home">{strip(ALL)}<div class="w"><section id="city"><h2>まちを選ぶ</h2>{cityindex(CITIES)}<p class="n">いま読めるのは、この{len(CITIES)}の市と区です。次は京都市、さいたま市、江戸川区、足立区を予定しています。</p></section>
+<div class="home">{strip(ALL)}<div class="w"><section id="city"><h2>まちを選ぶ</h2>{cityindex(CITIES)}<p class="n">いま読めるのは、この{len(CITIES)}の市と区です。</p></section>
 <section id="zenkoku"><div class="mbox"><h2>ほかのまちも、数字で読めます</h2><p>全国{len(ranking.T):,}の市区町村すべてについて、お金の使い道を前の年や似たまちと比べました。</p>{machi.picker()}<p><a class="go" href="/machi/">都道府県から選ぶ</a></p></div></section>
 {shelf("注目の記事",top[:8])}
 {shelf("締め切りや日程が近い",due[:12])}
@@ -79,7 +79,7 @@ P.append(('/ranking/',f'全国{NT:,}の市区町村ランキング｜財政・�
 <label>くらべる項目<select name="i">{opt((k,x[1]) for k,x in enumerate(ranking.ITEMS))}</select></label><label>都道府県<select name="p">{opt([("","全国")]+list(enumerate(ranking.PREF,1)))}</select></label><label>まちの大きさ<select name="s">{opt([("","すべて")]+list(enumerate(ranking.SIZE)))}</select></label><label>並べ方<select name="o">{opt([("","良い順"),("1","低い順位から")])}</select></label></form>
 <div class="rt"><h2 id="rh">財政の総合</h2><p id="rd">{ranking.ITEMS[0][6]}</p></div><p class="cnt" id="rc" role="status">全国の上位20</p><ol class="rk" id="rl">{ranking.top()}</ol><button class="go more-btn" id="rm" type="button" hidden>もっと見る</button></section>
 <section id="size"><h2>同じくらいの大きさで比べる</h2><p>人口の少ない町や村は、1人あたりの貯金が多く出やすいなど、大きさによる違いがあります。財政の総合の点数を、大きさごとに分けて並べました。</p><dl class="gb">{ranking.bysize()}</dl></section>
-<section id="matome"><h2>記事を読める10のまちの順位</h2><p>財政の順位は、市は全国の{len(ranking.MUNI):,}市町村、区は東京23区の中での順位です。</p><dl class="gb">{ranking.ours()}</dl></section>
+<section id="matome"><h2>記事を読める{len(CITIES)}のまちの順位</h2><p>財政の順位は、市は全国の{len(ranking.MUNI):,}市町村、区は東京23区の中での順位です。</p><dl class="gb">{ranking.ours()}</dl></section>
 <section><h2>くらべた項目</h2><dl class="def">{"".join(f'<div><dt>{x[1]}<small>{x[5]}</small></dt><dd>{x[6]}</dd></div>' for x in ranking.ITEMS)}</dl></section>
 <section><h2>順位を見るときの注意</h2><ul><li>数字は結果を表すもので、理由までは分かりません。市長や職員の良し悪しを決めるものではありません</li><li>街の大きさ、年齢の割合、受け持つ仕事が違うため、差がそのまま実力の差とは限りません</li><li>東京23区は、都が消防や水道などを受け持ち、税の分け方も違います。財政の項目は、市町村と分けて23区の中で順位を付けました</li><li>福島県の原発事故で避難が続く町や村は、住民票のある人数と実際に住む人数が違うため、1人あたりの数字が実態と離れます</li><li>借金と貯金、ごみの量は2024年度、ほかの財政の数字は2025年度のものです。いまの数字とは違うことがあります</li></ul></section>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in ranking.SRC)}</ul><p class="n">1人あたりの額、待機児童の割合、点数、順位は、公表された数字からこのサイトで計算しました。</p></section></div></article><script src="/assets/rank.js?v=__VER__" defer></script>''',None,ranking.CHECKED,bc))
