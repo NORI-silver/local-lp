@@ -45,6 +45,7 @@ THEME={
 _w=lambda a,q:(48+q*math.cos(math.radians(a)),42+q*math.sin(math.radians(a)))
 CITY={
 # 五重塔
+'nagasaki':p('M0 52Q18 30 40 44Q62 24 100 46V84H0Z',G)+p('M0 66Q50 56 100 66V84H0Z',N)+l('M12 58Q32 38 52 58',W,3)+l('M48 58Q68 38 88 58',W,3)+l('M8 58H92',W,3)+l('M22 58V68M42 58V68M58 58V68M78 58V68',W,2)+c(80,18,8,Y),
 'tottori':c(78,18,8,O)+p('M0 62Q22 30 46 52Q66 28 100 58V84H0Z',Y)+p('M46 52Q66 28 100 58V70Q70 50 46 52Z',O,)+l('M8 66Q24 56 40 66',W,2)+l('M56 72Q72 62 90 72',W,2)+r(12,70,30,14,G,3)+c(20,85,3,N)+c(35,85,3,N)+r(16,73,9,5,W,1)+r(28,73,9,5,W,1)+l('M0 90H100',S,5)+c(52,14,2,W)+c(36,22,2,W)+c(20,12,2,W),
 'naha':p('M8 40Q20 34 26 22Q50 12 74 22Q80 34 92 40L88 45H12Z',R)+p('M34 24Q50 6 66 24Z',R)+l('M12 45H88',Y,3)+r(20,46,60,26,R)+r(26,50,8,22,W,1)+r(66,50,8,22,W,1)+r(41,50,18,22,N,2)+l('M50 50V72',Y,2)+r(12,72,76,8,W,1)+l('M12 80H88',T,4)+c(26,30,3,Y)+c(74,30,3,Y)+l('M4 92Q14 86 24 92T44 92T64 92T84 92T96 90',S,4),
 'minato':l('M50 6V20',O,3)+l('M50 20L34 84M50 20L66 84M43 48H57M39 64H61',O,4)+l('M30 84H70',O,4)+c(80,20,6,Y)+l('M4 92Q14 86 24 92T44 92T64 92T84 92T96 90',S,4)+l('M10 60H26V84H10Z M76 52H92V84H76Z',P,3),
@@ -74,7 +75,7 @@ CITY={
 # 風車とチューリップ
 'sakura':p('M36 88l5-44h16l5 44Z',T)+p('M38 45L49 32l11 13Z',R)+r(45,72,8,16,N,3)+r(46,54,6,7,Y,1)+''.join(f'<g transform="rotate({a} 49 42)">'+r(47.500,10,3,32,N,1)+r(50.500,11,8,22,W,1)+'</g>' for a in (20,110,200,290))+c(49,42,4,O)+''.join(l(f'M{x} 90V74',G,3)+p(f'M{x-6} 62l3 4 3-6 3 6 3-4v8a6 6 0 0 1-12 0Z',f) for x,f in ((12,R),(26,P),(72,Y),(86,R))),
 }
-CITY_COLOR=dict(tottori='#f6e3b0',naha='#ffd3c2',minato='#ffd9e8',adachi='#ffdcd2',edogawa='#e2d6f7',saitama='#d9f0c4',kyoto='#f3d3e6',kobe='#cfe9ff',yokohama='#a9dcf7',osaka='#ffd7a8',nagoya='#ffe88a',sapporo='#bcdcff',fukuoka='#ffd0b5',kawasaki='#c9d8f5',setagaya='#ffc9d8',nerima='#d3efab',ota='#aee3f2',sakura='#c8efd5')
+CITY_COLOR=dict(nagasaki='#cdeee2',tottori='#f6e3b0',naha='#ffd3c2',minato='#ffd9e8',adachi='#ffdcd2',edogawa='#e2d6f7',saitama='#d9f0c4',kyoto='#f3d3e6',kobe='#cfe9ff',yokohama='#a9dcf7',osaka='#ffd7a8',nagoya='#ffe88a',sapporo='#bcdcff',fukuoka='#ffd0b5',kawasaki='#c9d8f5',setagaya='#ffc9d8',nerima='#d3efab',ota='#aee3f2',sakura='#c8efd5')
 def _b(x,h,w,f):return r(x,110-h,w,h,f)+''.join(r(x+6+i*11,118-h+j*14,5,7,'#ffe28a',1) for i in range(int((w-6)//11)) for j in range(max(int((h-14)//14),1)))
 def tree(x,k=1):return r(x-2,92,4,18,T)+c(x,86,13*k,G)
 # フッターの上に横に並べる街。左右がつながる
