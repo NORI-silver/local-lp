@@ -2,13 +2,13 @@
 数字は tools/data/machi.json（tools/machi_data.py で作る）と tools/data/ranking.json。文章は数字から組み立てる。
 比べる相手は、同じ種類（政令指定都市、東京23区、保健所を持つ市、そのほかの市、町と村）の中で、人口が近い30のまち。年度が変わったら Y0〜Y2 の説明と SRC を直す。"""
 import json,math,os,statistics
-import ranking
+import ranking,suii
 from ranking import PREF,SEIREI,CITY,own
 from layout import table,crumbs,jd
 CHECKED='2026-12-26'
 D=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/data/machi.json'));C={c:i for i,c in enumerate(D['cols'])}
 Y2,Y1,Y0=2024,2023,2022
-SRC=[('市町村別決算状況調 令和6年度（総務省）','https://www.soumu.go.jp/iken/zaisei/r06_shichouson.html'),('同 令和5年度','https://www.soumu.go.jp/iken/zaisei/r05_shichouson.html'),('同 令和4年度','https://www.soumu.go.jp/iken/zaisei/r04_shichouson.html')]+ranking.SRC[:1]+ranking.SRC[2:]
+SRC=[('市町村別決算状況調 令和6年度（総務省）','https://www.soumu.go.jp/iken/zaisei/r06_shichouson.html'),('同 令和5年度','https://www.soumu.go.jp/iken/zaisei/r05_shichouson.html'),('同 令和4年度','https://www.soumu.go.jp/iken/zaisei/r04_shichouson.html')]+suii.SRC[:1]+suii.SRC[2:]+ranking.SRC[:1]+ranking.SRC[2:]
 HOKENJO=set('函館市 旭川市 青森市 八戸市 盛岡市 秋田市 山形市 福島市 郡山市 いわき市 水戸市 宇都宮市 前橋市 高崎市 川越市 川口市 越谷市 船橋市 柏市 八王子市 横須賀市 富山市 金沢市 福井市 甲府市 長野市 松本市 岐阜市 豊橋市 岡崎市 豊田市 一宮市 大津市 豊中市 高槻市 枚方市 八尾市 寝屋川市 吹田市 東大阪市 姫路市 尼崎市 明石市 西宮市 奈良市 和歌山市 鳥取市 松江市 倉敷市 呉市 福山市 下関市 高松市 松山市 高知市 久留米市 長崎市 佐世保市 大分市 宮崎市 鹿児島市 那覇市 小樽市 町田市 藤沢市 茅ヶ崎市 四日市市'.split())
 KIND={'s':'政令指定都市','w':'東京23区','h':'保健所を持つ市','c':'市','t':'町と村'}
 # 使い道。id: (名前, 中身の説明, 多いときの考えられる理由, 聞いてみたいこと)
@@ -113,9 +113,17 @@ def note(m):
     if dis(m):s.append(f'2024年度は、災害で壊れた道路や施設を直す費用が、1人あたり{yen(v)}ありました。ふだんの年とは、お金の使い方が違います。')
     if m['pops'][2]<3000:s.append('人口が少ないため、工事や買いかえが1つあるだけで、1人あたりの額は大きく動きます。1年だけで判断せず、何年かの動きで見てください。')
     return ''.join(f'<p><b>読むときの注意</b>：{x}</p>' for x in s)
+SIM={'s':'ほかの19の政令指定都市','w':'東京23区のほかの22区','h':'保健所を持ち、人口が近い30の市','c':'人口が近い30の市','t':'人口が近い30の町と村'}
+def ten(m):
+    """人口、歳入、歳出の内訳と10年の動き"""
+    w=''
+    if m['full'] in HINAN:w='<p><b>読むときの注意</b>：原発事故による避難の影響で、住民票のある人数と、実際に住む人数が違います。お金も、復興の事業や基金の出し入れで大きく動いています。良くなったかどうかを、この数字だけで決めることはできません。</p>'
+    elif m['pops'][2]<3000:w='<p><b>読むときの注意</b>：人口が少ないため、数人の引っ越しや1つの工事だけでも、割合が大きく動きます。</p>'
+    return suii.section(m['c'],m['name'],m['k'],[z['c'] for z in m['peers']],SIM[m['k']],w)
+def city(name):return ten(next(m for m in R.values() if m['name']==name and own(m['t'])))
 def page(m,rank_n):
     n,g,x=m['name'],m['g'],m['x'];pn=len(m['peers']);me=lambda k:med(m,lambda z:z['x'][k]);t=m['t'];pf=PREF[t['pref']-1]
-    sim={'s':'ほかの19の政令指定都市','w':'東京23区のほかの22区','h':'保健所を持ち、人口が近い30の市','c':'人口が近い30の市','t':'人口が近い30の町と村'}[m['k']]
+    sim=SIM[m['k']]
     mo=med(m,lambda z:z['out'][2]);hi,lo=flags(m);dv={u:m['use'][2][u]-m['use'][1][u] for u in USE if u!='other'};up=max(dv,key=dv.get);dn=min(dv,key=dv.get);do=g('out')-g('out',1);p=pct(m['out'][2],mo)
     un=lambda l:'、'.join(f'「{USE[z[1]][0]}」' for z in l)
     pts=[f'2024年度に使ったお金は<b>{oku(g("out"))}</b>。住民1人あたり{yen(m["out"][2])}で、似たまちの真ん中（{yen(mo)}）'+('と同じくらい' if abs(p)<5 else f'の{p/100+1:.1f}倍' if p>=200 else f'より{abs(p):.0f}%{"多い" if p>0 else "少ない"}'),
@@ -128,7 +136,7 @@ def page(m,rank_n):
         v,b,q=m['per'][2][u],med(m,lambda z:z['per'][2][u]),m['per'][1][u]
         if v<1 and b<1:continue
         rows.append([f'{USE[u][0]}<small>{USE[u][1]}</small>',yen(v),yen(b),ratio(v,b) if b>=50 else '―',ud(pct(v,q)) if q>=50 and v/q<3 else f'{v/q:.1f}倍' if q>=50 else '―'])
-    body=f'<h2>何に、いくら使っている？</h2><p>2024年度の決算を、住民1人あたりに直しました。「似たまち」は、{sim}の真ん中の額です。平均ではなく真ん中を使うのは、1つだけ飛びぬけたまちに引っぱられないようにするためです。</p>{table(rows,"num use")}{note(m)}<p>入ってきた市区町村の税金は、住民1人あたり{yen(x["zei"])}（会社が払った分を含む）。使った額との差は、国や{pf}からのお金、借金、貯金などでまかなっています。</p>'.replace('市区町村の税金',f'{"区" if m["k"]=="w" else n[-1]}の税金')
+    body=ten(m)+f'<h2>1人あたりにすると、似たまちより多い？ 少ない？</h2><p>2024年度の決算を、住民1人あたりに直しました。「似たまち」は、{sim}の真ん中の額です。平均ではなく真ん中を使うのは、1つだけ飛びぬけたまちに引っぱられないようにするためです。</p>{table(rows,"num use")}{note(m)}<p>入ってきた市区町村の税金は、住民1人あたり{yen(x["zei"])}（会社が払った分を含む）。使った額との差は、国や{pf}からのお金、借金、貯金などでまかなっています。</p>'.replace('市区町村の税金',f'{"区" if m["k"]=="w" else n[-1]}の税金')
     # 受けられるサービス
     ro=lambda k:1+sum((z['x'][k] or 0)>x[k] for z in m['peers']);el=m['old']/sum(m['age'])*100
     body+='<h2>くらしの場面ごとに、いくら使われている？</h2><p>使う人の数で割ると、サービスの手厚さを比べやすくなります。</p>'
@@ -151,7 +159,7 @@ def page(m,rank_n):
     yr=['','2022年度','2023年度','2024年度'];q=lambda k:[oku(g(k,i)) if g(k,i) else '0円' for i in range(3)];pc=lambda k:[f'{m["y"][i][C[k]]:.1f}%' if m['y'][i][C[k]] is not None else '―' for i in range(3)]
     rows=[yr,['使ったお金']+q('out'),['税収']+q('zei'),['ふるさと納税で受け取った額']+q('furusato'),['新しく借りたお金']+q('kari'),['借金の残り']+q('sha'),['貯金の残り']+q('cho'),['決まった支出に消える割合']+pc('keijo'),['職員の数']+[f'{g("shokuin",i):,.0f}人' for i in range(3)],['住民の数']+[f'{v:,}人' for v in m['pops']]]
     gm=me('grow');gr=x['grow'];k5=t['v'][1];k4=m['y'][2][C['keijo']]
-    body+=f'<h2>この3年で、どう変わった？</h2>{table(rows,"num")}<p>1人あたりの支出は、前の年から{ud(gr)}でした。似たまちの真ん中は{ud(gm)}です。'+(f'増え方が似たまちより大きく、' if gr-gm>=3 else '増え方は似たまちより小さく、' if gm-gr>=3 else '')+(f'前の年から増えた額がいちばん大きいのは「{USE[up][0]}」（{oku(dv[up])}増）' if dv[up]>0 else '')+(f'、減った額がいちばん大きいのは「{USE[dn][0]}」（{oku(dv[dn])}減）です。' if dv[dn]<0 else 'です。')+'理由は、この数字だけでは分かりません。</p>'
+    body+=f'<h2>ここ3年を、くわしく見ると？</h2>{table(rows,"num")}<p>1人あたりの支出は、前の年から{ud(gr)}でした。似たまちの真ん中は{ud(gm)}です。'+(f'増え方が似たまちより大きく、' if gr-gm>=3 else '増え方は似たまちより小さく、' if gm-gr>=3 else '')+(f'前の年から増えた額がいちばん大きいのは「{USE[up][0]}」（{oku(dv[up])}増）' if dv[up]>0 else '')+(f'、減った額がいちばん大きいのは「{USE[dn][0]}」（{oku(dv[dn])}減）です。' if dv[dn]<0 else 'です。')+'理由は、この数字だけでは分かりません。</p>'
     if k5 is not None and k4 is not None:body+=f'<p>「決まった支出に消える割合」は、毎年入るお金のうち、人件費や福祉、返済で先に決まっている割合です。2025年度は{k5:.1f}%で、前の年（{k4:.1f}%）より{"余裕が減りました" if k5-k4>=.1 else "余裕が増えました" if k4-k5>=.1 else "変わりません"}。</p>'
     # 役所と議会
     body+=f'<h2>役所と議会には、いくらかかっている？</h2>{table([["","{0}".format(n),"似たまちの真ん中"],["職員の数（住民1,000人あたり）",f"{x["staff"]:.1f}人",f"{me("staff"):.1f}人"],["人件費（住民1人あたり）",yen(x["jinken"]),yen(me("jinken"))],["議員の報酬など（住民1人あたり）",yen(x["giin"]),yen(me("giin"))]],"num")}<p>2024年度に、議員の報酬などに{oku(g("giin"))}、{"区" if m["k"]=="w" else n[-1]}長や副{"区" if m["k"]=="w" else n[-1]}長など特別職の給与に{oku(g("shucho"))}を使いました。金額に見合う仕事かどうかは、議会での質問や提案、約束の進み具合とあわせて見る必要があります。</p><p>消防やごみの処理を近くのまちと一緒にしている場合、その職員は数に入らないため、少なく見えます。</p>'
@@ -159,13 +167,13 @@ def page(m,rank_n):
     near=''.join(f'<li><a href="{z["url"]}">{z["name"]}<small>{PREF[z["t"]["pref"]-1] if m["k"]!="w" else ""}</small></a></li>' for z in m['peers'][:8])
     art=f'<p><a class="go" href="/{CITY[n]}/">{n}の記事を読む</a></p>' if n in CITY and own(t) else ''
     bc=[('トップ','/'),('全国のまち','/machi/'),(pf,f'/machi/p{t["pref"]}/'),(n,None)]
-    ld=f'{n}（{pf}、人口{t["pop"]:,}人）が使ったお金を、似た規模のまちや前の年と比べました。使い道、効果、見直しを聞いてみたい所が分かります。'
-    h=f'''<article><div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><header class="ah"><h1>{n}のお金の使い道は？ 似たまちと比べました</h1><p class="ld">{ld}</p><p class="n"><time datetime="{CHECKED}">{jd(CHECKED)}</time>に確認</p></header></div></div></div>
+    ld=f'{n}（{pf}、人口{t["pop"]:,}人）の、人口、入ってきたお金、使ったお金の内訳と10年の動きをまとめました。似た規模のまちとも比べています。'
+    h=f'''<article><div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><header class="ah"><h1>{n}は良くなっている？ 人口とお金の10年</h1><p class="ld">{ld}</p><p class="n"><time datetime="{CHECKED}">{jd(CHECKED)}</time>に確認</p></header></div></div></div>
 <div class="w read"><div class="intro"><div class="sum"><p>{n}のポイント</p><ul>{"".join(f"<li>{z}</li>" for z in pts)}</ul></div>{art}</div>@@TOC@@<div class="main"><div class="body">@@BODY@@</div>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{a}</a></li>' for a,u in SRC)}</ul><p class="n">国が公表した数字から、このサイトで計算し、文章も数字から自動で組み立てました。金額は普通会計（国民健康保険、介護保険、水道などの会計を除く）です。子どもと高齢者の数は2026年1月1日のものです。</p></section></div></div></article>
 <div class="w"><section class="more"><h2>{n}と人口が近いまち</h2><ul class="names">{near}</ul><p><a href="/machi/p{t["pref"]}/">{pf}のまちをすべて見る</a>　<a href="/ranking/">全国ランキングを見る</a></p></section></div>'''
     same=sum(z['name']==n for z in R.values())>1
-    return m['url'],f'{n+"（"+pf+"）" if same else n}のお金の使い道｜前の年や似たまちと比較｜まちの今',f'{m["full"]}の決算を、住民1人あたりで似た規模のまちや前の年と比べました。1人あたり{yen(m["out"][2])}の使い道、借金と貯金、子育てや学校へのお金、見直しを聞いてみたい所。',h,body,bc
+    return m['url'],f'{n+"（"+pf+"）" if same else n}の人口・歳入・歳出の内訳と10年の推移｜まちの今',f'{m["full"]}の人口の内訳、歳入と歳出の内訳、10年の推移を、似た規模のまちと比べました。1人あたり{yen(m["out"][2])}の使い道、借金と貯金、見直しを聞いてみたい所も分かります。',h,body,bc
 def prefpage(i):
     l=sorted((m for m in R.values() if m['t']['pref']==i),key=lambda m:-m['t']['pop']);pf=PREF[i-1];bc=[('トップ','/'),('全国のまち','/machi/'),(pf,None)]
     rows=[['まち','人口','1人あたりの支出','1人あたりの借金','1人あたりの貯金','待機児童']]+[[f'<a href="{m["url"]}">{m["name"]}</a>',f'{m["t"]["pop"]:,}人',yen(m['out'][2]),yen(m['x']['sha']),yen(m['x']['cho']),'―' if m['t']['tai'] is None else f'{m["t"]["tai"]}人'] for m in l]
@@ -176,7 +184,7 @@ def picker(h='h1'):
     return f'<form class="mf" role="search" hidden><label>まちの名前<input type="search" name="q" placeholder="例：佐倉" autocomplete="off" enterkeyhint="search"></label></form><p class="cnt" id="mc" role="status"></p><ul class="names" id="ml"></ul>'
 def index():
     bc=[('トップ','/'),('全国のまち',None)]
-    return '/machi/',f'全国{len(R):,}のまちのお金の使い道をさがす｜まちの今',f'全国{len(R):,}の市区町村について、お金の使い道を、似た規模のまちや前の年と比べて読めます。名前か都道府県から選べます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>あなたのまちは、お金をうまく使えている？</h1><p>全国{len(R):,}の市区町村のすべてに、1ページずつあります。何にいくら使ったか、前の年や似たまちと比べてどうか、結果につながっているかを読めます。</p>{picker()}</div></div></div></div>
+    return '/machi/',f'全国{len(R):,}のまちの人口とお金の10年をさがす｜まちの今',f'全国{len(R):,}の市区町村について、人口、歳入、歳出の内訳と10年の動きを、似た規模のまちと比べて読めます。名前か都道府県から選べます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>あなたのまちは、お金をうまく使えている？</h1><p>全国{len(R):,}の市区町村のすべてに、1ページずつあります。人口、入ってきたお金、使ったお金の内訳と10年の動き、似たまちとの比較、良くなっているかどうかを読めます。</p>{picker()}</div></div></div></div>
 <div class="w machi"><h2>都道府県から選ぶ</h2><ul class="names pref47">{"".join(f'<li><a href="/machi/p{i}/">{p}</a></li>' for i,p in enumerate(PREF,1))}</ul></div><script src="/assets/machi.js?v=__VER__" defer></script>''',bc
 def pages():
     n=len(ranking.MUNI);yield (*index(),CHECKED)

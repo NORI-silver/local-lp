@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);sys.dont
 from layout import *
 import art
 from cities import CITIES
-import ranking,machi
+import ranking,machi,suii
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
 assert len({a['u'] for a in ALL})==len(ALL);assert all(a['theme'] in THEMES for a in ALL)
@@ -42,9 +42,10 @@ P.append(('/search/','記事をさがす｜まちの今',f'{len(ALL)}本の記�
 for c in CITIES:
     pt={u:t for _,t,u in c['points']};bc=[('トップ','/'),(c['name'],None)]
     old=f'<p class="old" data-checked="{c["updated"]}" hidden>最後の確認から2週間以上たっています。必ずリンク先で最新の情報を確かめてください。</p>' if c.get('weekly') else ''
-    P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="head"{citybg(c["id"])}><div class="w">{crumbs(bc)}<div class="in">{img("c-"+c["id"],200)}<div class="cityhead"><p class="pref">{c["pref"]}</p><h1>{c["name"]}でいま起きていること</h1><p>{c["lead"]}</p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div></div></div></div>
+    P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="head"{citybg(c["id"])}><div class="w">{crumbs(bc)}<div class="in">{img("c-"+c["id"],200)}<div class="cityhead"><p class="pref">{c["pref"]}</p><h1>{c["name"]}でいま起きていること</h1><p>{c["lead"]}</p><p><a class="go" href="#data">人口とお金の10年を見る</a></p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div></div></div></div>
 <section id="list" class="pick">{strip(c["arts"],'',True)}<div class="w"><h2 class="vh">記事の一覧</h2>{CNT}<ul class="cards">{"".join(card(a,False,ex=pt.get(a["slug"])) for a in c["arts"])}</ul>{MORE}</div></section>
-<div class="w"><section class="more"><h2>{c["name"]}のお金の使い道を、数字で見る</h2><p>何にいくら使ったかを、前の年や似た規模のまちと比べました。</p><p><a class="go" href="{machi.link(c["name"])}">{c["name"]}の数字を見る</a></p></section>
+<div class="w" id="data"><div class="body data">{machi.city(c["name"])}</div><p><a class="go" href="{machi.link(c["name"])}">1人あたりの額や、聞いてみたい所も見る</a></p>
+<section class="more"><h2>数字のもとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in suii.SRC)}</ul></section>
 <section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul></section>
 <section class="more"><h2>ほかのまちを見る</h2>{cityindex(CITIES,c["id"])}</section></div>''',None,max(a['date'] for a in c['arts']),bc))
 # ---- テーマ

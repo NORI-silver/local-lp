@@ -8,6 +8,7 @@ https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` �
 - `/<自治体>/` 自治体ごとのページ（テーマで選べる記事の一覧）
 - `/ranking/` 全国の市区町村ランキング（数字は `python3 tools/ranking_data.py` で国のサイトから集めて `tools/data/ranking.json` に書く。計算と説明は `tools/ranking.py`、しぼり込みは `tools/assets/rank.js`）
 - `/machi/` 全国1,741の市区町村のお金の使い道。まちごとに1ページ（`/machi/<団体コードの上5けた>/`）、都道府県の一覧（`/machi/p<番号>/`）。数字は `python3 tools/machi_data.py` で国のサイトから3年分を集めて `tools/data/machi.json` に書く。計算と文章は `tools/machi.py`、名前でさがす欄は `tools/assets/machi.js`。評価や「聞いてみたい所」の決まり（似たまちの真ん中より25%以上多く、上から2割）も `tools/machi.py` にある
+- 人口、歳入、歳出の内訳と10年の推移は、全国の各まちのページと、記事のあるまちの入口ページの両方に必ず載せる。数字は `python3 tools/suii_data.py <取得したファイルを置くフォルダ>` で国のサイトから集めて `tools/data/suii.json` に書く（決算は2014年度から、人口は2015年から。openpyxl と xlrd が必要）。表、グラフ、「良くなった」「きびしくなった」の決まり（`ITEMS`）は `tools/suii.py`。新しいまちの記事を足すと、入口ページには自動で入る
 - `/theme/<テーマ>/` テーマごとのページ（自治体でしぼれる）
 - `/<自治体>/<記事>/`、佐倉市の期限つきの記事だけ `/n/<記事>/`
 
