@@ -28,7 +28,7 @@ due=sorted((a for a in ALL if a.get('until') and a.get('when')),key=lambda a:a['
 assert set(ASK)==set(THEMES)
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
 f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/assets/kv-1200.webp 1200w,/assets/kv-2400.webp 2400w" sizes="100vw" width="2400" height="1165" alt="" fetchpriority="high"></div><div class="w"><div class="hero-copy"><h1>あなたのまちで、いま何が起きている？</h1><p>まちのお金、市長や議会の動き、くらしの制度。市や区が出した資料を、短い記事にまとめています。</p>{bar(True)}</div></div></div>
-<div class="home">{strip(ALL)}<div class="w"><section id="city"><h2>まちを選ぶ</h2>{cityindex(CITIES)}<p class="n">いま読めるのは、この{len(CITIES)}の市と区です。</p></section>
+<div class="home">{strip(ALL)}<div class="w"><section id="city"><h2>まちを選ぶ</h2>{cityindex(CITIES)}<p class="n">いま読めるのは、この{len(CITIES)}のまちです。</p></section>
 <section id="ken"><h2>都道府県を選ぶ</h2><p>高校、警察、大きな道や川は、都道府県の仕事です。47の都道府県の人口とお金の10年、犯罪や医師の数を読めます。</p><ul class="names">{"".join(f'<li><a href="{ken.url(i)}">{p}</a></li>' for i,p in enumerate(ranking.PREF,1))}</ul><p><a class="go" href="/ken/">47の都道府県を比べる</a></p></section>
 <section id="zenkoku"><div class="mbox"><h2>ほかのまちも、数字で読めます</h2><p>全国{len(ranking.T):,}の市区町村すべてについて、お金の使い道を前の年や似たまちと比べました。</p>{machi.picker()}<p><a class="go" href="/machi/">都道府県から選ぶ</a></p></div></section>
 {shelf("注目の記事",top[:8])}
