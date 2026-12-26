@@ -9,6 +9,8 @@ https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` �
 - `/ranking/` 全国の市区町村ランキング（数字は `python3 tools/ranking_data.py` で国のサイトから集めて `tools/data/ranking.json` に書く。計算と説明は `tools/ranking.py`、しぼり込みは `tools/assets/rank.js`）
 - `/machi/` 全国1,741の市区町村のお金の使い道。まちごとに1ページ（`/machi/<団体コードの上5けた>/`）、都道府県の一覧（`/machi/p<番号>/`）。数字は `python3 tools/machi_data.py` で国のサイトから3年分を集めて `tools/data/machi.json` に書く。計算と文章は `tools/machi.py`、名前でさがす欄は `tools/assets/machi.js`。評価や「聞いてみたい所」の決まり（似たまちの真ん中より25%以上多く、上から2割）も `tools/machi.py` にある
 - 人口、歳入、歳出の内訳と10年の推移は、全国の各まちのページと、記事のあるまちの入口ページの両方に必ず載せる。数字は `python3 tools/suii_data.py <取得したファイルを置くフォルダ>` で国のサイトから集めて `tools/data/suii.json` に書く（決算は2014年度から、人口は2015年から。openpyxl と xlrd が必要）。表、グラフ、「良くなった」「きびしくなった」の決まり（`ITEMS`）は `tools/suii.py`。新しいまちの記事を足すと、入口ページには自動で入る
+- `/ken/` 47都道府県のページ（`/ken/osaka/` など）と、47を比べる表。数字は `python3 tools/ken_data.py <取得したファイルを置くフォルダ>` で国のサイトから集めて `tools/data/ken.json` に書く（決算は2014年度から、人口は2015年から。openpyxl、xlrd、pdftotext が必要。決算状況調と決算カード、市区町村の人口の合計とのずれが0件かを表示する）。計算と文章は `tools/ken.py`、表の並べ替えは `tools/assets/ken.js`。
+- 都道府県のページの決めごと: 「似た県」は人口が近い10の都道府県の真ん中の値。くらしの結果（犯罪、医師など）の良い悪いは `ken.py` の `KURA` で決める。災害でお金が大きく動いた県は `WARN` に注意書きを足す。議員の数は総務省の「所属党派別人員調」を使う（決算カードの定数は古い数字が残っている県がある）。県と市区町村の仕事の違いを必ず書き、東京都は23区の仕事も受け持つので単純に比べない。
 - `/kyuyo/` 記事のあるまちの市長と議員の給与と仕事の比較（`tools/shigoto.py`。まちの `kyuyo` か `kouka` の数字を直したら、ここの表も直す）
 - `/yosoku/` 国の人口予測の答え合わせ（数字は `python3 tools/yosoku_data.py` で研究所と国勢調査の表から集めて `tools/data/yosoku.json` に書く。本文と計算は `tools/yosoku.py`、まちごとの答え合わせは `tools/assets/yosoku.js`）
 - `/theme/<テーマ>/` テーマごとのページ（自治体でしぼれる）
