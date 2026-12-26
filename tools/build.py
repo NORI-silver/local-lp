@@ -7,7 +7,7 @@ import art
 from cities import CITIES
 import okane,ranking,machi,suii,ken
 import yosoku
-import shigoto
+import shigoto,zentai
 import oudan
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
@@ -48,9 +48,9 @@ for c in CITIES:
     pt={u:t for _,t,u in c['points']};bc=[('トップ','/'),(c['name'],None)]
     old=f'<p class="old" data-checked="{c["updated"]}" hidden>最後の確認から2週間以上たっています。必ずリンク先で最新の情報を確かめてください。</p>' if c.get('weekly') else ''
     P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="head"{citybg(c["id"])}><div class="w">{crumbs(bc)}<div class="in">{img("c-"+c["id"],200)}<div class="cityhead"><p class="pref"><a href="{ken.url(ranking.PREF.index(c["pref"])+1)}">{c["pref"]}</a></p><h1>{c["name"]}でいま起きていること</h1><p>{c["lead"]}</p><p><a class="go" href="#data">人口とお金の10年を見る</a></p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div></div></div></div>
-<section id="list" class="pick">{strip(c["arts"],'',True)}<div class="w"><h2 class="vh">記事の一覧</h2>{CNT}<ul class="cards">{"".join(card(a,False,ex=pt.get(a["slug"])) for a in c["arts"])}</ul>{MORE}</div></section>
+{zentai.city(c["id"],{a["slug"]:a for a in c["arts"]})}<section id="list" class="pick">{strip(c["arts"],'',True)}<div class="w"><h2 class="vh">記事の一覧</h2>{CNT}<ul class="cards">{"".join(card(a,False,ex=pt.get(a["slug"])) for a in c["arts"])}</ul>{MORE}</div></section>
 <div class="w" id="data"><div class="body data">{machi.city(c["name"])}</div><p><a class="go" href="{machi.link(c["name"])}">1人あたりの額や、聞いてみたい所も見る</a></p>
-<section class="more"><h2>数字のもとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in suii.SRC+okane.SRC)}</ul></section>
+<section class="more"><h2>数字のもとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in zentai.src(c["id"])+suii.SRC+okane.SRC)}</ul></section>
 <section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul></section>
 <section class="more"><h2>ほかのまちを見る</h2>{cityindex(CITIES,c["id"])}</section></div>''',None,max(a['date'] for a in c['arts']),bc))
 # ---- テーマ
@@ -63,14 +63,14 @@ for k,(n,d) in THEMES.items():
 # ---- 記事
 KURABERU=f'<p><a class="go" href="/kyuyo/">{len(shigoto.D)}のまちの給与と仕事を比べる</a></p><p><a href="/oudan/giin-kyuyo/">議員の給料は、全国で上がっている？</a></p>'
 for a in ALL:
-    c=BY[a['cid']];n=THEMES[a['theme']][0];toc,body=with_toc(a['body']);bc=[('トップ','/'),(c['name'],f'/{c["id"]}/'),(a['title'],None)]
+    c=BY[a['cid']];n=THEMES[a['theme']][0];zb={x['slug']:x for x in c['arts']};toc,body=with_toc(a['body']+zentai.tail(c['id'],a['slug'],zb));bc=[('トップ','/'),(c['name'],f'/{c["id"]}/'),(a['title'],None)]
     rel=sorted((x for x in c['arts'] if x is not a),key=lambda x:x['theme']!=a['theme'])[:8 if c.get('weekly') else 4]
     fig=f'<figure>{a["fig"]}'+(f'<figcaption>{a["cap"]}</figcaption>' if a.get('cap') else '')+'</figure>' if a.get('fig') else ''
     old=f'<p class="old" data-end="{a["until"]}" hidden>この話題は終わっています。最新の情報は、下のリンク先で確かめてください。</p>' if a.get('until') else ''
     desc=a['lead'].rstrip('。')+f'。{a["when"]}。{c["name"]}の公式情報をもとに、することを短くまとめました。' if a.get('when') else a['lead']
     P.append((a['u'],f'{a["title"]}｜{c["name"]}｜まちの今',desc,f'''<article class="t-{a["theme"]}"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{img(a["theme"],150)}<header class="ah"><p class="tags">{tag(a["theme"],True)}<a class="ct" href="/{c["id"]}/">{c["name"]}</a></p><h1>{a["title"]}</h1><p class="n"><time datetime="{a["date"]}">{jd(a["date"])}</time>に確認</p></header></div></div></div>
-<div class="w read"><div class="intro">{old}{"" if a.get("when") else f'<p class="ld">{a["lead"]}</p>'}<div class="sum"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div>{fig}</div>{toc}<div class="main"><div class="body">{body}{KURABERU if a["slug"]=="kyuyo" and c["id"] in shigoto.D else ""}</div>
-<section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for t,u in a["src"])}</ul><p class="n">公表された資料と報道をもとに、AIが書いた記事です。変わることがあるので、手続きの前にリンク先を確かめてください。</p></section></div></div></article>
+<div class="w read"><div class="intro">{old}{"" if a.get("when") else f'<p class="ld">{a["lead"]}</p>'}<div class="sum"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div>{fig}{zentai.head(c["id"],a["slug"],c["name"])}</div>{toc}<div class="main"><div class="body">{body}{KURABERU if a["slug"]=="kyuyo" and c["id"] in shigoto.D else ""}</div>
+<section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for t,u in [*a["src"],*zentai.src(c["id"],a["slug"])])}</ul><p class="n">公表された資料と報道をもとに、AIが書いた記事です。変わることがあるので、手続きの前にリンク先を確かめてください。</p></section></div></div></article>
 <div class="w rel"><h2>{c["name"]}のほかの記事</h2><ul class="cards" data-max="4">{"".join(card(x,False) for x in rel)}</ul><p><a class="go" href="/{c["id"]}/">{c["name"]}の記事をすべて見る</a></p></div>''',a['date'],a['date'],bc))
 # ---- 比較とランキング（しぼり込みは rank.js。JavaScriptがないときは、財政の総合の上位20を見せる）
 bc=[('トップ','/'),('全国ランキング',None)];NT=len(ranking.T);opt=lambda l:''.join(f'<option value="{k}">{v}</option>' for k,v in l)
