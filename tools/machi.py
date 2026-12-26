@@ -2,7 +2,7 @@
 数字は tools/data/machi.json（tools/machi_data.py で作る）と tools/data/ranking.json。文章は数字から組み立てる。
 比べる相手は、同じ種類（政令指定都市、東京23区、保健所を持つ市、そのほかの市、町と村）の中で、人口が近い30のまち。年度が変わったら Y0〜Y2 の説明と SRC を直す。"""
 import json,math,os,statistics
-import okane,ranking,suii
+import ken,okane,ranking,suii
 from ranking import PREF,SEIREI,CITY,own
 from layout import table,crumbs,jd
 CHECKED='2026-12-26'
@@ -171,13 +171,13 @@ def page(m,rank_n):
     h=f'''<article><div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><header class="ah"><h1>{n}は良くなっている？ 人口とお金の10年</h1><p class="ld">{ld}</p><p class="n"><time datetime="{CHECKED}">{jd(CHECKED)}</time>に確認</p></header></div></div></div>
 <div class="w read"><div class="intro"><div class="sum"><p>{n}のポイント</p><ul>{"".join(f"<li>{z}</li>" for z in pts)}</ul></div>{art}</div>@@TOC@@<div class="main"><div class="body">@@BODY@@</div>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{a}</a></li>' for a,u in SRC)}</ul><p class="n">国が公表した数字から、このサイトで計算し、文章も数字から自動で組み立てました。金額は普通会計（国民健康保険、介護保険、水道などの会計を除く）です。子どもと高齢者の数は2026年1月1日のものです。</p></section></div></div></article>
-<div class="w"><section class="more"><h2>{n}と人口が近いまち</h2><ul class="names">{near}</ul><p><a href="/machi/p{t["pref"]}/">{pf}のまちをすべて見る</a>　<a href="/ranking/">全国ランキングを見る</a></p></section></div>'''
+<div class="w"><section class="more"><h2>{n}と人口が近いまち</h2><ul class="names">{near}</ul><p><a href="{ken.url(t["pref"])}">{pf}の人口とお金を見る</a>　<a href="/machi/p{t["pref"]}/">{pf}のまちをすべて見る</a>　<a href="/ranking/">全国ランキングを見る</a></p></section></div>'''
     same=sum(z['name']==n for z in R.values())>1
     return m['url'],f'{n+"（"+pf+"）" if same else n}の人口・歳入・歳出の内訳と10年の推移｜まちの今',f'{m["full"]}の人口の内訳、歳入と歳出の内訳、10年の推移を、似た規模のまちと比べました。1人あたり{yen(m["out"][2])}の使い道、借金と貯金、見直しを聞いてみたい所も分かります。',h,body,bc
 def prefpage(i):
     l=sorted((m for m in R.values() if m['t']['pref']==i),key=lambda m:-m['t']['pop']);pf=PREF[i-1];bc=[('トップ','/'),('全国のまち','/machi/'),(pf,None)]
     rows=[['まち','人口','1人あたりの支出','1人あたりの借金','1人あたりの貯金','待機児童']]+[[f'<a href="{m["url"]}">{m["name"]}</a>',f'{m["t"]["pop"]:,}人',yen(m['out'][2]),yen(m['x']['sha']),yen(m['x']['cho']),'―' if m['t']['tai'] is None else f'{m["t"]["tai"]}人'] for m in l]
-    return f'/machi/p{i}/',f'{pf}の{len(l)}市区町村のお金の使い道｜まちの今'.replace('市区町村','市区町村' if i==13 else '市町村'),f'{pf}の{len(l)}のまちについて、住民1人あたりの支出、借金、貯金、待機児童の数を並べました。まちを選ぶと、似た規模のまちや前の年との比較が読めます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>{pf}の{len(l)}のまち</h1><p>名前を選ぶと、何にいくら使っているか、似たまちと比べて多いか少ないかが読めます。</p></div></div></div></div>
+    return f'/machi/p{i}/',f'{pf}の{len(l)}市区町村のお金の使い道｜まちの今'.replace('市区町村','市区町村' if i==13 else '市町村'),f'{pf}の{len(l)}のまちについて、住民1人あたりの支出、借金、貯金、待機児童の数を並べました。まちを選ぶと、似た規模のまちや前の年との比較が読めます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>{pf}の{len(l)}のまち</h1><p>名前を選ぶと、何にいくら使っているか、似たまちと比べて多いか少ないかが読めます。</p><p><a class="go" href="{ken.url(i)}">{pf}そのものの人口とお金を見る</a></p></div></div></div></div>
 <div class="w machi">{table(rows,"num")}<p class="n">人口は2026年1月1日、お金は2024年度の決算、待機児童は2026年4月1日の数字です。人口の多い順に並べています。</p></div>''',bc
 def picker(h='h1'):
     """まちの名前でさがす欄と、都道府県の一覧。動きは tools/assets/machi.js"""
@@ -185,7 +185,7 @@ def picker(h='h1'):
 def index():
     bc=[('トップ','/'),('全国のまち',None)]
     return '/machi/',f'全国{len(R):,}のまちの人口とお金の10年をさがす｜まちの今',f'全国{len(R):,}の市区町村について、人口、歳入、歳出の内訳と10年の動きを、似た規模のまちと比べて読めます。名前か都道府県から選べます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>あなたのまちは、お金をうまく使えている？</h1><p>全国{len(R):,}の市区町村のすべてに、1ページずつあります。人口、入ってきたお金、使ったお金の内訳と10年の動き、似たまちとの比較、良くなっているかどうかを読めます。</p>{picker()}</div></div></div></div>
-<div class="w machi"><h2>都道府県から選ぶ</h2><ul class="names pref47">{"".join(f'<li><a href="/machi/p{i}/">{p}</a></li>' for i,p in enumerate(PREF,1))}</ul></div><script src="/assets/machi.js?v=__VER__" defer></script>''',bc
+<div class="w machi"><h2>都道府県から選ぶ</h2><p>名前を選ぶと、その中のまちが並びます。都道府県そのものの人口とお金は、<a href="/ken/">47都道府県のページ</a>で読めます。</p><ul class="names pref47">{"".join(f'<li><a href="/machi/p{i}/">{p}</a></li>' for i,p in enumerate(PREF,1))}</ul></div><script src="/assets/machi.js?v=__VER__" defer></script>''',bc
 def pages():
     n=len(ranking.MUNI);yield (*index(),CHECKED)
     for i in range(1,48):yield (*prefpage(i),CHECKED)
