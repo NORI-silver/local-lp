@@ -47,6 +47,9 @@
       tb.append(r);
     });
     add(box, add(el("div", "t"), tb), el("p", "n", "人口" + t[POP].toLocaleString() + "人（2026年1月1日）。大きさの区分は「" + D.size[t[SIZE]] + "」です。"));
+    var m = el("a", "", t[NAME] + "のお金の使い道を、似たまちや前の年と比べる");
+    m.href = "/machi/" + t[CODE].slice(0, 5) + "/";
+    box.append(add(el("p"), m));
     if (D.city[t[CODE]]) {
       var a = el("a", "", t[NAME] + "の記事を読む");
       a.href = "/" + D.city[t[CODE]] + "/";
@@ -100,7 +103,7 @@
   }
   function reset(){ shown = STEP; draw(); }
 
-  fetch("/assets/ranking.json?v=c232329d").then(function(r){ return r.json(); }).then(function(d){
+  fetch("/assets/ranking.json?v=05079995").then(function(r){ return r.json(); }).then(function(d){
     D = d; T = d.rows;
     form.hidden = false;
     var timer;
