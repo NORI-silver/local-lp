@@ -102,7 +102,7 @@ ITEMS=[
 ('1人あたりの税収','5%より大きく動いたら判定',lambda s:per(s,'zei',0),lambda s:per(s,'zei',len(FY)-1),man,1,5,False,f'{Y0}年度',f'{Y1}年度'),
 ('1人あたりの貯金','5%より大きく動いたら判定',lambda s:per(s,'cho',0),lambda s:per(s,'cho',len(FY)-1),man,1,5,False,f'{Y0}年度',f'{Y1}年度'),
 ('1人あたりの借金','5%より大きく動いたら判定。減ると「良くなった」',lambda s:per(s,'sha',0),lambda s:per(s,'sha',len(FY)-1),man,-1,5,False,f'{Y0}年度',f'{Y1}年度'),
-('決まった支出に消える割合','人件費、福祉、返済などで先に決まる割合。1ポイントより大きく動いたら判定。下がると「良くなった」',lambda s:s['keijo'][0],lambda s:s['keijo'][-1],lambda v:f'{v:.1f}%',-1,1,True,f'{Y0}年度',f'{Y1}年度')]
+('毎年必ず出ていくお金の割合','毎年決まって入り、使い道をまちが決めるお金のうち、給与、福祉、借金の返済などに必ず出ていく分。1ポイントより大きく動いたら判定。下がると「良くなった」',lambda s:s['keijo'][0],lambda s:s['keijo'][-1],lambda v:f'{v:.1f}%',-1,1,True,f'{Y0}年度',f'{Y1}年度')]
 def judge(s,it):
     """1 良くなった、0 ほぼ同じ、-1 きびしくなった。2つめは、良い向きに直した動きの大きさ"""
     _,_,f,g,_,way,w,diff,*_=it;a,b=f(s),g(s)

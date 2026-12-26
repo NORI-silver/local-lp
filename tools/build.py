@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);sys.dont
 from layout import *
 import art
 from cities import CITIES
-import ranking,machi,suii
+import okane,ranking,machi,suii
 import yosoku
 import shigoto
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
@@ -49,7 +49,7 @@ for c in CITIES:
     P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="head"{citybg(c["id"])}><div class="w">{crumbs(bc)}<div class="in">{img("c-"+c["id"],200)}<div class="cityhead"><p class="pref">{c["pref"]}</p><h1>{c["name"]}でいま起きていること</h1><p>{c["lead"]}</p><p><a class="go" href="#data">人口とお金の10年を見る</a></p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div></div></div></div>
 <section id="list" class="pick">{strip(c["arts"],'',True)}<div class="w"><h2 class="vh">記事の一覧</h2>{CNT}<ul class="cards">{"".join(card(a,False,ex=pt.get(a["slug"])) for a in c["arts"])}</ul>{MORE}</div></section>
 <div class="w" id="data"><div class="body data">{machi.city(c["name"])}</div><p><a class="go" href="{machi.link(c["name"])}">1人あたりの額や、聞いてみたい所も見る</a></p>
-<section class="more"><h2>数字のもとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in suii.SRC)}</ul></section>
+<section class="more"><h2>数字のもとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in suii.SRC+okane.SRC)}</ul></section>
 <section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul></section>
 <section class="more"><h2>ほかのまちを見る</h2>{cityindex(CITIES,c["id"])}</section></div>''',None,max(a['date'] for a in c['arts']),bc))
 # ---- テーマ

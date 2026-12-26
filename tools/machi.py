@@ -2,13 +2,13 @@
 数字は tools/data/machi.json（tools/machi_data.py で作る）と tools/data/ranking.json。文章は数字から組み立てる。
 比べる相手は、同じ種類（政令指定都市、東京23区、保健所を持つ市、そのほかの市、町と村）の中で、人口が近い30のまち。年度が変わったら Y0〜Y2 の説明と SRC を直す。"""
 import json,math,os,statistics
-import ranking,suii
+import okane,ranking,suii
 from ranking import PREF,SEIREI,CITY,own
 from layout import table,crumbs,jd
 CHECKED='2026-12-26'
 D=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/data/machi.json'));C={c:i for i,c in enumerate(D['cols'])}
 Y2,Y1,Y0=2024,2023,2022
-SRC=[('市町村別決算状況調 令和6年度（総務省）','https://www.soumu.go.jp/iken/zaisei/r06_shichouson.html'),('同 令和5年度','https://www.soumu.go.jp/iken/zaisei/r05_shichouson.html'),('同 令和4年度','https://www.soumu.go.jp/iken/zaisei/r04_shichouson.html')]+suii.SRC[:1]+suii.SRC[2:]+ranking.SRC[:1]+ranking.SRC[2:]
+SRC=okane.SRC+[('市町村別決算状況調 令和6年度（総務省）','https://www.soumu.go.jp/iken/zaisei/r06_shichouson.html'),('同 令和5年度','https://www.soumu.go.jp/iken/zaisei/r05_shichouson.html'),('同 令和4年度','https://www.soumu.go.jp/iken/zaisei/r04_shichouson.html')]+suii.SRC[:1]+suii.SRC[2:]+ranking.SRC[:1]+ranking.SRC[2:]
 HOKENJO=set('函館市 旭川市 青森市 八戸市 盛岡市 秋田市 山形市 福島市 郡山市 いわき市 水戸市 宇都宮市 前橋市 高崎市 川越市 川口市 越谷市 船橋市 柏市 八王子市 横須賀市 富山市 金沢市 福井市 甲府市 長野市 松本市 岐阜市 豊橋市 岡崎市 豊田市 一宮市 大津市 豊中市 高槻市 枚方市 八尾市 寝屋川市 吹田市 東大阪市 姫路市 尼崎市 明石市 西宮市 奈良市 和歌山市 鳥取市 松江市 倉敷市 呉市 福山市 下関市 高松市 松山市 高知市 久留米市 長崎市 佐世保市 大分市 宮崎市 鹿児島市 那覇市 小樽市 町田市 藤沢市 茅ヶ崎市 四日市市'.split())
 KIND={'s':'政令指定都市','w':'東京23区','h':'保健所を持つ市','c':'市','t':'町と村'}
 # 使い道。id: (名前, 中身の説明, 多いときの考えられる理由, 聞いてみたいこと)
@@ -119,7 +119,7 @@ def ten(m):
     w=''
     if m['full'] in HINAN:w='<p><b>読むときの注意</b>：原発事故による避難の影響で、住民票のある人数と、実際に住む人数が違います。お金も、復興の事業や基金の出し入れで大きく動いています。良くなったかどうかを、この数字だけで決めることはできません。</p>'
     elif m['pops'][2]<3000:w='<p><b>読むときの注意</b>：人口が少ないため、数人の引っ越しや1つの工事だけでも、割合が大きく動きます。</p>'
-    return suii.section(m['c'],m['name'],m['k'],[z['c'] for z in m['peers']],SIM[m['k']],w)
+    return suii.section(m['c'],m['name'],m['k'],[z['c'] for z in m['peers']],SIM[m['k']],w)+okane.section(m['c'],m['name'],m['k'])
 def city(name):return ten(next(m for m in R.values() if m['name']==name and own(m['t'])))
 def page(m,rank_n):
     n,g,x=m['name'],m['g'],m['x'];pn=len(m['peers']);me=lambda k:med(m,lambda z:z['x'][k]);t=m['t'];pf=PREF[t['pref']-1]
@@ -157,10 +157,10 @@ def page(m,rank_n):
         body+='<h3>手薄になっていないか、確かめたい所</h3>'+''.join(block('少なめ','',f'{USE[u][0]}：{UNIT.get(u,"1人")}あたり{yen(v)}',f'似たまちの真ん中は{yen(b)}です。うまく節約できているのか、サービスが足りないのかで、意味が反対になります。',[('考えられる見方','施設を建てる工事がない年だった、近くのまちと一緒に運営している、必要な人が少ない'),('中身',USE[u][1])]) for _,u,v,b,r in lo[:2])
     # 3年
     yr=['','2022年度','2023年度','2024年度'];q=lambda k:[oku(g(k,i)) if g(k,i) else '0円' for i in range(3)];pc=lambda k:[f'{m["y"][i][C[k]]:.1f}%' if m['y'][i][C[k]] is not None else '―' for i in range(3)]
-    rows=[yr,['使ったお金']+q('out'),['税収']+q('zei'),['ふるさと納税で受け取った額']+q('furusato'),['新しく借りたお金']+q('kari'),['借金の残り']+q('sha'),['貯金の残り']+q('cho'),['決まった支出に消える割合']+pc('keijo'),['職員の数']+[f'{g("shokuin",i):,.0f}人' for i in range(3)],['住民の数']+[f'{v:,}人' for v in m['pops']]]
+    rows=[yr,['使ったお金']+q('out'),['税収']+q('zei'),['ふるさと納税で受け取った額']+q('furusato'),['新しく借りたお金']+q('kari'),['借金の残り']+q('sha'),['貯金の残り']+q('cho'),['毎年必ず出ていくお金の割合']+pc('keijo'),['職員の数']+[f'{g("shokuin",i):,.0f}人' for i in range(3)],['住民の数']+[f'{v:,}人' for v in m['pops']]]
     gm=me('grow');gr=x['grow'];k5=t['v'][1];k4=m['y'][2][C['keijo']]
     body+=f'<h2>ここ3年を、くわしく見ると？</h2>{table(rows,"num")}<p>1人あたりの支出は、前の年から{ud(gr)}でした。似たまちの真ん中は{ud(gm)}です。'+(f'増え方が似たまちより大きく、' if gr-gm>=3 else '増え方は似たまちより小さく、' if gm-gr>=3 else '')+(f'前の年から増えた額がいちばん大きいのは「{USE[up][0]}」（{oku(dv[up])}増）' if dv[up]>0 else '')+(f'、減った額がいちばん大きいのは「{USE[dn][0]}」（{oku(dv[dn])}減）です。' if dv[dn]<0 else 'です。')+'理由は、この数字だけでは分かりません。</p>'
-    if k5 is not None and k4 is not None:body+=f'<p>「決まった支出に消える割合」は、毎年入るお金のうち、人件費や福祉、返済で先に決まっている割合です。2025年度は{k5:.1f}%で、前の年（{k4:.1f}%）より{"余裕が減りました" if k5-k4>=.1 else "余裕が増えました" if k4-k5>=.1 else "変わりません"}。</p>'
+    if k5 is not None and k4 is not None:body+=f'<p>「毎年必ず出ていくお金の割合」は、毎年決まって入り、使い道をまちが決めるお金のうち、給与、福祉、借金の返済などに必ず出ていく分です。中身と金額は、上の「毎年必ず出ていくお金は、いくら？」にあります。2025年度は{k5:.1f}%で、前の年（{k4:.1f}%）より{"余裕が減りました" if k5-k4>=.1 else "余裕が増えました" if k4-k5>=.1 else "変わりません"}。</p>'
     # 役所と議会
     body+=f'<h2>役所と議会には、いくらかかっている？</h2>{table([["","{0}".format(n),"似たまちの真ん中"],["職員の数（住民1,000人あたり）",f"{x["staff"]:.1f}人",f"{me("staff"):.1f}人"],["人件費（住民1人あたり）",yen(x["jinken"]),yen(me("jinken"))],["議員の報酬など（住民1人あたり）",yen(x["giin"]),yen(me("giin"))]],"num")}<p>2024年度に、議員の報酬などに{oku(g("giin"))}、{"区" if m["k"]=="w" else n[-1]}長や副{"区" if m["k"]=="w" else n[-1]}長など特別職の給与に{oku(g("shucho"))}を使いました。金額に見合う仕事かどうかは、議会での質問や提案、約束の進み具合とあわせて見る必要があります。</p><p>消防やごみの処理を近くのまちと一緒にしている場合、その職員は数に入らないため、少なく見えます。</p>'
     body+=f'<h2>自分で確かめるには？</h2><ul><li><b>何をして、どんな結果だったか</b>：{n}のサイトで「主要施策の成果」や「事務事業評価」をさがす</li><li><b>むだを指摘されていないか</b>：「決算審査意見書」「監査結果」をさがす</li><li><b>意見を届けたい</b>：意見募集（パブリックコメント）、議員への相談、議会への請願や陳情が使えます。お金の使い方が法律などに合わないと思うときは、住民監査請求という手続きもあります</li></ul>'
