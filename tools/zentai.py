@@ -1,11 +1,12 @@
-"""まちの全体像。1本ずつの記事が、まち全体の状況の中で何の話かを示す。
+"""まちの全体像。ここには佐倉市。ほかのまちは zentai_seirei.py（大きな市）、zentai_seirei2.py、zentai_ku.py（東京の区）、zentai_chiho.py（地方の市と町）。
+1本ずつの記事が、まち全体の状況の中で何の話かを示す。
 Z[まちのid] = {'title':見出し,'lead':はじめの文,'steps':[(短い名前,見出し,本文,[記事])],'arts':{記事:(何番目の話か,本文,[(つながる記事,理由)])},'src':[(名前,URL)]}
 - 入口ページには steps を順に出す。記事には、はじめに「どこの話か」、終わりに「ほかの記事とのつながり」を出す
 - 原因と結果のつながりは、資料で確かめられるものだけを書く。推測でつなげない。10年の数字は、入口ページの「人口とお金の10年」と同じもの（tools/suii.py）を使う
 - 国全体とくらべる: '@1' '@2' '@3' と書いた所に、全国の市区町村の合計（または真ん中の値）とそのまちの表が入る。数字は tools/data/suii.json から計算するので、年と数え方は同じ。'@4' は、国が決めることと、まちが決めることの表（kimeru）。同じ数え方の数字がない話（古い建物など）は、数字を並べずに文で書く"""
 import statistics
 from layout import table
-import suii
+import suii, zentai_seirei, zentai_seirei2, zentai_ku, zentai_chiho
 S='https://www.city.sakura.lg.jp/material/files/group/'
 Z={'sakura':{
 'code':'12212','name':'佐倉市','title':'佐倉市は、いまどんなまち？',
@@ -44,20 +45,23 @@ Z={'sakura':{
 [('zaisei','来年度は約49億円足りません。ふるさと広場の3億7,000万円も、その希望の中に入っています'),('suigai','同じ予算の中で、ポンプや川の工事も希望が出ています'),('kouka','広場に来た人は、2年で28万6,437人から24万4,156人にへりました。ほかの仕事の結果も並べています'),('furusato-hiroba','工事の間、チューリップフェスタなどはお休みです')])},
 'kimeru':[['国が決める','佐倉市が決める'],['児童手当や生活保護の決まり','医療費を安くするなど、市が足す助け'],['国が配り直すお金の計算のしかた','どの施設を残し、どれをまとめるか'],['道路やまちづくりの補助の条件','どの道やポンプを先に直すか、ふるさと広場をどう進めるか']],
 'src':[('佐倉市公共施設再配置方針（2025年3月）',S+'49/saihaichihoushin_honpen.pdf'),('佐倉市公共施設等総合管理計画（2025年7月改訂）',S+'49/R7_sougoukanrikeikaku.pdf'),('佐倉市SDGs未来都市計画（2026〜2030年）',S+'37/SDGs_keikaku2.pdf'),('第5次佐倉市総合計画 中期基本計画（案）',S+'3/giketugo.pdf'),('地方交付税のしくみ（総務省）','https://www.soumu.go.jp/main_sosiki/c-zaisei/kouhu.html'),('地方財政白書 2026年版 古い施設と防災（総務省）','https://www.soumu.go.jp/menu_seisaku/hakusyo/chihou/r08data/2026data/r08czb03-03.html'),('1時間に50ミリ以上の雨の回数（国土交通省。気象庁のデータ）','https://www.mlit.go.jp/river/toukei_chousa/kasen_db/pdf/2026/2-3-1.pdf')]}}
-T={k:[sum(s[k][i] or 0 for s in suii.S.values()) for i in (0,-1)] for k in ('tot','a0','a75','zei','out','minsei')} # 全国の市区町村の合計（はじめの年、いまの年）
+for m in (zentai_seirei,zentai_seirei2,zentai_ku,zentai_chiho):Z.update(m.Z)
+SEI={'01100','04100','11100','12100','14100','14130','14150','15100','22100','22130','23100','26100','27100','27140','28100','33100','34100','40100','40130','43100'} # 政令指定都市。2017年度に先生の給与を受け持ったので、お金は2018年度からくらべる
+T=lambda k,i=0:[sum(s[k][j] or 0 for s in suii.S.values()) for j in (i,-1)] # 全国の市区町村の合計（はじめの年、いまの年）
+KU=[s for c,s in suii.S.items() if '13101'<=c[:5]<='13123'] # 東京23区
 SH=[s for c,s in suii.S.items() if not '13101'<=c[:5]<='13123'] # 23区は計算のしかたがちがうので、割合の真ん中には入れない
 def ch(a,b):
     p=(b/a-1)*100;return ('+' if p>0 else '−')+f'{abs(p):.{1 if abs(p)<10 else 0}f}%'
 def kuni(c,n): # 国全体とくらべる表
     z=Z[c]
     if n==4:return table(z['kimeru'])
-    s=next(v for k,v in suii.S.items() if k[:5]==z['code']);y=lambda k:(s[k][0],s[k][-1]);e=''
-    if n==1:t=[[m,ch(*T[k]),ch(*y(k))] for m,k in (('住む人','tot'),('14歳までの子ども','a0'),('75歳以上の人','a75'))]+[['いまの、75歳以上の割合',f'{T["a75"][1]/T["tot"][1]*100:.1f}%',f'{s["a75"][-1]/s["tot"][-1]*100:.1f}%']];e=f'{suii.J0}年と{suii.J1}年の1月1日をくらべて、何%ふえたか、へったかです。'
-    elif n==2:t=[[m,ch(*T[k]),ch(*y(k))] for m,k in (('集めた税金','zei'),('使ったお金','out'),('福祉のお金','minsei'))];e=f'{suii.Y0}年度と{suii.Y1}年度をくらべて、何%ふえたかです。物の値段が上がった分は、直していません。'
+    s=next(v for k,v in suii.S.items() if k[:5]==z['code']);ku='13101'<=z['code']<='13123';f=suii.FY.index(2018) if z['code'] in SEI else 0;y=lambda k,i=0:(s[k][i],s[k][-1]);e=''
+    if n==1:t=[[m,ch(*T(k)),ch(*y(k))] for m,k in (('住む人','tot'),('14歳までの子ども','a0'),('75歳以上の人','a75'))]+[['いまの、75歳以上の割合',f'{T("a75")[1]/T("tot")[1]*100:.1f}%',f'{s["a75"][-1]/s["tot"][-1]*100:.1f}%']];e=f'{suii.J0}年と{suii.J1}年の1月1日をくらべて、何%ふえたか、へったかです。'
+    elif n==2:t=[[m,ch(*T(k,f)),ch(*y(k,f))] for m,k in (('集めた税金','zei'),('使ったお金','out'),('福祉のお金','minsei'))];e=f'{suii.FY[f]}年度と{suii.Y1}年度をくらべて、何%ふえたかです。物の値段が上がった分は、直していません。'+('大きな市は、2017年度に小中学校の先生の給与を受け持つようになったので、その後の年からくらべました。' if f else '')
     else:
-        md=lambda i:f'{statistics.median(x["keijo"][i] for x in SH if x["keijo"][i]):.1f}%';j=suii.JY.index(suii.Y1+1);P=sum(x['tot'][j] for x in suii.S.values());per=lambda k:(f'{sum(x[k][-1] for x in suii.S.values())/P/10:.1f}万円',f'{s[k][-1]/s["tot"][j]/10:.1f}万円')
-        t=[[f'先に出ていくお金の割合（{suii.Y0}年度）',md(0),f'{s["keijo"][0]:.1f}%'],[f'同じ割合（{suii.Y1}年度）',md(-1),f'{s["keijo"][-1]:.1f}%'],['1人あたりの借金',*per('sha')],['1人あたりの貯金',*per('cho')]];e=f'割合の「全国」は、23区をのぞく市町村の真ん中の値です。借金と貯金は{suii.Y1}年度末の額です。'
-    return f'<p class="kn">全国とくらべると</p>'+table([['','全国',z['name']]]+t,'kuni')+f'<p class="n">{e}</p>'
+        H,A=(KU,KU) if ku else (SH,list(suii.S.values()));md=lambda i:f'{statistics.median(x["keijo"][i] for x in H if x["keijo"][i]):.1f}%';j=suii.JY.index(suii.Y1+1);P=sum(x['tot'][j] for x in A);per=lambda k:(f'{sum(x[k][-1] for x in A)/P/10:.1f}万円',f'{s[k][-1]/s["tot"][j]/10:.1f}万円')
+        t=[[f'先に出ていくお金の割合（{suii.FY[f]}年度）',md(f),f'{s["keijo"][f]:.1f}%'],[f'同じ割合（{suii.Y1}年度）',md(-1),f'{s["keijo"][-1]:.1f}%'],['1人あたりの借金',*per('sha')],['1人あたりの貯金',*per('cho')]];e=('割合の「23区」は真ん中の値、借金と貯金は23区を合わせた平均です。' if ku else '割合の「全国」は、23区をのぞく市町村の真ん中の値です。')+f'借金と貯金は{suii.Y1}年度末の額です。'
+    w='23区' if n==3 and ku else '全国';return f'<p class="kn">{w}とくらべると</p>'+table([['',w,z['name']]]+t,'kuni')+f'<p class="n">{e}</p>'
 def fill(c,b):
     for n in (1,2,3,4):
         if f'@{n}' in b:b=b.replace(f'@{n}',kuni(c,n))

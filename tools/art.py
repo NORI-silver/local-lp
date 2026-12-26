@@ -41,6 +41,8 @@ THEME={
 # すべての記事（新聞）
 'all':r(16,20,54,60,'#c9d8f5',5)+r(26,14,54,66,W,5,' stroke="#17233f" stroke-width="3"')+r(34,24,38,8,N,2)+r(34,39,17,15,Y,2)+l('M57 41H72M57 51H72M34 62H72M34 70H60',S,3.4),
 'rank':r(35,44,27,44,W,3)+r(8,58,27,30,'#a9dcf7',3)+r(62,66,27,22,'#f0a968',3)+''.join(f'<text x="{x}" y="{y}" font-size="20" font-weight="800" text-anchor="middle" fill="{N}" font-family="Arial,sans-serif">{t}</text>' for x,y,t in ((48.5,67,1),(21.500,79,2),(75.500,83,3)))+p('M34 36l-3-22 10 8 7.500-13L56 22l10-8-3 22Z',O)+c(48.500,29,3.500,R),
+# 贈り物の箱
+'gift':r(16,44,64,42,R,5)+r(10,32,76,16,'#ff7a70',4)+r(42,32,12,54,Y)+c(37,22,10,'none',f' stroke="{Y}" stroke-width="6"')+c(59,22,10,'none',f' stroke="{Y}" stroke-width="6"')+c(48,31,5,O),
 }
 _w=lambda a,q:(48+q*math.cos(math.radians(a)),42+q*math.sin(math.radians(a)))
 CITY={
