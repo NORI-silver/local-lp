@@ -182,11 +182,14 @@ def result(i,n):
     v,b=per(s,'eisei'),med(i,lambda p:per(p,'eisei'));x,y=s['k']['#I0920101'];r=krank('#I0920101',i)[0]
     o+=block(*(('医師は増えた','a') if kj('#I0920101',x,y)>0 else ('医師はほぼ同じ','')),'医療のお金と、医師の数',f'医療と健康には、{Y1}年度に{oku(s["eisei"][-1])}を使いました。医師の数は、住民10万人あたりで見ると、47の都道府県の中で多い方から{r}番目です。これは{k}全体の平均で、地域による差は、この数字では分かりません。',[('1人あたりの費用',f'年{yen(v)}（似た県の真ん中は{yen(b)}）'),('医師の数',f'住民10万人あたり、{KY["#I0920101"][0]}年の{x:.0f}人から、{KY["#I0920101"][1]}年は{y:.0f}人（全国は{JP["#I0920101"][1]:.0f}人）')])
     return o
+# 決算の表の後に、知事や議員の額が大きく変わった県
+PAYNOTE={13:['<b>いまの額は違います</b>：上の知事の額は、半分にしていた時のものです。減らす決まりは2026年7月31日で終わり、いまは月151万7,000円です。議員は2026年4月から月106万5,000円です。<a href="/ken/tokyo/kyuyo/">知事と都議の給与の記事</a>']}
 def leader(i,n):
     s=S[i];c=s['c'];k=ku(n);m=lambda f:med(i,f);y=lambda v:f'{v/1e4:,.1f}万円';gi=lambda p:p['tot'][-1]/p['c']['giinsu'];r=1+sum(p['c']['y_chiji']>c['y_chiji'] for p in S.values());g=s['gikai'][-1]
     o=f'<h2>知事と議員には、いくらかかっている？</h2><div class="kn">{table([["",n,"似た県の真ん中"]]+[[a,y(c[f"y_{q}"]),y(m(lambda p:p["c"][f"y_{q}"]))] for a,q in (("知事の月の額","chiji"),("副知事の月の額","fuku"),("議長の月の額","gicho"),("議員の月の額","giin"))]+[["議員の定数",f"{c["giinsu"]}人",f"{m(lambda p:p["c"]["giinsu"]):.0f}人"],["いまの議員のうち女性",f"{c["giin_ima"]}人のうち{c["giin_josei"]}人（{c["giin_josei"]/c["giin_ima"]*100:.0f}%）",f"{m(lambda p:p["c"]["giin_josei"]/p["c"]["giin_ima"])*100:.0f}%"],["議員1人あたりの住民",ppl(gi(s)),ppl(m(gi))],[f"議会の費用（{Y1}年度）",oku(g),oku(m(lambda p:p["gikai"][-1]))],["議会の費用を住民1人あたりにすると",f"{g/s["tot"][N]*1000:,.0f}円",f"{m(lambda p:p["gikai"][-1]/p["tot"][N])*1000:,.0f}円"]],"num")}</div>'
     o+=f'<p>知事の月の額は、47の都道府県の中で{"いちばん多い" if r==1 else "いちばん少ない" if min(p["c"]["y_chiji"] for p in S.values())==c["y_chiji"] else f"多い方から{r}番目"}{"額" if r==1 or min(p["c"]["y_chiji"] for p in S.values())==c["y_chiji"] else ""}です。国の決算の表に載っている額で、このほかに年2回の期末手当などがあります。知事や議員が自分から減らしているときは、減らした後の額が載ることがあります。議員の人数は2025年12月31日の数字です。</p>'
     o+=f'<p>働く人は{c["n_total"]:,}人です。先生などの教育公務員が{c["n_kyoin"]:,}人、警察官が{c["n_keisatsu"]:,}人で、{k}庁などで働く一般の職員は{c["n_ippan"]:,}人です。'+(f'ほかに臨時の職員が{c["n_rinji"]:,}人います。' if c['n_rinji'] else '')+'</p>'
+    o+=''.join(f'<p>{x}</p>' for x in PAYNOTE.get(i,[]))
     return o+'<p>金額に見合う仕事かどうかは、この数字だけでは分かりません。議会での質問や、議員が出した条例の案、知事の約束の進み具合とあわせて見る必要があります。</p>'
 # 災害で、お金の動きが大きく変わった県
 FUKKO='東日本大震災からの復興の事業があったため、10年前のお金はふだんよりずっと大きい額です。使ったお金や国からの補助が減ったのは、おもに復興の工事が進んで終わったためと考えられます。'
@@ -200,11 +203,13 @@ def page(i):
     body+=f'<h2>自分で確かめるには？</h2><ul><li><b>何をして、どんな結果だったか</b>：{n}のサイトで「主要施策の成果」や「事業評価」をさがす</li><li><b>むだを指摘されていないか</b>：「決算審査意見書」「包括外部監査」「監査結果」をさがす</li><li><b>意見を届けたい</b>：意見募集（パブリックコメント）、議員への相談、{k}議会への請願や陳情が使えます</li></ul>'
     ts=sorted((r for r in ranking.T if r['pref']==i),key=lambda r:-r['pop']);cs=[r for r in ts if r['name'] in CITY and own(r)]
     from cities import CITIES
-    from layout import cityindex
+    from layout import cityindex,cards
+    from ken_kiji import KEN
+    ar=[x for c in KEN if c['name']==n for x in c['arts']]
     a=[c for c in CITIES if c['name'] in {r['name'] for r in cs}]
     bc=[('トップ','/'),('都道府県','/ken/'),(n,None)]
     h=f'''<article><div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><header class="ah"><h1>{n}は良くなっている？ 人口とお金の10年</h1><p class="ld">{n}の人口、入ってきたお金、使ったお金の内訳と10年の動きをまとめました。{k}の仕事が{m}とどう違うか、犯罪や医師の数がどう変わったかも読めます。</p><p class="n"><time datetime="{CHECKED}">{jd(CHECKED)}</time>に確認</p></header></div></div></div>
-<div class="w read"><div class="intro"><div class="sum"><p>{n}のポイント</p><ul>{"".join(f"<li>{z}</li>" for z in pts)}</ul></div></div>@@TOC@@<div class="main"><div class="body">@@BODY@@</div>
+<div class="w read"><div class="intro"><div class="sum"><p>{n}のポイント</p><ul>{"".join(f"<li>{z}</li>" for z in pts)}</ul></div></div>{f'<section class="kk"><h2>{n}の記事</h2>{cards(ar,False)}</section>' if ar else ''}@@TOC@@<div class="main"><div class="body">@@BODY@@</div>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{b}</a></li>' for b,u in SRC)}</ul><p class="n">国が公表した数字から、このサイトで計算し、文章も数字から自動で組み立てました。金額は普通会計（国民健康保険、水道、病院などの会計を除く）です。1人あたりの額は、{Y1+1}年1月1日の人口で割りました。</p></section></div></div></article>
 <div class="w">{f'<section class="more"><h2>{n}で、記事を読めるまち</h2>{cityindex(a)}</section>' if a else ''}<section class="more" id="machi"><h2>{n}の{len(ts)}のまちも、数字で読めます</h2><ul class="names">{"".join(f'<li><a href="/machi/{r["code"][:5]}/">{r["name"]}<small>{r["pop"]:,}人</small></a></li>' for r in ts[:12])}</ul><p><a class="go" href="/machi/p{i}/">{len(ts)}のまちをすべて見る</a></p></section>
 <section class="more"><h2>{n}と人口が近い都道府県</h2><ul class="names">{"".join(f'<li><a href="{url(j)}">{PREF[j-1]}<small>{S[j]["tot"][-1]:,}人</small></a></li>' for j in PEER[i])}</ul><p><a href="/ken/">47の都道府県を比べる</a></p></section></div>'''
