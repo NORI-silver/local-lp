@@ -56,6 +56,17 @@ def show(i,t):
     if id_=='taiki':return f'{t["tai"]}人'
     v=round(v,d)+0.0;s='+' if id_=='jinko' and v>0 else ''
     return f'{s}{v:,.{d}f}{u}'
+def kurabe(name,ids='jiyu hensai shakkin chokin taiki jinko gomi'):
+    """記事に入れる「同じ大きさのまちと比べる」表。真ん中は、並べたときにちょうど中央の値"""
+    from layout import table
+    import statistics
+    t=[x for x in T if x['name']==name and own(x)][0];rows=[['くらべること',name,'同じ大きさのまちの真ん中']]
+    for k in ids.split():
+        i=[x[0] for x in ITEMS].index(k);p=[x for x in T if x['size']==t['size'] and x['v'][i] is not None]
+        if t['v'][i] is None or not p:continue
+        r,n=rank(i,t,p);m=dict(v=[None]*len(ITEMS));m['v'][i]=statistics.median(x['v'][i] for x in p);same=sum(x['v'][i]==t['v'][i] for x in p)
+        rows.append([ITEMS[i][1],f'{show(i,t)}（{n}のまちで、良い方から{r}位{f"。同じ値が{same}" if same>9 else ""}）',f'{m["v"][i]:.2f}%' if k=='taiki' else show(i,m)])
+    return table(rows)
 def client():
     """rank.js が読むデータ"""
     return json.dumps(dict(pref=PREF,size=SIZE,items=[dict(id=x[0],name=x[1],low=x[2],d=x[3],u=x[4],when=x[5],text=x[6],fin=x[7]) for x in ITEMS],
