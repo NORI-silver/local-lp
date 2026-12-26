@@ -35,7 +35,7 @@ f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/ass
 {shelf("注目の記事",top[:8])}
 {shelf("締め切りや日程が近い",due[:12])}
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[:3])}
-<section id="oudan"><h2>全国のまちを見わたす</h2><p>1つのまちだけでは見えない、全国に共通する動きと、考えたい問いです。</p>{oudan.cards(oudan.MORE[:2])}<p><a class="go" href="/oudan/">一覧を見る</a></p></section>
+<section id="oudan"><h2>全国のまちを見わたす</h2><p>1つのまちだけでは見えない、全国に共通する動きと、考えたい問いです。</p>{oudan.cards(oudan.MORE[:1])}<p><a class="go" href="/oudan/">一覧を見る</a></p></section>
 <section id="rank"><div class="rankbox">{img("rank",150)}<div><h2>まちどうしを比べる</h2><p>財政、待機児童、人口、ごみの量で、全国{len(ranking.T):,}の市区町村に順位を付けました。まちの名前でさがせます。</p><p><a class="go" href="/ranking/">ランキングを見る</a></p></div></div></section>
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[3:])}
 <p class="all"><a class="go" href="/search/">{len(ALL)}本の記事をすべて見る</a></p></div></div><script src="/assets/machi.js?v=__VER__" defer></script>''',None,LAST,None))
