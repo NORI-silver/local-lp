@@ -8,6 +8,7 @@ from cities import CITIES
 import okane,ranking,machi,suii,ken
 import yosoku
 import shigoto,zentai
+import oudan
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
 assert len({a['u'] for a in ALL})==len(ALL);assert all(a['theme'] in THEMES for a in ALL)
@@ -34,9 +35,8 @@ f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/ass
 {shelf("注目の記事",top[:8])}
 {shelf("締め切りや日程が近い",due[:12])}
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[:3])}
+<section id="oudan"><h2>全国のまちを見わたす</h2><p>1つのまちだけでは見えない、全国に共通する動きと、考えたい問いです。</p>{oudan.cards(oudan.MORE[:1])}<p><a class="go" href="/oudan/">一覧を見る</a></p></section>
 <section id="rank"><div class="rankbox">{img("rank",150)}<div><h2>まちどうしを比べる</h2><p>財政、待機児童、人口、ごみの量で、全国{len(ranking.T):,}の市区町村に順位を付けました。まちの名前でさがせます。</p><p><a class="go" href="/ranking/">ランキングを見る</a></p></div></div></section>
-<section id="kyuyo"><h2>市長と議員の給与、仕事に見合ってる？</h2><p>月の額、議員が出した議案、使ったお金、目標の結果を、{len(shigoto.D)}のまちで並べました。</p><p><a class="go" href="/kyuyo/">{len(shigoto.D)}のまちを比べる</a></p></section>
-<section id="yosoku"><h2>未来予測は当たる？</h2><p>国が出した人口の予測を、全国のまちで実際の結果と比べました。あなたのまちの答え合わせもできます。</p><p><a class="go" href="/yosoku/">答え合わせを見る</a></p></section>
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[3:])}
 <p class="all"><a class="go" href="/search/">{len(ALL)}本の記事をすべて見る</a></p></div></div><script src="/assets/machi.js?v=__VER__" defer></script>''',None,LAST,None))
 # ---- さがす
@@ -61,7 +61,7 @@ for k,(n,d) in THEMES.items():
     P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="head t-{k}"><div class="w">{crumbs(bc)}<div class="in">{img(k,200)}<div class="themehead"><h1>{n}</h1><p class="ask">{ASK[k]}</p><p>{d}</p></div></div></div></div>
 {strip(ALL,k)}<section id="list" class="pick"><div class="w"><h2 class="vh">記事の一覧</h2>{citypick(l,CITIES) if len(cs)>1 else ''}{CNT}{cards(l,theme=False)}{MORE}</div></section>''',None,max(a['date'] for a in l),bc))
 # ---- 記事
-KURABERU=f'<p><a class="go" href="/kyuyo/">{len(shigoto.D)}のまちの給与と仕事を比べる</a></p>'
+KURABERU=f'<p><a class="go" href="/kyuyo/">{len(shigoto.D)}のまちの給与と仕事を比べる</a></p><p><a href="/oudan/giin-kyuyo/">議員の給料は、全国で上がっている？</a></p>'
 for a in ALL:
     c=BY[a['cid']];n=THEMES[a['theme']][0];zb={x['slug']:x for x in c['arts']};toc,body=with_toc(a['body']+zentai.tail(c['id'],a['slug'],zb));bc=[('トップ','/'),(c['name'],f'/{c["id"]}/'),(a['title'],None)]
     rel=sorted((x for x in c['arts'] if x is not a),key=lambda x:x['theme']!=a['theme'])[:8 if c.get('weekly') else 4]
@@ -88,6 +88,8 @@ P.append(('/ranking/',f'全国{NT:,}の市区町村ランキング｜財政・�
 P.append(yosoku.page())
 # ---- 市長と議員の給与と仕事の比較
 P.append(shigoto.page())
+# ---- まちを横断して見る記事
+P+=oudan.pages()
 # ---- このサイトについて
 ABOUT=[['項目','内容'],['運営','個人（SHIOKONBU）。<b>自治体の公式サイトではありません</b>'],['記事の作り方','市や区、議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長・区長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['疑いや争いの扱い','決まった事実、報道、本人や自治体の説明を分けて書きます。逮捕や起訴、証言だけで、罪や不正があったとは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','自治体や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']]
 P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w">{crumbs([('トップ','/'),('このサイトについて',None)])}<article class="read"><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：さがす欄に入れた言葉と、選んだまちやテーマ。これらは、この端末の中だけに残り、タブを閉じると消えます</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
@@ -96,9 +98,10 @@ shutil.rmtree(OUT,ignore_errors=True);os.makedirs(OUT+'/assets')
 rd=lambda f:open(f'{HERE}/assets/{f}').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(OUT+p),exist_ok=True);open(OUT+p,'w').write(s)
-css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();mjs,mdata=rd('machi.js'),machi.client();ver=hashlib.md5((css+js+rjs+rdata+mjs+mdata+str(len(ALL))).encode()).hexdigest()[:8]
+css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();mjs,mdata=rd('machi.js'),machi.client();ver=hashlib.md5((css+js+rjs+rdata+mjs+mdata+rd('hoshu.js')+oudan.client()+str(len(ALL))).encode()).hexdigest()[:8]
 os.makedirs(OUT+'/assets/art')
 yjs,ydata=rd('yosoku.js'),yosoku.client();yver=hashlib.md5((yjs+ydata).encode()).hexdigest()[:8];wr('/assets/yosoku.js',yjs.replace('__VER__',yver));wr('/assets/yosoku.json',ydata)
+wr('/assets/hoshu.js',rd('hoshu.js').replace('__VER__',ver));wr('/assets/hoshu.json',oudan.client())
 for k,v in art.files().items():wr(f'/assets/art/{k}.svg',v)
 wr('/assets/style.css',css);wr('/assets/pick.js',js.replace('__VER__',ver));wr('/assets/rank.js',rjs.replace('__VER__',ver));wr('/assets/ranking.json',rdata);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
 for x in ('kv-1200.webp','kv-2400.webp','icon-64.png','icon-192.png'):shutil.copy(f'{HERE}/assets/{x}',OUT+'/assets/')
