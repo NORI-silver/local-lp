@@ -22,20 +22,21 @@ D={'yokohama':('横浜市',SEI,3753315,86,164.7,98.2,55,'約99%',840,'入って�
 'edogawa':('江戸川区',KU,697414,44,123.1,60.97,20,'約88%',1300,'入っている'),
 'sakura':('佐倉市',SHI,168489,28,94,46,4,'—',2360,'入っている'),
 'naha':('那覇市',SHI,311692,40,108.5,58.6,9,'約81%',2390,'確かめられていない'),
-'tottori':('鳥取市',SHI,177035,32,102.6,47.5,3,'約85%',2480,'確かめられていない')}
+'tottori':('鳥取市',SHI,177035,32,102.6,47.5,3,'約85%',2480,'確かめられていない'),
+'nagasaki':('長崎市',SHI,385553,40,98.64,62.5,15,'約48%',2060,'入っている')}
 # id: (出した議案の数, うち国などへの意見書, 市民・区民に向けた条例)
 G={'yokohama':(57,34,'新しい条例が2つ決まった'),'osaka':(77,52,'新しい条例が1つ決まり、1つは否決'),'nagoya':(91,79,'前からある条例の手直しが1つ'),
 'sapporo':(100,84,'なし'),'fukuoka':(68,44,'前からある条例の改正が1つ'),'kawasaki':(96,80,'なし'),
 'kobe':(39,16,'前からある条例の手直しが1つ'),'kyoto':(170,130,'新しい条例が1つ決まり、ほかの案7つは否決'),'saitama':(31,16,'新しい条例が2つ決まった'),
 'minato':(14,7,'なし'),'adachi':(38,22,'案が4つ。すべて否決'),'edogawa':(39,18,'前からある条例の手直しが1つ。ほかの案5つは、審査が続いているか、取り下げた'),'setagaya':(24,15,'なし'),'nerima':(22,10,'なし'),
-'ota':(31,6,'案が14。すべて否決'),'sakura':(136,122,'前からある条例の手直しが1つ'),'naha':(24,11,'新しい条例が1つ決まった'),'tottori':(66,51,'なし')}
+'ota':(31,6,'案が14。すべて否決'),'sakura':(136,122,'前からある条例の手直しが1つ'),'naha':(24,11,'新しい条例が1つ決まった'),'tottori':(66,51,'なし'),'nagasaki':(20,10,'なし')}
 # id: (何の数字か, 結果)
 E={'yokohama':('4年間の計画の目標','約8割が届いた（コロナなどの影響を除いた数）'),'osaka':('市の改革の目標21','19が達成'),'nagoya':('市の目標135','54が計画どおり。29は、計画をつくった時より悪い'),
 'sapporo':('市の目標26','5つが届いた。17は良くなり、8は悪くなった'),'fukuoka':('30の取り組み','「順調」5、「概ね順調」23、「やや遅れ」2'),'kawasaki':('暮らしの数字312','129が届いた。51は、計画をつくったころより悪い'),
 'kobe':('5年間の計画の目標104','37が届く見込み。目標の5割にも届かないのは8'),'kyoto':('市の政策27に、市が自分で付けた評価','いちばん良いAが2、Bが19、Cが6。前の年より、Cが4つ増えた'),
 'saitama':('暮らしがどう変わったかの目標50','40は「上回った」か「おおむね達成」。10は達成できなかった'),
 'minato':('区の政策26の、区民の満足','2つが目標に届いた。15は、目標までの7割に届いていない'),'adachi':('区の目標145（2028年度の中間目標）','36がもう届いた。目標の半分に届いていないのは14'),'edogawa':('区の外の委員が点を付けた仕事17','いちばん低い点は、5点満点の3.28。その仕事はやめる'),
-'setagaya':('区の数字188','93が届いた。36は目標の8割より下'),'nerima':('区の目安23','9つが、2026年度末の目標にもう届いた'),'ota':('学校の目標の判定33','14が達成。前の年は13'),'sakura':('市の目標89','38が届いた。41は「大きく足りない」'),'naha':('目標と結果の数字を比べられる事業84','38が全部の目標に届いた。46は届かない数字があった'),'tottori':('総合戦略の数字の目標87','60が目標の8割以上に届いた（2024年度）')}
+'setagaya':('区の数字188','93が届いた。36は目標の8割より下'),'nerima':('区の目安23','9つが、2026年度末の目標にもう届いた'),'ota':('学校の目標の判定33','14が達成。前の年は13'),'sakura':('市の目標89','38が届いた。41は「大きく足りない」'),'naha':('目標と結果の数字を比べられる事業84','38が全部の目標に届いた。46は届かない数字があった'),'tottori':('総合戦略の数字の目標87','60が目標の8割以上に届いた（2024年度）'),'nagasaki':('目標と達成率が書かれた事業128','54が目標に届いた。8割以上まで数えると101')}
 SRC=[kyuyo.SRC,('全国の市長と区長の給料（総務省、2026年4月）','https://www.soumu.go.jp/main_content/001108450.xlsx'),
 ('世田谷区の審議会の答え（2026年11月）','https://www.city.setagaya.lg.jp/documents/8483/r8toushintxt.pdf'),('練馬区の審議会の答え（2026年11月）','https://www.city.nerima.tokyo.jp/kusei/kaigi/kaigiroku/gyouseiunei/tokubetsushoku/r8housyuushin.files/r8toushin.pdf'),
 ('大田区の審議会の答え（2026年11月）','https://www.city.ota.tokyo.jp/kuseijoho/tokubetusyokuhosyu/r08.files/R8toushin.pdf'),('江戸川区の審議会の答え（2026年11月）','https://www.city.edogawa.tokyo.jp/documents/75190/r8toshinsho.pdf'),('足立区の審議会の議案（2026年12月）','https://www.city.adachi.tokyo.jp/documents/70938/02_r8_gian.pdf'),
@@ -43,7 +44,7 @@ SRC=[kyuyo.SRC,('全国の市長と区長の給料（総務省、2026年4月）'
 ('議員が出した議案（神戸市会）','https://www.city.kobe.lg.jp/z/shikaijimukyoku/giann_etc/kekka.html'),('議員が出した議案（京都市会）','https://www2.city.kyoto.lg.jp/shikai/honkaigi/index.html'),('ケアラーを支える条例の議決（京都市会、2024年）','https://www2.city.kyoto.lg.jp/shikai/honkaigi/R06/gian9.html'),
 ('議員が出した議案の数（さいたま市議会だより）','https://www.city.saitama.lg.jp/gikai/005/kouhou/001/p032519.html'),('政務活動費の報告書、2025年度（さいたま市議会）','https://www.city.saitama.lg.jp/gikai/005/ginhoushuseimukatudouhisisann/001/002/p131236.html'),
 ('議員が出した議案（江戸川区議会）','https://www.gikai.city.edogawa.tokyo.jp/g07_Iken.asp'),('議案と結果の一覧（足立区議会）','https://www.gikai-adachi.jp/g07_giketsu.asp?Sflg=2'),('2025年度の決算（足立区）','https://www.city.adachi.tokyo.jp/documents/77377/r7_kessan_aramashi.pdf'),
-('佐倉市の特別職の給与（2025年4月）','https://www.city.sakura.lg.jp/material/files/group/7/07_kouhyou-.pdf'),('給与の公表、2025年度（那覇市）','https://www.city.naha.okinawa.jp/_res/projects/default_project/_page_/001/004/331/kyuuyokouhyou_r7.pdf'),('給与の公表、2025年度（鳥取市）','https://www.city.tottori.lg.jp/uploaded/attachment/47377.pdf'),('議員の賛否と結果（鳥取市議会）','https://www.city.tottori.lg.jp/site/shigikai/6332.html'),('意見書と決議の一覧（那覇市議会）','https://www.city.naha.okinawa.jp/sigikai/teireikai/1005541/1011147.html')]
+('佐倉市の特別職の給与（2025年4月）','https://www.city.sakura.lg.jp/material/files/group/7/07_kouhyou-.pdf'),('給与の公表、2025年度（那覇市）','https://www.city.naha.okinawa.jp/_res/projects/default_project/_page_/001/004/331/kyuuyokouhyou_r7.pdf'),('給与の公表、2025年度（鳥取市）','https://www.city.tottori.lg.jp/uploaded/attachment/47377.pdf'),('議員の賛否と結果（鳥取市議会）','https://www.city.tottori.lg.jp/site/shigikai/6332.html'),('給与の公表、2026年度（長崎市）','https://www.city.nagasaki.lg.jp/uploaded/attachment/70032.pdf'),('2025年度の仕事の結果と目標（長崎市）','https://www.city.nagasaki.lg.jp/uploaded/attachment/69823.pdf'),('意見書と決議の一覧（那覇市議会）','https://www.city.naha.okinawa.jp/sigikai/teireikai/1005541/1011147.html')]
 TITLE=f'市長と議員の給与、仕事に見合ってる？ {len(D)}のまちを並べて比べる'
 DESC=f'横浜、大阪、名古屋、京都、神戸など{len(D)}のまちで、市長や区長と議員の月の額、議員が出した議案、調べるためのお金、議会にかかるお金、目標の結果を並べて比べました。'
 a=lambda k,s='kyuyo',t=None:f'<a href="/{k}/{s}/">{t or D[k][0]}</a>'
@@ -60,7 +61,7 @@ def page():
     toc,body=with_toc(f"""<h2>市長と区長の月の額は？</h2>
 {gaku(4)}
 <p>いちばん高い横浜市と、いちばん低い名古屋市では、約{164.7/50:.1f}倍の差があります。名古屋市長は決まりの額168万7,050円を50万円に、大阪市長は166万9,000円を100万1,400円に減らしています。</p>
-<p>大きな市の額は、民間の給料が高い地域で足される「地域手当」を入れたものです。東京の区とそのほかの市は、手当を入れない給料の額なので、差は実際より大きめに見えます。区の額は、2026年の終わりまでに決まった新しい額です。足立区長と江戸川区の区議は、上がっていません。</p>
+<p>大きな市の額は、民間の給料が高い地域で足される「地域手当」を入れたものです。東京の区とそのほかの市は、手当を入れない給料の額なので、差は実際より大きめに見えます。区の額は、2026年の終わりまでに決まった新しい額です。足立区長と江戸川区の区議は、上がっていません。長崎市長の額は、2026年度だけ1割へらした後の額です。</p>
 <h2>議員の月の額は？</h2>
 {gaku(5)}
 <p>どのまちも、このほかにボーナスがあります。議員の数と、1人が受け持つ人の数もちがいます。</p>
