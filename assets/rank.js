@@ -103,7 +103,7 @@
   }
   function reset(){ shown = STEP; draw(); }
 
-  fetch("/assets/ranking.json?v=c099057a").then(function(r){ return r.json(); }).then(function(d){
+  fetch("/assets/ranking.json?v=7c6e775b").then(function(r){ return r.json(); }).then(function(d){
     D = d; T = d.rows;
     form.hidden = false;
     var timer;

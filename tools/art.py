@@ -43,6 +43,7 @@ THEME={
 _w=lambda a,q:(48+q*math.cos(math.radians(a)),42+q*math.sin(math.radians(a)))
 CITY={
 # 観覧車
+'kobe':p('M4 70Q18 44 34 56Q50 34 66 52Q80 42 92 70Z',G)+r(4,70,88,18,S,3)+l('M12 79q5-4 10 0t10 0M62 79q5-4 10 0t10 0',W,2.500)+p('M37 80Q46 46 38 14H58Q50 46 59 80Z',R)+l('M42 80Q50 46 43 16M54 80Q46 46 53 16',W,2)+r(35,16,26,9,W,2)+r(38,19,20,3.500,N,1)+r(45,5,6,10,R,2),
 'yokohama':l('M48 42L28 88M48 42L68 88','#5b6f88',5)+''.join(l(f'M48 42L{_w(a,30)[0]:.1f} {_w(a,30)[1]:.1f}',W,2.500) for a in range(0,360,45))+c(48,42,30,'none',f' stroke="{W}" stroke-width="4"')+''.join(c(*_w(a,30),6.500,f) for a,f in zip(range(0,360,45),(R,Y,G,O,R,Y,G,O)))+c(48,42,6,D)+r(18,86,60,5,N,2.500),
 # たこ焼き
 'osaka':''.join(c(x,y,15,'#c9772b')+p(f'M{x-14} {y-4}a15 15 0 0 1 28 0q-4 7-8 2-4 6-8 0-4 5-12-2Z','#7a3b12')+l(f'M{x-6} {y-9}l4 4M{x+3} {y-11}l3 4',W,2.500)+c(x+8,y-3,1.800,G)+c(x-1,y-4,1.800,G) for x,y in ((26,50),(70,50),(48,42)))+p('M6 58H90L78 82H18Z','#f3d9a4')+p('M6 58H90l-2.500 5H8.500Z','#dcb871')+l('M62 34L76 8',T,3.500),
@@ -63,7 +64,7 @@ CITY={
 # 風車とチューリップ
 'sakura':p('M36 88l5-44h16l5 44Z',T)+p('M38 45L49 32l11 13Z',R)+r(45,72,8,16,N,3)+r(46,54,6,7,Y,1)+''.join(f'<g transform="rotate({a} 49 42)">'+r(47.500,10,3,32,N,1)+r(50.500,11,8,22,W,1)+'</g>' for a in (20,110,200,290))+c(49,42,4,O)+''.join(l(f'M{x} 90V74',G,3)+p(f'M{x-6} 62l3 4 3-6 3 6 3-4v8a6 6 0 0 1-12 0Z',f) for x,f in ((12,R),(26,P),(72,Y),(86,R))),
 }
-CITY_COLOR=dict(yokohama='#a9dcf7',osaka='#ffd7a8',nagoya='#ffe88a',sapporo='#bcdcff',fukuoka='#ffd0b5',kawasaki='#c9d8f5',setagaya='#ffc9d8',nerima='#d3efab',ota='#aee3f2',sakura='#c8efd5')
+CITY_COLOR=dict(kobe='#cfe9ff',yokohama='#a9dcf7',osaka='#ffd7a8',nagoya='#ffe88a',sapporo='#bcdcff',fukuoka='#ffd0b5',kawasaki='#c9d8f5',setagaya='#ffc9d8',nerima='#d3efab',ota='#aee3f2',sakura='#c8efd5')
 def _b(x,h,w,f):return r(x,110-h,w,h,f)+''.join(r(x+6+i*11,118-h+j*14,5,7,'#ffe28a',1) for i in range(int((w-6)//11)) for j in range(max(int((h-14)//14),1)))
 def tree(x,k=1):return r(x-2,92,4,18,T)+c(x,86,13*k,G)
 # フッターの上に横に並べる街。左右がつながる
