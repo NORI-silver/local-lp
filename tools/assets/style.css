@@ -92,3 +92,6 @@ table:not(.num) th:first-child{min-width:5.6em}.home section{padding-top:36px}.c
 @media(max-width:350px){.brand{font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .pl dl{margin:10px 0 0;padding-top:8px;border-top:1px solid #d5deea}.pl dt{margin-top:8px;font:700 13.5px/1.6 var(--r);color:var(--sub)}.pl dd{margin:0;font-size:15px;line-height:1.8}
+/* 未来予測の答え合わせ */
+.yk{margin:0 0 28px}.yk .rf{grid-template-columns:minmax(0,1fr)}.yk .cnt{margin:12px 0}.yk h3{margin:20px 0 6px}.yl{display:flex;flex-wrap:wrap;gap:8px}.yl button{min-height:44px;padding:0 16px;border:2px solid #6fa9d8;border-radius:99px;background:#fff;color:var(--ink);font:700 15px var(--r);cursor:pointer}.yl button:hover{background:#fff3bf}.yl small{margin-left:6px;font:400 12px var(--f);color:var(--sub)}
+.yo .num tr:not(:first-child) th{white-space:nowrap}@media(max-width:600px){.yo .num th,.yo .num td{padding:10px 8px;font-size:14px}}
