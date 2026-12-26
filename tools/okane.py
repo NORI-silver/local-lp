@@ -52,3 +52,15 @@ def words(code,name,kind):
 def section(code,name,kind):
     a,b,c=parts(code,name,kind);ku='区' if kind=='w' else name[-1]
     return f'<h2>使い道が決まっているお金と、{ku}が決めるお金は、いくら？</h2>{a}<h3>{ku}が使い道を決めるお金は、何に使った？</h3>{b}<h3>毎年必ず出ていくお金は、いくら？</h3>{c}{words(code,name,kind)}'
+def city(name):
+    """記事のあるまちの名前から、団体コードと種類を返す"""
+    import machi
+    m=next(m for m in machi.R.values() if m['name']==name and machi.own(m['t']));return m['c'],name,m['k']
+def story(name):
+    """財政の記事に入れる3つのまとまり（見出しつき）"""
+    a,b,c=parts(*city(name));ku='区' if city(name)[2]=='w' else name[-1]
+    return f'<h2>使い道が決まっているお金と、{ku}が決めるお金は、いくら？</h2><p>内訳がわかるいちばん新しい国の表、{Y}年度の決算で見ます。どのまちも同じ決まりで集めた数字なので、この記事のほかの額とは少し違います。</p>{a}<h2>{ku}が使い道を決めるお金は、何に使った？</h2>{b}<h2>毎年必ず出ていくお金は、いくら？</h2>{c}'
+def point(name):
+    """記事の最初の「ポイント」に入れる1行"""
+    c,_,k=city(name);I=suii.S[c]['in_'][-1];g=O[c]['general'];ku='区' if k=='w' else name[-1]
+    return f'{Y}年度に入ったお金{oku(I)}のうち、使い道が決まっているのは{(I-g)/I*100:.0f}%、{ku}が使い道を決めるのは{g/I*100:.0f}%'
