@@ -60,12 +60,12 @@ def kurabe(name,ids='jiyu hensai shakkin chokin taiki jinko gomi'):
     """記事に入れる「同じ大きさのまちと比べる」表。真ん中は、並べたときにちょうど中央の値"""
     from layout import table
     import statistics
-    t=[x for x in T if x['name']==name and own(x)][0];rows=[['くらべること',name,'同じ大きさのまちの真ん中']]
+    t=[x for x in T if x['name']==name and own(x)][0];rows=[['くらべること',name+'（良い方からの順位）',f'同じ大きさの{sum(x["size"]==t["size"] for x in T)}のまちの真ん中']]
     for k in ids.split():
         i=[x[0] for x in ITEMS].index(k);p=[x for x in T if x['size']==t['size'] and x['v'][i] is not None]
         if t['v'][i] is None or not p:continue
         r,n=rank(i,t,p);m=dict(v=[None]*len(ITEMS));m['v'][i]=statistics.median(x['v'][i] for x in p);same=sum(x['v'][i]==t['v'][i] for x in p)
-        rows.append([ITEMS[i][1],f'{show(i,t)}（{n}のまちで、良い方から{r}位{f"。同じ値が{same}" if same>9 else ""}）',f'{m["v"][i]:.2f}%' if k=='taiki' else show(i,m)])
+        rows.append([ITEMS[i][1],f'{show(i,t)}（{r}位{f"、同じ値が{same}" if same>9 else ""}）',f'{m["v"][i]:.2f}%' if k=='taiki' else show(i,m)])
     return table(rows)
 def client():
     """rank.js が読むデータ"""
