@@ -72,7 +72,7 @@ def chart(years,series,fmt,label,unit):
             base[i]+=h
         if d:o+=f'<path fill="{col(j)}" d="{d}"/>'
     o+=''.join(f'<text x="{i*w+w/2:.1f}" y="{T+H+16}">{y}</text>' for i,y in enumerate(years))
-    for i,a in ((0,'start'),(n-1,'end')):o+=f'<text class="v" x="{(w*.11 if i==0 else 360-w*.11):.1f}" y="{T+H-base[i]-6:.1f}" text-anchor="{a}">{fmt(tot[i])}</text>'
+    for i,a,q in ((0,'start',base[:3]),(n-1,'end',base[-3:])):o+=f'<text class="v" x="{(w*.11 if i==0 else 360-w*.11):.1f}" y="{T+H-max(q)-6:.1f}" text-anchor="{a}">{fmt(tot[i])}</text>'
     o+=''.join(f'<path class="h" d="M{i*w:.1f} 0h{w:.1f}v{T+H}h-{w:.1f}z"><title>{y}{unit} {fmt(tot[i])}&#10;{"&#10;".join(f"{k} {fmt(v[i])}" for k,v in reversed(series))}</title></path>' for i,y in enumerate(years))
     lg=''.join(f'<li><i style="background:{col(j)}"></i>{k}<b>{share(v[-1],tot[-1])}</b><small>{years[0]}{unit}は{share(v[0],tot[0])}</small></li>' for j,(k,v) in enumerate(series) if any(v))
     return f'<div class="sc"><svg viewBox="0 0 360 212" role="img" aria-label="{label}">{o}</svg><ul>{lg}</ul></div>'
@@ -116,7 +116,7 @@ def card(s,name,peers,warn):
         k=(lambda x:'変わらず' if abs(x)<.05 else f'{abs(x):.1f}{"人分、プラス" if x>0 else "人分、マイナス"}に動いた' if it[0]=='引っ越しの差' else f'{abs(x):.1f}ポイント{"上がった" if x>0 else "下がった"}')(b-a) if it[7] else chg(a,b)
         rows.append([f'{it[0]}<small>{it[1]}</small>',f'{it[4](a)}<small>{it[8]}</small>',f'{it[4](b)}<small>{it[9]}</small>',f'<span class="st {word[j][0]}">{word[j][1]}</span><small>{k}</small>',v])
     n=len(ITEMS);med=statistics.median(sum(judge(p,it)[0]>0 for it in ITEMS) for p in peers);g=len(cnt[1])
-    lead=f'<p class="sc3"><span class="st a">良くなった <b>{g}</b></span><span class="st d">ほぼ同じ <b>{len(cnt[0])}</b></span><span class="st c">きびしくなった <b>{len(cnt[-1])}</b></span></p><p>10年あまりの動きを{n}の数字で見ると、{name}で良くなったのは{g}つ、きびしくなったのは{len(cnt[-1])}つでした。似たまちでは、良くなった数の真ん中は{med:g}つです。</p>'
+    lead=f'<p class="sc3"><span class="st a">良くなった <b>{g}</b></span><span class="st d">ほぼ同じ <b>{len(cnt[0])}</b></span><span class="st c">きびしくなった <b>{len(cnt[-1])}</b></span></p><p>10年あまりの動きを{n}つの数字で見ると、{name}で良くなったのは{g}つ、きびしくなったのは{len(cnt[-1])}つでした。似たまちでは、良くなった数の真ん中は{med:g}つです。</p>'
     return lead+warn+wide(rows,'jd')+'<p class="n">判定の決まりは、このサイトが作ったものです。まちや国の評価ではありません。人口や引っ越しは、市や区の仕事だけでなく、会社や大学の場所、家の値段にも左右されます。金額は、物の値段が上がった分を直していません。</p>'
 def section(code,name,kind,peers,sim,warn=''):
     """h2 の付いた4つのまとまり。kind は machi.py の種類（s 政令指定都市、w 東京23区）"""
