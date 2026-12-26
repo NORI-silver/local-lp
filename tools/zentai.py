@@ -1,4 +1,4 @@
-"""まちの全体像。ここには佐倉市。ほかのまちは zentai_seirei.py（大きな市）、zentai_seirei2.py、zentai_ku.py（東京の区）、zentai_chiho.py（地方の市と町）。
+"""まちの全体像。ここには佐倉市。ほかのまちは zentai_seirei.py（大きな市）、zentai_seirei2.py、zentai_ku.py（東京の区）、zentai_chiho.py（地方の市と町）。残りの記事の分は zentai_kiji.py と zentai_kiji2.py。
 1本ずつの記事が、まち全体の状況の中で何の話かを示す。
 Z[まちのid] = {'title':見出し,'lead':はじめの文,'steps':[(短い名前,見出し,本文,[記事])],'arts':{記事:(何番目の話か,本文,[(つながる記事,理由)])},'src':[(名前,URL)]}
 - 入口ページには steps を順に出す。記事には、はじめに「どこの話か」、終わりに「ほかの記事とのつながり」を出す
@@ -6,7 +6,7 @@ Z[まちのid] = {'title':見出し,'lead':はじめの文,'steps':[(短い名�
 - 国全体とくらべる: '@1' '@2' '@3' と書いた所に、全国の市区町村の合計（または真ん中の値）とそのまちの表が入る。数字は tools/data/suii.json から計算するので、年と数え方は同じ。'@4' は、国が決めることと、まちが決めることの表（kimeru）。同じ数え方の数字がない話（古い建物など）は、数字を並べずに文で書く"""
 import statistics
 from layout import table
-import suii, zentai_seirei, zentai_seirei2, zentai_ku, zentai_chiho
+import suii, zentai_seirei, zentai_seirei2, zentai_ku, zentai_chiho, zentai_kiji, zentai_kiji2
 S='https://www.city.sakura.lg.jp/material/files/group/'
 Z={'sakura':{
 'code':'12212','name':'佐倉市','title':'佐倉市は、いまどんなまち？',
@@ -46,6 +46,11 @@ Z={'sakura':{
 'kimeru':[['国が決める','佐倉市が決める'],['児童手当や生活保護の決まり','医療費を安くするなど、市が足す助け'],['国が配り直すお金の計算のしかた','どの施設を残し、どれをまとめるか'],['道路やまちづくりの補助の条件','どの道やポンプを先に直すか、ふるさと広場をどう進めるか']],
 'src':[('佐倉市公共施設再配置方針（2025年3月）',S+'49/saihaichihoushin_honpen.pdf'),('佐倉市公共施設等総合管理計画（2025年7月改訂）',S+'49/R7_sougoukanrikeikaku.pdf'),('佐倉市SDGs未来都市計画（2026〜2030年）',S+'37/SDGs_keikaku2.pdf'),('第5次佐倉市総合計画 中期基本計画（案）',S+'3/giketugo.pdf'),('地方交付税のしくみ（総務省）','https://www.soumu.go.jp/main_sosiki/c-zaisei/kouhu.html'),('地方財政白書 2026年版 古い施設と防災（総務省）','https://www.soumu.go.jp/menu_seisaku/hakusyo/chihou/r08data/2026data/r08czb03-03.html'),('1時間に50ミリ以上の雨の回数（国土交通省。気象庁のデータ）','https://www.mlit.go.jp/river/toukei_chousa/kasen_db/pdf/2026/2-3-1.pdf')]}}
 for m in (zentai_seirei,zentai_seirei2,zentai_ku,zentai_chiho):Z.update(m.Z)
+for m in (zentai_kiji,zentai_kiji2): # 残りの記事。おもな記事と同じ形にそろえる
+    for c,d in m.K.items():
+        for a,(n,b,l) in d.items():
+            if a in Z[c]['arts']:raise SystemExit(f'zentai: {c}/{a} が2か所にあります')
+            Z[c]['arts'][a]=(n,'\n'.join(f'<p>{x}</p>' for x in b.split('\n')),l)
 SEI={'01100','04100','11100','12100','14100','14130','14150','15100','22100','22130','23100','26100','27100','27140','28100','33100','34100','40100','40130','43100'} # 政令指定都市。2017年度に先生の給与を受け持ったので、お金は2018年度からくらべる
 T=lambda k,i=0:[sum(s[k][j] or 0 for s in suii.S.values()) for j in (i,-1)] # 全国の市区町村の合計（はじめの年、いまの年）
 KU=[s for c,s in suii.S.items() if '13101'<=c[:5]<='13123'] # 東京23区
@@ -66,6 +71,9 @@ def fill(c,b):
     for n in (1,2,3,4):
         if f'@{n}' in b:b=b.replace(f'@{n}',kuni(c,n))
     return b
+def gikai(c): # 議会のお金が、使ったお金全体の何%か
+    s=next(v for k,v in suii.S.items() if k[:5]==Z[c]['code']);g,o=s['gikai'][-1],s['out'][-1];G,O=T('gikai')[1],T('out')[1];y=g/1e5
+    return f'議会にかかったお金（議員の報酬や、議会の仕事をする職員の給与など）は、{suii.Y1}年度に'+(f'約{y:.0f}億' if y>=10 else f'約{y:.1f}億')+f'円。使ったお金全体の{g/o*100:.2f}%です。全国のまちを合わせると{G/O*100:.2f}%です。'
 def flow(c,now=0,link=''): # まちの話の順番。now は、いま読んでいる記事の場所
     return '<ol class="flow">'+''.join(f'<li{" class=now" if i==now else ""}><a href="{link}#z{i}">{s[0]}'+('<small>この記事</small>' if i==now else '')+'</a></li>' for i,s in enumerate(Z[c]['steps'],1))+'</ol>'
 def city(c,by): # 入口ページ
@@ -73,7 +81,7 @@ def city(c,by): # 入口ページ
     z=Z[c];return f'<section class="zen" id="zentai"><div class="w"><h2>{z["title"]}</h2><p class="zl">{z["lead"]}</p><ol class="steps">'+''.join(f'<li id="z{i}"><h3>{h}</h3>{fill(c,b)}'+('<ul class="zr">'+''.join(f'<li><a href="{by[x]["u"]}">{by[x]["title"]}</a></li>' for x in l)+'</ul>' if l else '')+'</li>' for i,(_,h,b,l) in enumerate(z['steps'],1))+'</ol></div></section>'
 def head(c,s,name): # 記事のはじめ
     if s not in Z.get(c,{}).get('arts',{}):return ''
-    n,b,_=Z[c]['arts'][s];return f'<section class="ichi" aria-label="まち全体の中での場所"><p class="k">{name}全体の中で、何の話？</p>{flow(c,n,f"/{c}/")}{b}</section>'
+    n,b,_=Z[c]['arts'][s];b=b.replace('@5',gikai(c));return f'<section class="ichi" aria-label="まち全体の中での場所"><p class="k">{name}全体の中で、何の話？</p>{flow(c,n,f"/{c}/")}{b}</section>'
 def tail(c,s,by): # 記事の終わり
     if s not in Z.get(c,{}).get('arts',{}):return ''
     return '<h2>ほかの話と、どうつながる？</h2><ul class="tsu">'+''.join(f'<li><a href="{by[x]["u"]}">{by[x]["title"]}</a><p>{t}</p></li>' for x,t in Z[c]['arts'][s][2])+'</ul>'
