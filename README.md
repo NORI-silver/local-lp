@@ -13,7 +13,7 @@ https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` �
 - 都道府県のページの決めごと: 「似た県」は人口が近い10の都道府県の真ん中の値。くらしの結果（犯罪、医師など）の良い悪いは `ken.py` の `KURA` で決める。災害でお金が大きく動いた県は `WARN` に注意書きを足す。議員の数は総務省の「所属党派別人員調」を使う（決算カードの定数は古い数字が残っている県がある）。県と市区町村の仕事の違いを必ず書き、東京都は23区の仕事も受け持つので単純に比べない。
 - 都道府県の記事は `tools/ken_kiji/` に1都道府県1ファイル（`tokyo.py` など）で置く。URLは `/ken/tokyo/<slug>/`。`/ken/tokyo/` のページ、テーマのページ、さがす画面に自動で入る。知事や議員の額が決算の表の後に大きく変わった県は、`ken.py` の `PAYNOTE` に書く。
 - `/kyuyo/` 記事のあるまちの市長と議員の給与と仕事の比較（`tools/shigoto.py`。まちの `kyuyo` か `kouka` の数字を直したら、ここの表も直す）
-- `/oudan/` 全国のまちを見わたす記事。1つのまちではなく、多くのまちに共通する動きと、考えたい問いを書く（`tools/oudan.py`。記事を足すときは関数を作って `ARTS` に足す）。議員の給料の数字は `python3 tools/hoshu_data.py`（年に1回、全国市議会議長会の調査が出たら。pymupdf と openpyxl が必要）で `tools/data/hoshu.json` に書く。名前でさがす欄は `tools/assets/hoshu.js`。ふるさと納税の数字は `python3 tools/furusato_data.py`（年に1回、7月の終わりに総務省の調査が出たら）で `tools/data/furusato.json` に書く。トップには新しい4本だけが出る
+- `/oudan/` 全国のまちを見わたす記事。1つのまちではなく、多くのまちに共通する動きと、考えたい問いを書く（`tools/oudan.py`。記事を足すときは関数を作って `ARTS` に足す）。議員の給料の数字は `python3 tools/hoshu_data.py`（年に1回、全国市議会議長会の調査が出たら。pymupdf と openpyxl が必要）で `tools/data/hoshu.json` に書く。名前でさがす欄は `tools/assets/hoshu.js`。ふるさと納税の数字は `python3 tools/furusato_data.py`（年に1回、7月の終わりに総務省の調査が出たら）で `tools/data/furusato.json` に書く。トップには新しい4本だけが出る 投票のない選挙の数字は `tools/data/mutohyo.json`。国が毎年春に前の年の件数を出したら1年分足し、記事の「4年分」の範囲も直す。
 - `/yosoku/` 国の人口予測の答え合わせ（数字は `python3 tools/yosoku_data.py` で研究所と国勢調査の表から集めて `tools/data/yosoku.json` に書く。本文と計算は `tools/yosoku.py`、まちごとの答え合わせは `tools/assets/yosoku.js`）
 - `/theme/<テーマ>/` テーマごとのページ（自治体でしぼれる）
 - `/<自治体>/<記事>/`、佐倉市の期限つきの記事だけ `/n/<記事>/`
