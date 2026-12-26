@@ -16,14 +16,15 @@ THEMES={
 'kotsu':('交通','バス、鉄道、免許の返納など、毎日の移動に関わること。'),
 'bosai':('防災・災害','災害への備えと、被害を受けた人への支援。'),
 'kurashi':('くらし','ごみ、窓口、手続き、地域の予定。'),
+'dx':('DX・AI','スマホでできる手続き、AIの案内や電話、役所の仕事の機械化。何が便利になり、いくら使い、効果を確かめたかを書いています。'),
 }
 # テーマのページと、トップの棚の見出しに使う問い。テーマを足したら、ここにも1行足す
 ASK={
 'news':'いま、ニュースになっている問題は？',
 'zaisei':'まちのお金は足りている？','muda':'むだに使われていない？','shicho':'市長や区長は、何をしている？','gikai':'議会で何が決まった？','katsuyaku':'だれが活躍し、何を指摘された？',
-'kosodate':'子育ての支援は何がある？','kenko':'休日の病院や健診は？','kotsu':'バスや電車はどう変わる？','bosai':'災害への備えは？','kurashi':'ごみ、窓口、手続きは？','sanka':'意見やイベントに参加するには？'}
+'kosodate':'子育ての支援は何がある？','kenko':'休日の病院や健診は？','kotsu':'バスや電車はどう変わる？','bosai':'災害への備えは？','kurashi':'ごみ、窓口、手続きは？','dx':'AIやデジタルで、何が便利になった？','sanka':'意見やイベントに参加するには？'}
 # トップに棚を出すテーマ
-SHELVES=['news','zaisei','muda','kosodate','katsuyaku','sanka']
+SHELVES=['news','zaisei','muda','kosodate','dx','katsuyaku','sanka']
 def table(rows,c=''):return f'<div class="t"><table class="{c}">'+''.join('<tr>'+''.join(f'<{"th" if i==0 or j==0 else "td"}>{x}</{"th" if i==0 or j==0 else "td"}>' for j,x in enumerate(r))+'</tr>' for i,r in enumerate(rows))+'</table></div>'
 def bars(rows,me,unit,mx=None):
     m=mx or max(v for _,v,*_ in rows)
