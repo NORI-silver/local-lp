@@ -7,6 +7,7 @@ import art
 from cities import CITIES
 import ranking
 import yosoku
+import shigoto
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
 assert len({a['u'] for a in ALL})==len(ALL);assert all(a['theme'] in THEMES for a in ALL)
@@ -32,6 +33,7 @@ f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/ass
 {shelf("締め切りや日程が近い",due[:12])}
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[:3])}
 <section id="rank"><div class="rankbox">{img("rank",150)}<div><h2>まちどうしを比べる</h2><p>財政、待機児童、人口、ごみの量で、全国{len(ranking.T):,}の市区町村に順位を付けました。まちの名前でさがせます。</p><p><a class="go" href="/ranking/">ランキングを見る</a></p></div></div></section>
+<section id="kyuyo"><h2>市長と議員の給与、仕事に見合ってる？</h2><p>月の額、議員が出した議案、使ったお金、目標の結果を、10のまちで並べました。</p><p><a class="go" href="/kyuyo/">10のまちを比べる</a></p></section>
 <section id="yosoku"><h2>未来予測は当たる？</h2><p>国が出した人口の予測を、全国のまちで実際の結果と比べました。あなたのまちの答え合わせもできます。</p><p><a class="go" href="/yosoku/">答え合わせを見る</a></p></section>
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[3:])}
 <p class="all"><a class="go" href="/search/">{len(ALL)}本の記事をすべて見る</a></p></div></div>''',None,LAST,None))
@@ -55,6 +57,7 @@ for k,(n,d) in THEMES.items():
     P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="head t-{k}"><div class="w">{crumbs(bc)}<div class="in">{img(k,200)}<div class="themehead"><h1>{n}</h1><p class="ask">{ASK[k]}</p><p>{d}</p></div></div></div></div>
 {strip(ALL,k)}<section id="list" class="pick"><div class="w"><h2 class="vh">記事の一覧</h2>{citypick(l,CITIES) if len(cs)>1 else ''}{CNT}{cards(l,theme=False)}{MORE}</div></section>''',None,max(a['date'] for a in l),bc))
 # ---- 記事
+KURABERU='<p><a class="go" href="/kyuyo/">10のまちの給与と仕事を比べる</a></p>'
 for a in ALL:
     c=BY[a['cid']];n=THEMES[a['theme']][0];toc,body=with_toc(a['body']);bc=[('トップ','/'),(c['name'],f'/{c["id"]}/'),(a['title'],None)]
     rel=sorted((x for x in c['arts'] if x is not a),key=lambda x:x['theme']!=a['theme'])[:8 if c.get('weekly') else 4]
@@ -62,7 +65,7 @@ for a in ALL:
     old=f'<p class="old" data-end="{a["until"]}" hidden>この話題は終わっています。最新の情報は、下のリンク先で確かめてください。</p>' if a.get('until') else ''
     desc=a['lead'].rstrip('。')+f'。{a["when"]}。{c["name"]}の公式情報をもとに、することを短くまとめました。' if a.get('when') else a['lead']
     P.append((a['u'],f'{a["title"]}｜{c["name"]}｜まちの今',desc,f'''<article class="t-{a["theme"]}"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{img(a["theme"],150)}<header class="ah"><p class="tags">{tag(a["theme"],True)}<a class="ct" href="/{c["id"]}/">{c["name"]}</a></p><h1>{a["title"]}</h1><p class="n"><time datetime="{a["date"]}">{jd(a["date"])}</time>に確認</p></header></div></div></div>
-<div class="w read"><div class="intro">{old}{"" if a.get("when") else f'<p class="ld">{a["lead"]}</p>'}<div class="sum"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div>{fig}</div>{toc}<div class="main"><div class="body">{body}</div>
+<div class="w read"><div class="intro">{old}{"" if a.get("when") else f'<p class="ld">{a["lead"]}</p>'}<div class="sum"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div>{fig}</div>{toc}<div class="main"><div class="body">{body}{KURABERU if a["slug"]=="kyuyo" and c["id"] in shigoto.D else ""}</div>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for t,u in a["src"])}</ul><p class="n">公表された資料と報道をもとに、AIが書いた記事です。変わることがあるので、手続きの前にリンク先を確かめてください。</p></section></div></div></article>
 <div class="w rel"><h2>{c["name"]}のほかの記事</h2><ul class="cards" data-max="4">{"".join(card(x,False) for x in rel)}</ul><p><a class="go" href="/{c["id"]}/">{c["name"]}の記事をすべて見る</a></p></div>''',a['date'],a['date'],bc))
 # ---- 比較とランキング（しぼり込みは rank.js。JavaScriptがないときは、財政の総合の上位20を見せる）
@@ -79,6 +82,8 @@ P.append(('/ranking/',f'全国{NT:,}の市区町村ランキング｜財政・�
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in ranking.SRC)}</ul><p class="n">1人あたりの額、待機児童の割合、点数、順位は、公表された数字からこのサイトで計算しました。</p></section></div></article><script src="/assets/rank.js?v=__VER__" defer></script>''',None,ranking.CHECKED,bc))
 # ---- 未来予測の答え合わせ
 P.append(yosoku.page())
+# ---- 市長と議員の給与と仕事の比較
+P.append(shigoto.page())
 # ---- このサイトについて
 ABOUT=[['項目','内容'],['運営','個人（SHIOKONBU）。<b>自治体の公式サイトではありません</b>'],['記事の作り方','市や区、議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長・区長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['疑いや争いの扱い','決まった事実、報道、本人や自治体の説明を分けて書きます。逮捕や起訴、証言だけで、罪や不正があったとは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','自治体や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']]
 P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w">{crumbs([('トップ','/'),('このサイトについて',None)])}<article class="read"><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：さがす欄に入れた言葉と、選んだまちやテーマ。これらは、この端末の中だけに残り、タブを閉じると消えます</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
