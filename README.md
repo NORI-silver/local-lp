@@ -7,6 +7,7 @@ https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` �
 - `/` まちを選ぶボタン、知りたいこと（テーマ）の一覧、ランキングへの入口、注目の記事
 - `/<自治体>/` 自治体ごとのページ（テーマで選べる記事の一覧）
 - `/ranking/` 全国の市区町村ランキング（数字は `python3 tools/ranking_data.py` で国のサイトから集めて `tools/data/ranking.json` に書く。計算と説明は `tools/ranking.py`、しぼり込みは `tools/assets/rank.js`）
+- `/machi/` 全国1,741の市区町村のお金の使い道。まちごとに1ページ（`/machi/<団体コードの上5けた>/`）、都道府県の一覧（`/machi/p<番号>/`）。数字は `python3 tools/machi_data.py` で国のサイトから3年分を集めて `tools/data/machi.json` に書く。計算と文章は `tools/machi.py`、名前でさがす欄は `tools/assets/machi.js`。評価や「聞いてみたい所」の決まり（似たまちの真ん中より25%以上多く、上から2割）も `tools/machi.py` にある
 - `/theme/<テーマ>/` テーマごとのページ（自治体でしぼれる）
 - `/<自治体>/<記事>/`、佐倉市の期限つきの記事だけ `/n/<記事>/`
 

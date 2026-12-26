@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);sys.dont
 from layout import *
 import art
 from cities import CITIES
-import ranking
+import ranking,machi
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
 assert len({a['u'] for a in ALL})==len(ALL);assert all(a['theme'] in THEMES for a in ALL)
@@ -27,12 +27,13 @@ assert set(ASK)==set(THEMES)
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
 f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/assets/kv-1200.webp 1200w,/assets/kv-2400.webp 2400w" sizes="100vw" width="2400" height="1165" alt="" fetchpriority="high"></div><div class="w"><div class="hero-copy"><h1>あなたのまちで、いま何が起きている？</h1><p>まちのお金、市長や議会の動き、くらしの制度。市や区が出した資料を、短い記事にまとめています。</p>{bar(True)}</div></div></div>
 <div class="home">{strip(ALL)}<div class="w"><section id="city"><h2>まちを選ぶ</h2>{cityindex(CITIES)}<p class="n">いま読めるのは、この{len(CITIES)}の市と区です。次は神戸市、京都市、さいたま市、江戸川区、足立区を予定しています。</p></section>
+<section id="zenkoku"><div class="mbox"><h2>ほかのまちも、数字で読めます</h2><p>全国{len(ranking.T):,}の市区町村すべてについて、お金の使い道を前の年や似たまちと比べました。</p>{machi.picker()}<p><a class="go" href="/machi/">都道府県から選ぶ</a></p></div></section>
 {shelf("注目の記事",top[:8])}
 {shelf("締め切りや日程が近い",due[:12])}
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[:3])}
 <section id="rank"><div class="rankbox">{img("rank",150)}<div><h2>まちどうしを比べる</h2><p>財政、待機児童、人口、ごみの量で、全国{len(ranking.T):,}の市区町村に順位を付けました。まちの名前でさがせます。</p><p><a class="go" href="/ranking/">ランキングを見る</a></p></div></div></section>
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[3:])}
-<p class="all"><a class="go" href="/search/">{len(ALL)}本の記事をすべて見る</a></p></div></div>''',None,LAST,None))
+<p class="all"><a class="go" href="/search/">{len(ALL)}本の記事をすべて見る</a></p></div></div><script src="/assets/machi.js?v=__VER__" defer></script>''',None,LAST,None))
 # ---- さがす
 bc=[('トップ','/'),('記事をさがす',None)]
 P.append(('/search/','記事をさがす｜まちの今',f'{len(ALL)}本の記事を、まち、テーマ、言葉でしぼり込んで探せます。',f'''<div class="w">{crumbs(bc)}<h1 class="st1">記事をさがす</h1></div>
@@ -43,7 +44,8 @@ for c in CITIES:
     old=f'<p class="old" data-checked="{c["updated"]}" hidden>最後の確認から2週間以上たっています。必ずリンク先で最新の情報を確かめてください。</p>' if c.get('weekly') else ''
     P.append((f'/{c["id"]}/',c['title'],c['desc'],f'''<div class="head"{citybg(c["id"])}><div class="w">{crumbs(bc)}<div class="in">{img("c-"+c["id"],200)}<div class="cityhead"><p class="pref">{c["pref"]}</p><h1>{c["name"]}でいま起きていること</h1><p>{c["lead"]}</p><p class="n">最後に確かめた日：{jd(c["updated"])}</p>{old}</div></div></div></div>
 <section id="list" class="pick">{strip(c["arts"],'',True)}<div class="w"><h2 class="vh">記事の一覧</h2>{CNT}<ul class="cards">{"".join(card(a,False,ex=pt.get(a["slug"])) for a in c["arts"])}</ul>{MORE}</div></section>
-<div class="w"><section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul></section>
+<div class="w"><section class="more"><h2>{c["name"]}のお金の使い道を、数字で見る</h2><p>何にいくら使ったかを、前の年や似た規模のまちと比べました。</p><p><a class="go" href="{machi.link(c["name"])}">{c["name"]}の数字を見る</a></p></section>
+<section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul></section>
 <section class="more"><h2>ほかのまちを見る</h2>{cityindex(CITIES,c["id"])}</section></div>''',None,max(a['date'] for a in c['arts']),bc))
 # ---- テーマ
 for k,(n,d) in THEMES.items():
@@ -83,7 +85,7 @@ shutil.rmtree(OUT,ignore_errors=True);os.makedirs(OUT+'/assets')
 rd=lambda f:open(f'{HERE}/assets/{f}').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(OUT+p),exist_ok=True);open(OUT+p,'w').write(s)
-css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();ver=hashlib.md5((css+js+rjs+rdata+str(len(ALL))).encode()).hexdigest()[:8]
+css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();mjs,mdata=rd('machi.js'),machi.client();ver=hashlib.md5((css+js+rjs+rdata+mjs+mdata+str(len(ALL))).encode()).hexdigest()[:8]
 os.makedirs(OUT+'/assets/art')
 for k,v in art.files().items():wr(f'/assets/art/{k}.svg',v)
 wr('/assets/style.css',css);wr('/assets/pick.js',js.replace('__VER__',ver));wr('/assets/rank.js',rjs.replace('__VER__',ver));wr('/assets/ranking.json',rdata);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
@@ -95,6 +97,11 @@ wr('/assets/arts.json',json.dumps([[a['cid'],a['theme'],a.get('until',''),int(bo
 def ctx(p): # 検索バーに出す、いまのまちとテーマ
     q=p.strip('/').split('/');return (BY[q[0]]['name'],'') if q[0] in BY else ('',q[1]) if q[0]=='theme' else ('','')
 for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b.replace('__VER__',ver),date,ver,bc,find,ctx(p)))
-wr('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{x[0]}</loc><lastmod>{x[5]}</lastmod></url>' for x in P)+'</urlset>\n')
+# 全国のまちのページは、記事が増えても書き変わらないように、番号（mver）を分け、さがす画面を付けない（検索バーは /search/ へのリンクになる）
+mver=hashlib.md5((css+js+mjs+mdata).encode()).hexdigest()[:8];wr('/assets/machi.js',mjs.replace('__VER__',mver));wr('/assets/machi.json',mdata);M=[]
+for u,t,d,h,*b,bc,mod in machi.pages():
+    if b:toc,x=with_toc(b[0]);h=h.replace('@@TOC@@',toc).replace('@@BODY@@',x)
+    wr(u+'index.html',shell(u,t,d,h.replace('__VER__',mver),None,mver,bc));M.append((u,0,0,0,0,mod))
+wr('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{x[0]}</loc><lastmod>{x[5]}</lastmod></url>' for x in P+M)+'</urlset>\n')
 wr('/robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: https://{HOST}/sitemap.xml\n');wr('/CNAME',HOST+'\n');wr('/.nojekyll','')
-print(len(P),'ページ →',OUT)
+print(len(P)+len(M),'ページ →',OUT)
