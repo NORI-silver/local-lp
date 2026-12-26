@@ -44,6 +44,8 @@ THEME={
 }
 _w=lambda a,q:(48+q*math.cos(math.radians(a)),42+q*math.sin(math.radians(a)))
 CITY={
+# 赤い屋根の劇場と、武庫川の橋
+'takarazuka':p('M0 58Q24 34 48 50Q74 32 100 54V72H0Z',G)+r(24,40,52,28,W,2)+p('M20 42L50 20L80 42Z',R)+r(45,52,10,16,N,4)+r(30,48,8,9,Y,1)+r(62,48,8,9,Y,1)+p('M0 68H100V90H0Z',S)+l('M0 70H100',O,5)+l('M10 86Q28 70 46 86M54 86Q72 70 90 86',O,4)+c(86,16,7,Y)+c(12,18,3,P)+c(20,12,3,P)+c(14,28,2,P),
 # 風車と海
 'kotoura':c(20,18,8,O)+p('M0 60Q26 44 52 58Q76 46 100 56V78H0Z',G)+p('M0 74Q50 66 100 74V86H0Z',S)+l('M50 26V72',W,5)+l('M50 26L50 4M50 26L69 37M50 26L31 37',W,6)+c(50,26,4,N)+l('M6 81Q14 76 22 81T38 81M60 81Q68 76 76 81T92 81',W,2),
 # 五重塔
@@ -77,7 +79,7 @@ CITY={
 # 風車とチューリップ
 'sakura':p('M36 88l5-44h16l5 44Z',T)+p('M38 45L49 32l11 13Z',R)+r(45,72,8,16,N,3)+r(46,54,6,7,Y,1)+''.join(f'<g transform="rotate({a} 49 42)">'+r(47.500,10,3,32,N,1)+r(50.500,11,8,22,W,1)+'</g>' for a in (20,110,200,290))+c(49,42,4,O)+''.join(l(f'M{x} 90V74',G,3)+p(f'M{x-6} 62l3 4 3-6 3 6 3-4v8a6 6 0 0 1-12 0Z',f) for x,f in ((12,R),(26,P),(72,Y),(86,R))),
 }
-CITY_COLOR=dict(kotoura='#d6efc6',nagasaki='#cdeee2',tottori='#f6e3b0',naha='#ffd3c2',minato='#ffd9e8',adachi='#ffdcd2',edogawa='#e2d6f7',saitama='#d9f0c4',kyoto='#f3d3e6',kobe='#cfe9ff',yokohama='#a9dcf7',osaka='#ffd7a8',nagoya='#ffe88a',sapporo='#bcdcff',fukuoka='#ffd0b5',kawasaki='#c9d8f5',setagaya='#ffc9d8',nerima='#d3efab',ota='#aee3f2',sakura='#c8efd5')
+CITY_COLOR=dict(takarazuka='#f3d6dc',kotoura='#d6efc6',nagasaki='#cdeee2',tottori='#f6e3b0',naha='#ffd3c2',minato='#ffd9e8',adachi='#ffdcd2',edogawa='#e2d6f7',saitama='#d9f0c4',kyoto='#f3d3e6',kobe='#cfe9ff',yokohama='#a9dcf7',osaka='#ffd7a8',nagoya='#ffe88a',sapporo='#bcdcff',fukuoka='#ffd0b5',kawasaki='#c9d8f5',setagaya='#ffc9d8',nerima='#d3efab',ota='#aee3f2',sakura='#c8efd5')
 def _b(x,h,w,f):return r(x,110-h,w,h,f)+''.join(r(x+6+i*11,118-h+j*14,5,7,'#ffe28a',1) for i in range(int((w-6)//11)) for j in range(max(int((h-14)//14),1)))
 def tree(x,k=1):return r(x-2,92,4,18,T)+c(x,86,13*k,G)
 # フッターの上に横に並べる街。左右がつながる
