@@ -34,7 +34,7 @@ f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/ass
 {shelf("締め切りや日程が近い",due[:12])}
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[:3])}
 <section id="rank"><div class="rankbox">{img("rank",150)}<div><h2>まちどうしを比べる</h2><p>財政、待機児童、人口、ごみの量で、全国{len(ranking.T):,}の市区町村に順位を付けました。まちの名前でさがせます。</p><p><a class="go" href="/ranking/">ランキングを見る</a></p></div></div></section>
-<section id="kyuyo"><h2>市長と議員の給与、仕事に見合ってる？</h2><p>月の額、議員が出した議案、使ったお金、目標の結果を、10のまちで並べました。</p><p><a class="go" href="/kyuyo/">10のまちを比べる</a></p></section>
+<section id="kyuyo"><h2>市長と議員の給与、仕事に見合ってる？</h2><p>月の額、議員が出した議案、使ったお金、目標の結果を、{len(shigoto.D)}のまちで並べました。</p><p><a class="go" href="/kyuyo/">{len(shigoto.D)}のまちを比べる</a></p></section>
 <section id="yosoku"><h2>未来予測は当たる？</h2><p>国が出した人口の予測を、全国のまちで実際の結果と比べました。あなたのまちの答え合わせもできます。</p><p><a class="go" href="/yosoku/">答え合わせを見る</a></p></section>
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[3:])}
 <p class="all"><a class="go" href="/search/">{len(ALL)}本の記事をすべて見る</a></p></div></div><script src="/assets/machi.js?v=__VER__" defer></script>''',None,LAST,None))
@@ -60,7 +60,7 @@ for k,(n,d) in THEMES.items():
     P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="head t-{k}"><div class="w">{crumbs(bc)}<div class="in">{img(k,200)}<div class="themehead"><h1>{n}</h1><p class="ask">{ASK[k]}</p><p>{d}</p></div></div></div></div>
 {strip(ALL,k)}<section id="list" class="pick"><div class="w"><h2 class="vh">記事の一覧</h2>{citypick(l,CITIES) if len(cs)>1 else ''}{CNT}{cards(l,theme=False)}{MORE}</div></section>''',None,max(a['date'] for a in l),bc))
 # ---- 記事
-KURABERU='<p><a class="go" href="/kyuyo/">10のまちの給与と仕事を比べる</a></p>'
+KURABERU=f'<p><a class="go" href="/kyuyo/">{len(shigoto.D)}のまちの給与と仕事を比べる</a></p>'
 for a in ALL:
     c=BY[a['cid']];n=THEMES[a['theme']][0];toc,body=with_toc(a['body']);bc=[('トップ','/'),(c['name'],f'/{c["id"]}/'),(a['title'],None)]
     rel=sorted((x for x in c['arts'] if x is not a),key=lambda x:x['theme']!=a['theme'])[:8 if c.get('weekly') else 4]
