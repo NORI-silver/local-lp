@@ -52,7 +52,7 @@
   function save(k, v){ try { sessionStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   var index; // [まち, テーマ, 期限, 日程の有無, 言葉, URL]
   function data(){
-    return index = index || fetch("/assets/arts.json?v=565053bd").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(l){
+    return index = index || fetch("/assets/arts.json?v=5016a2f9").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(l){
       return l.filter(function(a){ return !a[2] || a[2] >= today; }).map(function(a){ return {city: a[0], theme: a[1], due: a[3], text: norm(a[4]), u: a[5]}; });
     }).catch(function(e){ index = null; throw e; });
   }
