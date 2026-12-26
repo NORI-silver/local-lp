@@ -9,18 +9,20 @@ import okane,ranking,machi,suii,ken
 import yosoku
 import shigoto,zentai
 import oudan
+from ken_kiji import KEN
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
-ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
+# ALLC は、まちの後に都道府県（tools/ken_kiji/）を並べたもの。記事、テーマ、さがす画面で使う
+ALLC=CITIES+KEN;ALL=[a for c in ALLC for a in c['arts']];BY={c['id']:c for c in ALLC}
 assert len({a['u'] for a in ALL})==len(ALL);assert all(a['theme'] in THEMES for a in ALL)
 MORE='<button class="go more-btn" type="button" hidden>もっと見る</button>'
 P=[]  # (path,title,desc,body,記事の確認日 or None,sitemapの日付,パンくず)
 LAST=max(a['date'] for a in ALL)
 # ---- トップ
 # 新着は、市が片寄らないように1本ずつ交互に並べる
-mixed=[a for i in range(max(len(c['arts']) for c in CITIES)) for c in CITIES for a in c['arts'][i:i+1]]
+mixed=[a for i in range(max(len(c['arts']) for c in ALLC)) for c in ALLC for a in c['arts'][i:i+1]]
 # すべての記事の並びは、まちもテーマも続かないように、まちごとに始まりをずらす
 turn=lambda l,j:l[j%len(l):]+l[:j%len(l)]
-spread=[a for i in range(max(len(c['arts']) for c in CITIES)) for j,c in enumerate(CITIES) for a in turn(c['arts'],j)[i:i+1]]
+spread=[a for i in range(max(len(c['arts']) for c in ALLC)) for j,c in enumerate(ALLC) for a in turn(c['arts'],j)[i:i+1]]
 # 注目記事は、テーマが重ならないように選ぶ
 top=[]
 for a in mixed:
@@ -57,9 +59,9 @@ for c in CITIES:
 for k,(n,d) in THEMES.items():
     l=[a for a in mixed if a['theme']==k]
     if not l:continue
-    cs=[c for c in CITIES if any(a['cid']==c['id'] for a in l)];bc=[('トップ','/'),(n,None)]
+    cs=[c for c in ALLC if any(a['cid']==c['id'] for a in l)];bc=[('トップ','/'),(n,None)]
     P.append((f'/theme/{k}/',f'{n}の記事｜{"・".join(c["name"] for c in cs)}｜まちの今',f'{"、".join(c["name"] for c in cs)}の{n}に関する記事の一覧です。{d}',f'''<div class="head t-{k}"><div class="w">{crumbs(bc)}<div class="in">{img(k,200)}<div class="themehead"><h1>{n}</h1><p class="ask">{ASK[k]}</p><p>{d}</p></div></div></div></div>
-{strip(ALL,k)}<section id="list" class="pick"><div class="w"><h2 class="vh">記事の一覧</h2>{citypick(l,CITIES) if len(cs)>1 else ''}{CNT}{cards(l,theme=False)}{MORE}</div></section>''',None,max(a['date'] for a in l),bc))
+{strip(ALL,k)}<section id="list" class="pick"><div class="w"><h2 class="vh">記事の一覧</h2>{citypick(l,ALLC) if len(cs)>1 else ''}{CNT}{cards(l,theme=False)}{MORE}</div></section>''',None,max(a['date'] for a in l),bc))
 # ---- 記事
 KURABERU=f'<p><a class="go" href="/kyuyo/">{len(shigoto.D)}のまちの給与と仕事を比べる</a></p><p><a href="/oudan/giin-kyuyo/">議員の給料は、全国で上がっている？</a></p>'
 for a in ALL:
@@ -106,7 +108,7 @@ for k,v in art.files().items():wr(f'/assets/art/{k}.svg',v)
 wr('/assets/style.css',css);wr('/assets/pick.js',js.replace('__VER__',ver));wr('/assets/rank.js',rjs.replace('__VER__',ver));wr('/assets/ranking.json',rdata);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
 for x in ('kv-1200.webp','kv-2400.webp','icon-64.png','icon-192.png'):shutil.copy(f'{HERE}/assets/{x}',OUT+'/assets/')
 for x in ('favicon.ico','apple-touch-icon.png'):shutil.copy(f'{HERE}/assets/{x}',OUT)
-find=finder(CITIES,ALL)
+find=finder(ALLC,ALL)
 # さがす画面で本数を数えるための一覧
 wr('/assets/arts.json',json.dumps([[a['cid'],a['theme'],a.get('until',''),int(bool(a.get('until') and a.get('when'))),a['title']+a['lead']+''.join(a['points'])+a['city']+THEMES[a['theme']][0]+re.sub(r'<[^>]*>|\s+',' ',a['body']),a['u']] for a in ALL],ensure_ascii=False,separators=(',',':')))
 def ctx(p): # 検索バーに出す、いまのまちとテーマ
