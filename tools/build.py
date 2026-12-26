@@ -6,6 +6,7 @@ from layout import *
 import art
 from cities import CITIES
 import ranking,machi,suii
+import yosoku
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 ALL=[a for c in CITIES for a in c['arts']];BY={c['id']:c for c in CITIES}
 assert len({a['u'] for a in ALL})==len(ALL);assert all(a['theme'] in THEMES for a in ALL)
@@ -32,6 +33,7 @@ f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/ass
 {shelf("締め切りや日程が近い",due[:12])}
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[:3])}
 <section id="rank"><div class="rankbox">{img("rank",150)}<div><h2>まちどうしを比べる</h2><p>財政、待機児童、人口、ごみの量で、全国{len(ranking.T):,}の市区町村に順位を付けました。まちの名前でさがせます。</p><p><a class="go" href="/ranking/">ランキングを見る</a></p></div></div></section>
+<section id="yosoku"><h2>未来予測は当たる？</h2><p>国が出した人口の予測を、全国のまちで実際の結果と比べました。あなたのまちの答え合わせもできます。</p><p><a class="go" href="/yosoku/">答え合わせを見る</a></p></section>
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[3:])}
 <p class="all"><a class="go" href="/search/">{len(ALL)}本の記事をすべて見る</a></p></div></div><script src="/assets/machi.js?v=__VER__" defer></script>''',None,LAST,None))
 # ---- さがす
@@ -78,6 +80,8 @@ P.append(('/ranking/',f'全国{NT:,}の市区町村ランキング｜財政・�
 <section><h2>くらべた項目</h2><dl class="def">{"".join(f'<div><dt>{x[1]}<small>{x[5]}</small></dt><dd>{x[6]}</dd></div>' for x in ranking.ITEMS)}</dl></section>
 <section><h2>順位を見るときの注意</h2><ul><li>数字は結果を表すもので、理由までは分かりません。市長や職員の良し悪しを決めるものではありません</li><li>街の大きさ、年齢の割合、受け持つ仕事が違うため、差がそのまま実力の差とは限りません</li><li>東京23区は、都が消防や水道などを受け持ち、税の分け方も違います。財政の項目は、市町村と分けて23区の中で順位を付けました</li><li>福島県の原発事故で避難が続く町や村は、住民票のある人数と実際に住む人数が違うため、1人あたりの数字が実態と離れます</li><li>借金と貯金、ごみの量は2024年度、ほかの財政の数字は2025年度のものです。いまの数字とは違うことがあります</li></ul></section>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in ranking.SRC)}</ul><p class="n">1人あたりの額、待機児童の割合、点数、順位は、公表された数字からこのサイトで計算しました。</p></section></div></article><script src="/assets/rank.js?v=__VER__" defer></script>''',None,ranking.CHECKED,bc))
+# ---- 未来予測の答え合わせ
+P.append(yosoku.page())
 # ---- このサイトについて
 ABOUT=[['項目','内容'],['運営','個人（SHIOKONBU）。<b>自治体の公式サイトではありません</b>'],['記事の作り方','市や区、議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長・区長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['疑いや争いの扱い','決まった事実、報道、本人や自治体の説明を分けて書きます。逮捕や起訴、証言だけで、罪や不正があったとは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','自治体や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']]
 P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w">{crumbs([('トップ','/'),('このサイトについて',None)])}<article class="read"><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：さがす欄に入れた言葉と、選んだまちやテーマ。これらは、この端末の中だけに残り、タブを閉じると消えます</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
@@ -88,6 +92,7 @@ def wr(p,s):
     os.makedirs(os.path.dirname(OUT+p),exist_ok=True);open(OUT+p,'w').write(s)
 css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();mjs,mdata=rd('machi.js'),machi.client();ver=hashlib.md5((css+js+rjs+rdata+mjs+mdata+str(len(ALL))).encode()).hexdigest()[:8]
 os.makedirs(OUT+'/assets/art')
+yjs,ydata=rd('yosoku.js'),yosoku.client();yver=hashlib.md5((yjs+ydata).encode()).hexdigest()[:8];wr('/assets/yosoku.js',yjs.replace('__VER__',yver));wr('/assets/yosoku.json',ydata)
 for k,v in art.files().items():wr(f'/assets/art/{k}.svg',v)
 wr('/assets/style.css',css);wr('/assets/pick.js',js.replace('__VER__',ver));wr('/assets/rank.js',rjs.replace('__VER__',ver));wr('/assets/ranking.json',rdata);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
 for x in ('kv-1200.webp','kv-2400.webp','icon-64.png','icon-192.png'):shutil.copy(f'{HERE}/assets/{x}',OUT+'/assets/')
@@ -97,7 +102,7 @@ find=finder(CITIES,ALL)
 wr('/assets/arts.json',json.dumps([[a['cid'],a['theme'],a.get('until',''),int(bool(a.get('until') and a.get('when'))),a['title']+a['lead']+''.join(a['points'])+a['city']+THEMES[a['theme']][0]+re.sub(r'<[^>]*>|\s+',' ',a['body']),a['u']] for a in ALL],ensure_ascii=False,separators=(',',':')))
 def ctx(p): # 検索バーに出す、いまのまちとテーマ
     q=p.strip('/').split('/');return (BY[q[0]]['name'],'') if q[0] in BY else ('',q[1]) if q[0]=='theme' else ('','')
-for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b.replace('__VER__',ver),date,ver,bc,find,ctx(p)))
+for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b.replace('__VER__',ver).replace('__YVER__',yver),date,ver,bc,find,ctx(p)))
 # 全国のまちのページは、記事が増えても書き変わらないように、番号（mver）を分け、さがす画面を付けない（検索バーは /search/ へのリンクになる）
 mver=hashlib.md5((css+js+mjs+mdata).encode()).hexdigest()[:8];wr('/assets/machi.js',mjs.replace('__VER__',mver));wr('/assets/machi.json',mdata);M=[]
 for u,t,d,h,*b,bc,mod in machi.pages():

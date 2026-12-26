@@ -3,7 +3,7 @@
   var form = document.querySelector(".mf"), list = document.getElementById("ml"), cnt = document.getElementById("mc"), T, wait;
   var norm = function(s){ return s.normalize("NFKC").replace(/\s/g, "").replace(/ケ/g, "ヶ"); };
   function load(){
-    return wait = wait || fetch("/assets/machi.json?v=f1cc30cd").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){ T = d; }).catch(function(){ wait = null; cnt.textContent = "読み込めませんでした。下の都道府県から選んでください。"; });
+    return wait = wait || fetch("/assets/machi.json?v=de9e09a0").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){ T = d; }).catch(function(){ wait = null; cnt.textContent = "読み込めませんでした。下の都道府県から選んでください。"; });
   }
   function find(){ // 名前の頭が合うまちを先に出す
     var q = norm(form.q.value);
