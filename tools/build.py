@@ -103,7 +103,7 @@ def wr(p,s):
 css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();mjs,mdata=rd('machi.js'),machi.client();ver=hashlib.md5((css+js+rjs+rdata+mjs+mdata+rd('hoshu.js')+oudan.client()+str(len(ALL))).encode()).hexdigest()[:8]
 os.makedirs(OUT+'/assets/art')
 yjs,ydata=rd('yosoku.js'),yosoku.client();yver=hashlib.md5((yjs+ydata).encode()).hexdigest()[:8];wr('/assets/yosoku.js',yjs.replace('__VER__',yver));wr('/assets/yosoku.json',ydata)
-wr('/assets/hoshu.js',rd('hoshu.js').replace('__VER__',ver));wr('/assets/hoshu.json',oudan.client());fver=hashlib.md5((rd('furusato.js')+oudan.fclient()).encode()).hexdigest()[:8];wr('/assets/furusato.js',rd('furusato.js').replace('__VER__',fver));wr('/assets/furusato.json',oudan.fclient())
+wr('/assets/hoshu.js',rd('hoshu.js').replace('__VER__',ver));wr('/assets/hoshu.json',oudan.client());sver=hashlib.md5((rd('suido.js')+oudan.sclient()).encode()).hexdigest()[:8];wr('/assets/suido.js',rd('suido.js').replace('__VER__',sver));wr('/assets/suido.json',oudan.sclient());fver=hashlib.md5((rd('furusato.js')+oudan.fclient()).encode()).hexdigest()[:8];wr('/assets/furusato.js',rd('furusato.js').replace('__VER__',fver));wr('/assets/furusato.json',oudan.fclient())
 for k,v in art.files().items():wr(f'/assets/art/{k}.svg',v)
 wr('/assets/style.css',css);wr('/assets/pick.js',js.replace('__VER__',ver));wr('/assets/rank.js',rjs.replace('__VER__',ver));wr('/assets/ranking.json',rdata);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
 for x in ('kv-1200.webp','kv-2400.webp','icon-64.png','icon-192.png'):shutil.copy(f'{HERE}/assets/{x}',OUT+'/assets/')
@@ -113,7 +113,7 @@ find=finder(ALLC,ALL)
 wr('/assets/arts.json',json.dumps([[a['cid'],a['theme'],a.get('until',''),int(bool(a.get('until') and a.get('when'))),a['title']+a['lead']+''.join(a['points'])+a['city']+THEMES[a['theme']][0]+re.sub(r'<[^>]*>|\s+',' ',a['body']),a['u']] for a in ALL],ensure_ascii=False,separators=(',',':')))
 def ctx(p): # 検索バーに出す、いまのまちとテーマ
     q=p.strip('/').split('/');return (BY[q[0]]['name'],'') if q[0] in BY else ('',q[1]) if q[0]=='theme' else ('','')
-for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b.replace('__VER__',ver).replace('__YVER__',yver).replace('__FVER__',fver),date,ver,bc,find,ctx(p)))
+for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b.replace('__VER__',ver).replace('__YVER__',yver).replace('__FVER__',fver).replace('__SVER__',sver),date,ver,bc,find,ctx(p)))
 # 全国のまちのページは、記事が増えても書き変わらないように、番号（mver）を分け、さがす画面を付けない（検索バーは /search/ へのリンクになる）
 mver=hashlib.md5((css+js+mjs+mdata+rd('ken.js')).encode()).hexdigest()[:8];wr('/assets/ken.js',rd('ken.js'));wr('/assets/machi.js',mjs.replace('__VER__',mver));wr('/assets/machi.json',mdata);M=[]
 for u,t,d,h,*b,bc,mod in (*machi.pages(),*ken.pages()):

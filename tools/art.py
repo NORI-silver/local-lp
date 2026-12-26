@@ -43,6 +43,9 @@ THEME={
 'rank':r(35,44,27,44,W,3)+r(8,58,27,30,'#a9dcf7',3)+r(62,66,27,22,'#f0a968',3)+''.join(f'<text x="{x}" y="{y}" font-size="20" font-weight="800" text-anchor="middle" fill="{N}" font-family="Arial,sans-serif">{t}</text>' for x,y,t in ((48.5,67,1),(21.500,79,2),(75.500,83,3)))+p('M34 36l-3-22 10 8 7.500-13L56 22l10-8-3 22Z',O)+c(48.500,29,3.500,R),
 # 投票箱
 'vote':r(33,8,30,40,W,3,' stroke="#17233f" stroke-width="3"')+l('M41 26l5 6 10-12',R,4)+r(12,42,72,44,D,5)+r(12,42,72,10,'#7f93ab',5)+r(28,44.5,40,5,N,2.5)+r(36,60,24,15,W,3),
+# じゃ口と水
+'water':r(8,30,40,16,'#7f93ab',4)+r(8,24,8,28,'#5b6f88',3)+p('M44 30h14a16 16 0 0 1 16 16v10H58V48a2 2 0 0 0-2-2H44Z','#7f93ab')+r(30,16,8,16,'#5b6f88',2)+r(18,10,32,8,R,4)+p('M66 62c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17Z',S),
+# 贈り物の箱
 'gift':r(16,44,64,42,R,5)+r(10,32,76,16,'#ff7a70',4)+r(42,32,12,54,Y)+c(37,22,10,'none',f' stroke="{Y}" stroke-width="6"')+c(59,22,10,'none',f' stroke="{Y}" stroke-width="6"')+c(48,31,5,O),
 }
 _w=lambda a,q:(48+q*math.cos(math.radians(a)),42+q*math.sin(math.radians(a)))
