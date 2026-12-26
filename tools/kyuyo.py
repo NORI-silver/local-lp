@@ -11,6 +11,6 @@ def jun(me,k):
     return 1+sum(d[k]>D[me][k] for d in D.values())
 def naka(k):
     s=sorted(d[k] for d in D.values());return (s[9]+s[10])/2
-def boubar(me,k):return bars(sorted(((n,D[n][k],f'{D[n][k]:.1f}万円') for n in SHOW),key=lambda r:-r[1]),me,'万円')
+def boubar(me,k):return bars(sorted(((n,D[n][k],f'{D[n][k]:.1f}万円') for n in dict.fromkeys(SHOW+[me])),key=lambda r:-r[1]),me,'万円')
 def kurabe_kyuyo(me):
     return table([['月の額',me,'20の市の真ん中']]+[[n,f'{man(D[me][k])}（高い方から{jun(me,k)}番目）',man(naka(k))] for k,n in ((0,'市長'),(1,'議員'))])
