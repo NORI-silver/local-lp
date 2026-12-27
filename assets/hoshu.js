@@ -3,7 +3,7 @@
   var form = document.getElementById("hf"), list = document.getElementById("hl"), cnt = document.getElementById("hc"), T, wait;
   var norm = function(s){ return s.normalize("NFKC").replace(/\s/g, "").replace(/ケ/g, "ヶ"); };
   function load(){
-    return wait = wait || fetch("/assets/hoshu.json?v=16c9875b").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){ T = d; }).catch(function(){ wait = null; cnt.textContent = "読み込めませんでした。時間をおいて、もう一度ためしてください。"; });
+    return wait = wait || fetch("/assets/hoshu.json?v=37c0ecc3").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){ T = d; }).catch(function(){ wait = null; cnt.textContent = "読み込めませんでした。時間をおいて、もう一度ためしてください。"; });
   }
   var yen = function(v){ return v.toLocaleString("ja-JP") + "円"; };
   function row(cells, tag){

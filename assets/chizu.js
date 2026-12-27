@@ -275,7 +275,7 @@
     if (!c || full) V = Object.assign({}, HOME); else { V.x = W / 2 - c.x * V.k; V.y = H / 2 - c.y * V.k; }
     moved();
   }
-  Promise.all([get("/assets/chizu.json?v=6cd50551"), get("/assets/chizu-v.json?v=6b2a0fea")]).then(function(d){
+  Promise.all([get("/assets/chizu.json?v=6cd50551"), get("/assets/chizu-v.json?v=b459dbb3")]).then(function(d){
     build(d[0], d[1]);
     var s = {}, go = BY[ses("chizu:go")];
     try { s = JSON.parse(ses("chizu:view")) || {}; } catch (e) {}
