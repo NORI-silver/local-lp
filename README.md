@@ -9,11 +9,15 @@ https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` �
 - `/ranking/` 全国の市区町村ランキング（数字は `python3 tools/ranking_data.py` で国のサイトから集めて `tools/data/ranking.json` に書く。計算と説明は `tools/ranking.py`、しぼり込みは `tools/assets/rank.js`）
 - `/machi/` 全国1,741の市区町村のお金の使い道。まちごとに1ページ（`/machi/<団体コードの上5けた>/`）、都道府県の一覧（`/machi/p<番号>/`）。数字は `python3 tools/machi_data.py` で国のサイトから3年分を集めて `tools/data/machi.json` に書く。計算と文章は `tools/machi.py`、名前でさがす欄は `tools/assets/machi.js`（漢字でも、ひらがなでも当たる。読みは `python3 tools/yomi_data.py` で国の表から `tools/data/yomi.json` に書く）。都道府県の一覧は五十音で並べ、記事のあるまちには絵と本数を付ける。1,741のまちが並ぶ前提なので、まちを大きなタイルで全部並べる形にはしない。評価や「聞いてみたい所」の決まり（似たまちの真ん中より25%以上多く、上から2割）も `tools/machi.py` にある
 - 人口、歳入、歳出の内訳と10年の推移は、全国の各まちのページと、記事のあるまちの入口ページの両方に必ず載せる。数字は `python3 tools/suii_data.py <取得したファイルを置くフォルダ>` で国のサイトから集めて `tools/data/suii.json` に書く（決算は2014年度から、人口は2015年から。openpyxl と xlrd が必要）。表、グラフ、「良くなった」「きびしくなった」の決まり（`ITEMS`）は `tools/suii.py`。新しいまちの記事を足すと、入口ページには自動で入る
+- `/chizu/` 地図からまちを選ぶページ（`tools/chizu.py`、動きは `tools/assets/chizu.js`）。色分けの項目と区切りは `chizu.py` の `MODES`。まちの形は `python3 tools/chizu_data.py <作業用フォルダ>` で `tools/data/chizu.json` に書く（まちの合併や分割があったときだけ。Node.js が必要）。外の地図サービスは使わない（見た場所を外に送らないため）
+- `/hozon/` 保存したまちと記事、最近見たまち。ハートと記録は `tools/assets/mine.js`。中身はブラウザの中（localStorage）だけに残し、URLにもアクセス解析にも出さない。扱いを変えるときは `/about/` の説明も直す。検索結果に出さないので、サイトマップにも入れない
 - `/ken/` 47都道府県のページ（`/ken/osaka/` など）と、47を比べる表。数字は `python3 tools/ken_data.py <取得したファイルを置くフォルダ>` で国のサイトから集めて `tools/data/ken.json` に書く（決算は2014年度から、人口は2015年から。openpyxl、xlrd、pdftotext が必要。決算状況調と決算カード、市区町村の人口の合計とのずれが0件かを表示する）。計算と文章は `tools/ken.py`、表の並べ替えは `tools/assets/ken.js`。
 - 都道府県のページの決めごと: 「似た県」は人口が近い10の都道府県の真ん中の値。くらしの結果（犯罪、医師など）の良い悪いは `ken.py` の `KURA` で決める。災害でお金が大きく動いた県は `WARN` に注意書きを足す。議員の数は総務省の「所属党派別人員調」を使う（決算カードの定数は古い数字が残っている県がある）。県と市区町村の仕事の違いを必ず書き、東京都は23区の仕事も受け持つので単純に比べない。
 - 都道府県の記事は `tools/ken_kiji/` に1都道府県1ファイル（`tokyo.py` など）で置く。URLは `/ken/tokyo/<slug>/`。`/ken/tokyo/` のページ、テーマのページ、さがす画面に自動で入る。知事や議員の額が決算の表の後に大きく変わった県は、`ken.py` の `PAYNOTE` に書く。
 - `/kyuyo/` 記事のあるまちの市長と議員の給与と仕事の比較（`tools/shigoto.py`。まちの `kyuyo` か `kouka` の数字を直したら、ここの表も直す）
 - `/oudan/` 全国のまちを見わたす記事。1つのまちではなく、多くのまちに共通する動きと、考えたい問いを書く（`tools/oudan.py`。記事を足すときは関数を作って `ARTS` に足す）。議員の給料の数字は `python3 tools/hoshu_data.py`（年に1回、全国市議会議長会の調査が出たら。pymupdf と openpyxl が必要）で `tools/data/hoshu.json` に書く。名前でさがす欄は `tools/assets/hoshu.js`。ふるさと納税の数字は `python3 tools/furusato_data.py`（年に1回、7月の終わりに総務省の調査が出たら）で `tools/data/furusato.json` に書く。トップには新しい4本だけが出る 投票のない選挙の数字は `tools/data/mutohyo.json`。国が毎年春に前の年の件数を出したら1年分足し、記事の「4年分」の範囲も直す。 水道の料金の数字は `python3 tools/suido_data.py`（`xlrd` が必要。国の年鑑の新しい年度が出たら直す）。 「役所の仕事は誰が」の1年ごとの職員の数は、国が毎年1月ごろに出す調査から `dare()` に写す。
+- `/oudan/` の「公約を守った率」「少ないお金で結果を出しているまち」「よく働く議会と議員」は `tools/seisan.py`。お金と結果の数字は `python3 tools/seisan_data.py <取得したファイルを置くフォルダ>`（年に1回。openpyxl と pdftotext が必要）で `tools/data/seisan.json` に書く。まちの名前でさがす欄は `tools/assets/seisan.js`。公約の数は、まちの記事の印から自動で数える。約束の進み具合を直して組み立てが止まったら、`koyaku()` の `assert` と本文の数を直す。議会の数字は、全国市議会議長会の実態調査（毎年8月ごろ）が出たら写しなおす
+  - 率は「着手」と「実現」を分け、だれが数えたかを書く。議員に順位は付けない
 - `/yosoku/` 国の人口予測の答え合わせ（数字は `python3 tools/yosoku_data.py` で研究所と国勢調査の表から集めて `tools/data/yosoku.json` に書く。本文と計算は `tools/yosoku.py`、まちごとの答え合わせは `tools/assets/yosoku.js`）
 - `/theme/<テーマ>/` テーマごとのページ（自治体でしぼれる）
 - `/<自治体>/<記事>/`、佐倉市の期限つきの記事だけ `/n/<記事>/`
@@ -68,6 +72,7 @@ python3 tools/build.py /tmp/local-out && cp -r /tmp/local-out/. .
 - 「DX・AI」（テーマ `dx`）は、何が便利になったか → 数字の変化 → 効果は確かめられたか → いくら使ったか → `hikaku('まちのid')` で比べる、の順を目安にする
   - 「オンラインでできる手続きの割合」と「実際に使われた割合」は分ける。職員が「短くなったと感じる時間」は、測った時間ではないと書く。会社の発表は、そうだとわかるように書く
   - 10のまちの比較の数字は `tools/dx.py` の1か所で直す
+  - 記事の上の方に `seika('まちのid')` を入れる。窓口や郵送も入れた全体を100件として、オンラインが何件か（利用率）、職員の数の変化、夜や休みの日に使えるか、手続きのほかの使い方（結果つき）の4つを書く。割合は国の調べから `python3 tools/riyo_data.py` で `tools/data/riyo.json` に取り出す（まちを足すときは `tools/dx.py` の `CODE` と `NA` にも足す）。まちの発表の割合と数え方が違うときは、その違いを書く。中身は `tools/dx.py` の `S`、出典は `seika_src('まちのid')`。毎年秋ごろに新しい年が出たら、データを取り直し、`tools/oudan.py` の `dxs()` の全国の数字も直す
   - 「どんな手続きが、家でできる？」の表（9つのまち）は `tools/tetsuzuki.py`。手続きの名前、リンク、気をつけることを書く。マイナポータルの申請が再開したら、`tools/dx.py` の `myna()` と、佐倉市の `dx` と `koyaku` の記事を直す
 - 市長・区長の約束は1つずつ、`pl()` で「実現した／進んでいる／延期／確認できない」に分け、根拠を添える。このサイトの整理だと書き、自治体の自己評価とは分ける
 

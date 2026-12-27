@@ -216,6 +216,9 @@ def pages():
         u,t,d,h,b,bc=page(m,n);yield u,t,d,h,b,bc,CHECKED
 def link(name,pref=None):
     m=next(m for m in R.values() if m['name']==name and own(m['t']));return m['url']
+def _town(m):return f"{m['c'][:5]}|{m['name']}|{PREF[m['t']['pref']-1]}|{CITY[m['name']] if own(m['t']) else ''}"
+TOWNS={m['url']:_town(m) for m in R.values()}  # 数字のページのURL → 最近見たまちと保存に使う控え（形は layout.shell の town）
+def town(name):return TOWNS[link(name)]
 def client(kiji=True):
     """名前でさがす欄の一覧。人口の多い順。[番号, 都道府県, 名前, 読み, 記事のページのid, 記事の数]。kiji=False は、記事が増えても変わらない形（build.py の mver に使う）"""
     return json.dumps([[m['c'][:5],PREF[m['t']['pref']-1],m['name'],YOMI[m['c']],*(kiji and arts(m) or ())] for m in sorted(R.values(),key=lambda m:-m['t']['pop'])],ensure_ascii=False,separators=(',',':'))

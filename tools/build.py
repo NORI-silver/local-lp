@@ -7,8 +7,8 @@ import art
 from cities import CITIES
 import okane,ranking,machi,suii,ken
 import yosoku
-import shigoto,zentai
-import oudan
+import shigoto,zentai,chizu
+import oudan,seisan
 from ken_kiji import KEN
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 # ALLC は、まちの後に都道府県（tools/ken_kiji/）を並べたもの。記事、テーマ、さがす画面で使う
@@ -31,7 +31,7 @@ due=sorted((a for a in ALL if a.get('until') and a.get('when')),key=lambda a:a['
 assert set(ASK)==set(THEMES)
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
 f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/assets/kv-1200.webp 1200w,/assets/kv-2400.webp 2400w" sizes="100vw" width="2400" height="1165" alt="" fetchpriority="high"></div><div class="w"><div class="hero-copy"><h1>あなたのまちで、いま何が起きている？</h1><p>まちのお金、市長や議会の動き、くらしの制度。市や区が出した資料を、短い記事にまとめています。</p>{bar(True)}</div></div></div>
-<div class="home">{strip(ALL)}<div class="w"><section id="city"><h2>まちを選ぶ</h2><p>全国{len(ranking.T):,}の市区町村の、人口とお金の10年を読めます。</p>{machi.picker()}
+<div class="home">{strip(ALL)}<div class="w">{chizu.recent()}<section id="city"><h2>まちを選ぶ</h2><p>全国{len(ranking.T):,}の市区町村の、人口とお金の10年を読めます。</p><div class="how"><div>{machi.picker()}</div>{chizu.entry()}</div>
 <h3>都道府県から選ぶ</h3>{machi.prefs()}
 <h3>記事も読めるまち</h3>{cityindex(CITIES,top=12)}</section>
 <section id="ken"><div class="mbox"><h2>都道府県のことも読めます</h2><p>高校、警察、大きな道や川は、都道府県の仕事です。人口とお金の10年、犯罪や医師の数を比べられます。</p><p><a class="go" href="/ken/">47の都道府県を見る</a></p></div></section>
@@ -91,21 +91,25 @@ P.append(('/ranking/',f'全国{NT:,}の市区町村ランキング｜財政・�
 P.append(yosoku.page())
 # ---- 市長と議員の給与と仕事の比較
 P.append(shigoto.page())
+# ---- 地図と、保存したもの
+P+=[chizu.page(LAST),chizu.saved(LAST)]
 # ---- まちを横断して見る記事
 P+=oudan.pages()
 # ---- このサイトについて
 ABOUT=[['項目','内容'],['運営','個人（SHIOKONBU）。<b>自治体の公式サイトではありません</b>'],['記事の作り方','市や区、議会、鉄道会社などが公表した情報を、AIが読んで短くまとめています。もとの情報へのリンクを必ず付けます'],['市長・区長の公約','選挙公報にある公約ごとに、公表された動きだけを書きます。良い悪いの判定はしません。動きが見つからないときは「まだ確認できない」と書きます'],['議会の扱い','決まったことを載せ、どちらが正しいかは書きません'],['疑いや争いの扱い','決まった事実、報道、本人や自治体の説明を分けて書きます。逮捕や起訴、証言だけで、罪や不正があったとは書きません'],['選挙の扱い','特定の候補者や政党を応援する内容は書きません'],['お金','自治体や政党、お店から、掲載料は受け取っていません（2026年12月時点）'],['誤りの連絡','<a href="https://github.com/NORI-silver/local-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']]
-P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w">{crumbs([('トップ','/'),('このサイトについて',None)])}<article class="read"><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：さがす欄に入れた言葉と、選んだまちやテーマ。これらは、この端末の中だけに残り、タブを閉じると消えます</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
+P.append(('/about/','このサイトについて｜まちの今','まちの今の運営、記事の作り方、アクセス解析について。',f'''<div class="w">{crumbs([('トップ','/'),('このサイトについて',None)])}<article class="read"><h1>このサイトについて</h1><div class="body">{table(ABOUT)}<h2>アクセス解析について</h2><p>Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：さがす欄に入れた言葉と、選んだまちやテーマ。これらは、この端末の中だけに残り、タブを閉じると消えます。地図で見ている場所と、選んだ色分けも同じです</li><li><b>保存したものと、最近見たまち</b>：ハートを押して保存したまちと記事、最近見たまち（12まで）は、このブラウザの中だけに残り、Googleにも運営者にも送りません。タブを閉じても残ります。<a href="/hozon/">保存したもの</a>のページで、いつでも消せます。家族などと同じ端末を使うときは、見えることに気をつけてください</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul></div></article></div>''',None,LAST,None))
 # ---- 書き出し
 shutil.rmtree(OUT,ignore_errors=True);os.makedirs(OUT+'/assets')
 rd=lambda f:open(f'{HERE}/assets/{f}').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(OUT+p),exist_ok=True);open(OUT+p,'w').write(s)
-css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();mjs,mdata=rd('machi.js'),machi.client();ver=hashlib.md5((css+js+rjs+rdata+mjs+mdata+rd('hoshu.js')+oudan.client()+str(len(ALL))).encode()).hexdigest()[:8]
+css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();mjs,mdata=rd('machi.js'),machi.client();ver=hashlib.md5((css+js+rjs+rdata+mjs+mdata+rd('hoshu.js')+rd('mine.js')+oudan.client()+str(len(ALL))).encode()).hexdigest()[:8]
 os.makedirs(OUT+'/assets/art')
 yjs,ydata=rd('yosoku.js'),yosoku.client();yver=hashlib.md5((yjs+ydata).encode()).hexdigest()[:8];wr('/assets/yosoku.js',yjs.replace('__VER__',yver));wr('/assets/yosoku.json',ydata)
 wr('/assets/hoshu.js',rd('hoshu.js').replace('__VER__',ver));wr('/assets/hoshu.json',oudan.client());sver=hashlib.md5((rd('suido.js')+oudan.sclient()).encode()).hexdigest()[:8];wr('/assets/suido.js',rd('suido.js').replace('__VER__',sver));wr('/assets/suido.json',oudan.sclient());fver=hashlib.md5((rd('furusato.js')+oudan.fclient()).encode()).hexdigest()[:8];wr('/assets/furusato.js',rd('furusato.js').replace('__VER__',fver));wr('/assets/furusato.json',oudan.fclient())
+zver=hashlib.md5((rd('seisan.js')+seisan.zclient()).encode()).hexdigest()[:8];wr('/assets/seisan.js',rd('seisan.js').replace('__VER__',zver));wr('/assets/seisan.json',seisan.zclient())
 for k,v in art.files().items():wr(f'/assets/art/{k}.svg',v)
+shver=hashlib.md5(chizu.shapes().encode()).hexdigest()[:8];cver=hashlib.md5((rd('chizu.js')+chizu.client()+shver).encode()).hexdigest()[:8];wr('/assets/chizu.js',rd('chizu.js').replace('__CVER__',cver).replace('__SHVER__',shver));wr('/assets/chizu.json',chizu.shapes());wr('/assets/chizu-v.json',chizu.client());wr('/assets/nihon.svg',rd('nihon.svg'));wr('/assets/mine.js',rd('mine.js'))
 wr('/assets/style.css',css);wr('/assets/pick.js',js.replace('__VER__',ver));wr('/assets/rank.js',rjs.replace('__VER__',ver));wr('/assets/ranking.json',rdata);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
 for x in ('kv-1200.webp','kv-2400.webp','icon-64.png','icon-192.png'):shutil.copy(f'{HERE}/assets/{x}',OUT+'/assets/')
 for x in ('favicon.ico','apple-touch-icon.png'):shutil.copy(f'{HERE}/assets/{x}',OUT)
@@ -114,12 +118,13 @@ find=finder(ALLC,ALL)
 wr('/assets/arts.json',json.dumps([[a['cid'],a['theme'],a.get('until',''),int(bool(a.get('until') and a.get('when'))),a['title']+a['lead']+''.join(a['points'])+a['city']+THEMES[a['theme']][0]+re.sub(r'<[^>]*>|\s+',' ',a['body']),a['u']] for a in ALL],ensure_ascii=False,separators=(',',':')))
 def ctx(p): # 検索バーに出す、いまのまちとテーマ
     q=p.strip('/').split('/');return (BY[q[0]]['name'],'') if q[0] in BY else ('',q[1]) if q[0]=='theme' else ('','')
-for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b.replace('__VER__',ver).replace('__YVER__',yver).replace('__FVER__',fver).replace('__SVER__',sver),date,ver,bc,find,ctx(p)))
+TOWN={f'/{c["id"]}/':machi.town(c['name']) for c in CITIES}
+for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b.replace('__VER__',ver).replace('__YVER__',yver).replace('__FVER__',fver).replace('__SVER__',sver).replace('__CVER__',cver),date,ver,bc,find,ctx(p),TOWN.get(p[:p.find('/',1)+1],'')).replace('<link rel="canonical"','<meta name="robots" content="noindex"><link rel="canonical"' if p=='/hozon/' else '<link rel="canonical"'))
 # 全国のまちのページは、記事が増えても書き変わらないように、番号（mver）を分け、さがす画面を付けない（検索バーは /search/ へのリンクになる）
-mver=hashlib.md5((css+js+mjs+machi.client(False)+rd('ken.js')).encode()).hexdigest()[:8];wr('/assets/ken.js',rd('ken.js'));wr('/assets/machi.js',mjs.replace('__VER__',mver));wr('/assets/machi.json',mdata);M=[]
+mver=hashlib.md5((css+js+rd('mine.js')+mjs+machi.client(False)+rd('ken.js')).encode()).hexdigest()[:8];wr('/assets/ken.js',rd('ken.js'));wr('/assets/machi.js',mjs.replace('__VER__',mver));wr('/assets/machi.json',mdata);M=[]
 for u,t,d,h,*b,bc,mod in (*machi.pages(),*ken.pages()):
     if b:toc,x=with_toc(b[0]);h=h.replace('@@TOC@@',toc).replace('@@BODY@@',x)
-    wr(u+'index.html',shell(u,t,d,h.replace('__VER__',mver),None,mver,bc));M.append((u,0,0,0,0,mod))
-wr('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{x[0]}</loc><lastmod>{x[5]}</lastmod></url>' for x in P+M)+'</urlset>\n')
+    wr(u+'index.html',shell(u,t,d,h.replace('__VER__',mver),None,mver,bc,town=machi.TOWNS.get(u,'')));M.append((u,0,0,0,0,mod))
+wr('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{x[0]}</loc><lastmod>{x[5]}</lastmod></url>' for x in P+M if x[0]!='/hozon/')+'</urlset>\n')
 wr('/robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: https://{HOST}/sitemap.xml\n');wr('/CNAME',HOST+'\n');wr('/.nojekyll','')
 print(len(P)+len(M),'ページ →',OUT)
