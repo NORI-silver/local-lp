@@ -1,4 +1,4 @@
-"""ページの部品。見た目は tools/assets/style.css、テーマと自治体の選択は tools/assets/pick.js。"""
+"""ページの部品。shell の town は「番号|名前|都道府県|記事のあるまちのid」（最近見たまちと保存に使う）。見た目は tools/assets/style.css、テーマと自治体の選択は tools/assets/pick.js。"""
 import datetime,html,json,re
 from art import img,CITY_COLOR
 HOST='local.shiokonbu.com';NAME='まちの今'
@@ -107,12 +107,12 @@ LOGO='<img src="/assets/icon-64.png" width="32" height="32" alt="">'
 FOOT='<p>自治体の公式サイトではありません。公表された情報を短くまとめています。申し込みや受診の前に、リンク先で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>'
 _i=lambda d:f'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 LENS=_i('<circle cx="10.5" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>')
-TABS=[('/','ホーム',_i('<path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4Z"/>')),('/search/','さがす',LENS),('/#city','まち',_i('<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>')),('/ranking/','ランキング',_i('<path d="M4 20v-7h4.500v7M9.500 20V5h5v15M15.500 20v-10H20v10M3 20h18"/>'))]
+TABS=[('/','ホーム',_i('<path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4Z"/>')),('/search/','さがす',LENS),('/chizu/','地図',_i('<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>')),('/hozon/','保存',_i('<path d="M12 20.500C6 16 3 12.700 3 9a4.700 4.700 0 0 1 9-2 4.700 4.700 0 0 1 9 2c0 3.700-3 7-9 11.500Z"/>')),('/ranking/','ランキング',_i('<path d="M4 20v-7h4.500v7M9.500 20V5h5v15M15.500 20v-10H20v10M3 20h18"/>'))]
 def bar(big=False,city='',theme=''):
     """検索バー。押すと finder が開く。JSが動かないときは /search/ へのリンク。"""
     f=lambda k,h,v,d:f'<span class="sg"><small>{h}</small><b data-s="{k}"{" class=set" if v else ""}>{v or d}</b></span>'
     return f'<a class="bar{" big" if big else ""}" href="/search/" data-city="{city}" data-theme="{theme}" aria-haspopup="dialog">{f("city","まち",city,"どのまち？")}{f("theme","知りたいこと",theme and THEMES[theme][0],"何を知りたい？")}<span class="go-i">{LENS}<i>さがす</i></span></a>'
-def shell(p,title,desc,body,date=None,ver='',bc=None,find='',ctx=('','')):
+def shell(p,title,desc,body,date=None,ver='',bc=None,find='',ctx=('',''),town=''):
     e=html.escape;u=f'https://{HOST}{p}';h1=re.sub('<.*?>','',re.search(r'<h1[^>]*>(.*?)</h1>',body)[1])
     ty='WebSite' if p=='/' else 'Article' if date else 'WebPage' if p=='/about/' else 'CollectionPage'
     ld={'@type':ty,'headline' if ty=='Article' else 'name':NAME if p=='/' else h1,'url':u,'inLanguage':'ja'}
@@ -127,7 +127,7 @@ def shell(p,title,desc,body,date=None,ver='',bc=None,find='',ctx=('','')):
 <meta name="google-site-verification" content="MmM3OGz9LIPxBOmE4jR8GdP4vACP_FrchZwBLT3W0sM">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v={ver}"><script src="/assets/ga.js" defer></script><script src="/assets/pick.js?v={ver}" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v={ver}"><script src="/assets/ga.js" defer></script><script src="/assets/pick.js?v={ver}" defer></script><script src="/assets/mine.js?v={ver}" defer></script>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False)}</script></head>
-<body{' class=top' if p=='/' else ''}><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a>{bar(False,*ctx)}<nav aria-label="メインメニュー"><a href="/#city">まち</a><a href="/ken/">都道府県</a><a href="/search/">記事</a><a href="/ranking/">ランキング</a></nav></div></header>
+<body{' class=top' if p=='/' else ''}{f' data-town="{town}"' if town else ''}><header class="site"><div class="w"><a class="brand" href="/">{LOGO}{NAME}</a>{bar(False,*ctx)}<nav aria-label="メインメニュー"><a href="/#city">まち</a><a href="/chizu/">地図</a><a href="/ken/">都道府県</a><a href="/ranking/">ランキング</a><a href="/hozon/">保存</a></nav></div></header>
 <main>{body}</main><div class="sky" aria-hidden="true"></div><footer><div class="w">{FOOT}</div></footer><nav class="tabs" aria-label="下のメニュー">{"".join(f'<a href="{u}"'+(' aria-current="page"' if u==p else '')+f'>{i}{n}</a>' for u,n,i in TABS)}</nav>{find}</body></html>'''

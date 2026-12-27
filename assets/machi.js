@@ -4,7 +4,7 @@
   // カタカナとひらがな、「ケ」と「ヶ」の違いを無視する。変換の途中で残るローマ字も外す
   var norm = function(s){ return s.normalize("NFKC").replace(/\s/g, "").replace(/ケ/g, "ヶ").replace(/[ァ-ヶ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 96); }).replace(/[a-z]+$/i, ""); };
   function load(){
-    return wait = wait || fetch("/assets/machi.json?v=3db50ab6").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
+    return wait = wait || fetch("/assets/machi.json?v=dd904706").then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
       P = {};
       T = d.map(function(t){ P[t[1]] = +t[0].slice(0, 2); return {t: t, n: norm(t[2]), y: t[3], f: norm(t[1] + t[2])}; });
     }).catch(function(){ wait = null; cnt.textContent = "読み込めませんでした。下の都道府県から選んでください。"; });
