@@ -1,6 +1,7 @@
 """ページの部品。shell の town は「番号|名前|都道府県|記事のあるまちのid」（最近見たまちと保存に使う）。見た目は tools/assets/style.css、テーマと自治体の選択は tools/assets/pick.js。"""
 import datetime,html,json,re
 from art import img,CITY_COLOR
+import shashin
 HOST='local.shiokonbu.com';NAME='まちの今'
 # id: (名前, 説明)。色は style.css の .t-<id>
 THEMES={
@@ -59,9 +60,9 @@ def cicon(i,n,c=''):
     """まちの小さな絵。白い絵も見えるように、まちの色の丸に置く"""
     return img('c-'+i,n,('cc '+c).strip()).replace('<img ',f'<img{citybg(i)} ')
 def card(a,city=True,theme=True,ex=None):
-    """画像が主役のカード。theme=False のときは、まちの絵を大きく出す。city と theme の両方を出すときは、まちの絵を小さく添える。"""
+    """画像が主役のカード。theme=False のときは、まちの写真（なければ絵）を大きく出す。city と theme の両方を出すときは、まちの絵を小さく添える。"""
     cc="c-"+a["cid"]
-    pic=(f'<span class="pic">{img(a["theme"],150)}{cicon(a["cid"],44,"ci") if city else ""}' if theme else f'<span class="pic"{citybg(a["cid"])}>{img(cc,150)}')+(f'<span class="when">{a["when"]}</span>' if a.get('when') else '')+'</span>'
+    pic=(f'<span class="pic">{img(a["theme"],150)}{cicon(a["cid"],44,"ci") if city else ""}' if theme else f'<span class="pic"{citybg(a["cid"])}>{shashin.pic(a["cid"]) or img(cc,150)}')+(f'<span class="when">{a["when"]}</span>' if a.get('when') else '')+'</span>'
     return (f'<li class="card t-{a["theme"]}" data-theme="{a["theme"]}" data-city="{a["cid"]}"'+(f' data-until="{a["until"]}"' if a.get('until') else '')+
       f'><a href="{a["u"]}">{pic}<span class="tx"><span class="tags">{f"<span class=ct>{a['city']}</span>" if city else ""}{tag(a["theme"]) if theme else ""}</span><b>{a["title"]}</b><span class="ex">{ex or a["lead"]}</span></span></a></li>')
 def cards(l,city=True,theme=True):return f'<ul class="cards">{"".join(card(a,city,theme) for a in l)}</ul>'
@@ -69,6 +70,10 @@ def shelf(title,l,u=None,**k):
     """横に送って見る棚。PCでは左右のボタンも出す（pick.js）。"""
     h=f'<a href="{u}">{title}<span class="ar" aria-hidden="true"></span></a>' if u else title
     return f'<section class="shelf"><div class="sh"><h2>{h}</h2><div class="mv" hidden><button type="button" data-d="-1" aria-label="前へ"></button><button type="button" data-d="1" aria-label="次へ"></button></div></div><ul class="cards row">{"".join(card(a,**k) for a in l)}</ul></section>'
+def towncards(cities,top=12):
+    """まちを写真のカードで横に並べる棚。top の数だけを出し、最後に全部の一覧へのリンクを付ける"""
+    li=''.join(f'<li class="card town" data-town="{c["town"]}"><a href="/{c["id"]}/"><span class="pic"{citybg(c["id"])}>{shashin.pic(c["id"]) or img("c-"+c["id"],150)}</span><span class="tx"><b>{c["name"]}</b><span class="ex">{c["pref"]}・記事{len(c["arts"])}本</span></span></a></li>' for c in cities[:top])
+    return f'<section class="shelf"><div class="sh"><h3><a href="/machi/#kiji">記事も読めるまち<span class="ar" aria-hidden="true"></span></a></h3><div class="mv" hidden><button type="button" data-d="-1" aria-label="前へ"></button><button type="button" data-d="1" aria-label="次へ"></button></div></div><ul class="cards row">{li}</ul><p class="tm"><a href="/machi/#kiji">{len(cities)}のまちをすべて見る</a></p></section>'
 def citybg(i):return f' style="--cb:{CITY_COLOR[i]}"' if i in CITY_COLOR else ''
 def cityindex(cities,cur=None,top=0):
     """記事のあるまちの小さなボタン。絵と地の色は art.py。cur のまちは出さず、同じ都道府県のまちを先に出す。top を入れると、その数だけを横に送る1行にして、最後に全部の一覧へのリンクを付ける。"""

@@ -1,0 +1,50 @@
+{
+ "kobe": {
+  "alt": "海から見た神戸ポートタワーとメリケンパーク",
+  "by": "Jcninoo",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kobe_Port_Tower,_Hotel_Okura_Kobe,_and_Kobe_Maritime_Museum_from_Harborland_2019-10-27.jpg",
+  "title": "Kobe Port Tower, Hotel Okura Kobe, and Kobe Maritime Museum from Harborland 2019-10-27.jpg"
+ },
+ "nagoya": {
+  "alt": "名古屋城の天守",
+  "by": "Base64",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nagoya_Castle(Larger).jpg",
+  "title": "Nagoya Castle(Larger).jpg"
+ },
+ "yokohama": {
+  "alt": "夕暮れのみなとみらいと富士山",
+  "by": "名古屋太郎",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:070203_MM21%26FUJI.jpg",
+  "title": "070203 MM21&FUJI.jpg"
+ },
+ "sapporo": {
+  "alt": "大通公園とさっぽろテレビ塔",
+  "by": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+  "lic": "CC BY-SA 2.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20181107_Sapporo_6528_(48437068431).jpg",
+  "title": "20181107 Sapporo 6528 (48437068431).jpg"
+ },
+ "kawasaki": {
+  "alt": "川崎の工場の夜景",
+  "by": "Yudai_photography",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kanagawa_Kawasaki_night_view_xl.jpg",
+  "title": "Kanagawa Kawasaki night view xl.jpg"
+ },
+ "adachi": {
+  "alt": "西新井大師の本堂",
+  "by": "Abasaa",
+  "lic": "パブリックドメイン",
+  "licurl": "https://commons.wikimedia.org/wiki/File:Nishiarai_Daishi_Main_Hall.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Nishiarai_Daishi_Main_Hall.JPG",
+  "title": "Nishiarai Daishi Main Hall.JPG"
+ }
+}
