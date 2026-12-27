@@ -4,9 +4,10 @@
 import json,math,os,statistics
 import ken,okane,ranking,suii
 from ranking import PREF,SEIREI,CITY,own
-from layout import table,crumbs,jd
+from layout import table,crumbs,jd,cicon,cityindex
 CHECKED='2026-12-26'
 D=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/data/machi.json'));C={c:i for i,c in enumerate(D['cols'])}
+YOMI=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/data/yomi.json'))  # まちの読みがな（tools/yomi_data.py）
 Y2,Y1,Y0=2024,2023,2022
 SRC=okane.SRC+[('市町村別決算状況調 令和6年度（総務省）','https://www.soumu.go.jp/iken/zaisei/r06_shichouson.html'),('同 令和5年度','https://www.soumu.go.jp/iken/zaisei/r05_shichouson.html'),('同 令和4年度','https://www.soumu.go.jp/iken/zaisei/r04_shichouson.html')]+suii.SRC[:1]+suii.SRC[2:]+ranking.SRC[:1]+ranking.SRC[2:]
 HOKENJO=set('函館市 旭川市 青森市 八戸市 盛岡市 秋田市 山形市 福島市 郡山市 いわき市 水戸市 宇都宮市 前橋市 高崎市 川越市 川口市 越谷市 船橋市 柏市 八王子市 横須賀市 富山市 金沢市 福井市 甲府市 長野市 松本市 岐阜市 豊橋市 岡崎市 豊田市 一宮市 大津市 豊中市 高槻市 枚方市 八尾市 寝屋川市 吹田市 東大阪市 姫路市 尼崎市 明石市 西宮市 奈良市 和歌山市 鳥取市 松江市 倉敷市 呉市 福山市 下関市 高松市 松山市 高知市 久留米市 長崎市 佐世保市 大分市 宮崎市 鹿児島市 那覇市 小樽市 町田市 藤沢市 茅ヶ崎市 四日市市'.split())
@@ -174,18 +175,40 @@ def page(m,rank_n):
 <div class="w"><section class="more"><h2>{n}と人口が近いまち</h2><ul class="names">{near}</ul><p><a href="{ken.url(t["pref"])}">{pf}の人口とお金を見る</a>　<a href="/machi/p{t["pref"]}/">{pf}のまちをすべて見る</a>　<a href="/ranking/">全国ランキングを見る</a></p></section></div>'''
     same=sum(z['name']==n for z in R.values())>1
     return m['url'],f'{n+"（"+pf+"）" if same else n}の人口・歳入・歳出の内訳と10年の推移｜まちの今',f'{m["full"]}の人口の内訳、歳入と歳出の内訳、10年の推移を、似た規模のまちと比べました。1人あたり{yen(m["out"][2])}の使い道、借金と貯金、見直しを聞いてみたい所も分かります。',h,body,bc
+GYO=dict(zip('あかさたなはまやらわ',('あいうえお','かきくけこがぎぐげご','さしすせそざじずぜぞ','たちつてとだぢづでど','なにぬねの','はひふへほばびぶべぼぱぴぷぺぽ','まみむめも','やゆよ','らりるれろ','わをん')))
+def arts(m):
+    """記事のあるまちなら (id, 記事の数)"""
+    from cities import CITIES  # まちの記事が okane.py からこのファイルを読むので、ここで読む
+    return next(((c['id'],len(c['arts'])) for c in CITIES if c['name']==m['name']),None) if own(m['t']) else None
+def town(m):
+    """まちを選ぶボタン。記事のあるまちは絵を付けて、記事の一覧へつなぐ"""
+    a=arts(m)
+    return f'<li><a class="has" href="/{a[0]}/">{cicon(a[0],30)}<span>{m["name"]}<small>記事{a[1]}本</small></span></a></li>' if a else f'<li><a href="{m["url"]}">{m["name"]}</a></li>'
+def aiueo(l,jump):
+    """まちを五十音で分けて並べる。jump を付けると、行へ飛ぶボタンも出す"""
+    l=sorted(l,key=lambda m:YOMI[m['c']]);g={k:[m for m in l if YOMI[m['c']][0] in v] for k,v in GYO.items()};g={k:v for k,v in g.items() if v}
+    assert sum(map(len,g.values()))==len(l)
+    return (f'<nav class="jp" aria-label="五十音で飛ぶ">{"".join(f'<a href="#g-{k}">{k}</a>' for k in g)}</nav>' if jump else '')+f'<dl class="pk">{"".join(f'<div{f' id="g-{k}"' if jump else ""}><dt>{k}</dt><dd><ul>{"".join(map(town,v))}</ul></dd></div>' for k,v in g.items())}</dl>'
 def prefpage(i):
     l=sorted((m for m in R.values() if m['t']['pref']==i),key=lambda m:-m['t']['pop']);pf=PREF[i-1];bc=[('トップ','/'),('全国のまち','/machi/'),(pf,None)]
     rows=[['まち','人口','1人あたりの支出','1人あたりの借金','1人あたりの貯金','待機児童']]+[[f'<a href="{m["url"]}">{m["name"]}</a>',f'{m["t"]["pop"]:,}人',yen(m['out'][2]),yen(m['x']['sha']),yen(m['x']['cho']),'―' if m['t']['tai'] is None else f'{m["t"]["tai"]}人'] for m in l]
-    return f'/machi/p{i}/',f'{pf}の{len(l)}市区町村のお金の使い道｜まちの今'.replace('市区町村','市区町村' if i==13 else '市町村'),f'{pf}の{len(l)}のまちについて、住民1人あたりの支出、借金、貯金、待機児童の数を並べました。まちを選ぶと、似た規模のまちや前の年との比較が読めます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>{pf}の{len(l)}のまち</h1><p>名前を選ぶと、何にいくら使っているか、似たまちと比べて多いか少ないかが読めます。</p><p><a class="go" href="{ken.url(i)}">{pf}そのものの人口とお金を見る</a></p></div></div></div></div>
-<div class="w machi">{table(rows,"num")}<p class="n">人口は2026年1月1日、お金は2024年度の決算、待機児童は2026年4月1日の数字です。人口の多い順に並べています。</p></div>''',bc
-def picker(h='h1'):
-    """まちの名前でさがす欄と、都道府県の一覧。動きは tools/assets/machi.js"""
-    return f'<form class="mf" role="search" hidden><label>まちの名前<input type="search" name="q" placeholder="例：佐倉" autocomplete="off" enterkeyhint="search"></label></form><p class="cnt" id="mc" role="status"></p><ul class="names" id="ml"></ul>'
+    w=[m for m in l if m['k']=='w'];o=[m for m in l if m['k']!='w']
+    pick=f'<h2>東京23区</h2>{aiueo(w,False)}<h2>市と町と村</h2>{aiueo(o,False)}' if w else f'<h2 class="vh">まちを選ぶ</h2>{aiueo(l,len(l)>40)}'
+    ld='名前を選ぶと、人口とお金の10年、似たまちとの比較が読めます。'+('絵のついたまちは、記事も読めます。' if any(map(arts,l)) else '')
+    return f'/machi/p{i}/',f'{pf}の{len(l)}市区町村のお金の使い道｜まちの今'.replace('市区町村','市区町村' if i==13 else '市町村'),f'{pf}の{len(l)}のまちについて、住民1人あたりの支出、借金、貯金、待機児童の数を並べました。まちを選ぶと、似た規模のまちや前の年との比較が読めます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>{pf}の{len(l)}のまち</h1><p>{ld}</p></div></div></div></div>
+<div class="w machi">{pick}<h2>数字で比べる</h2>{table(rows,"num")}<p class="n">人口は2026年1月1日、お金は2024年度の決算、待機児童は2026年4月1日の数字です。人口の多い順に並べています。</p><p><a class="go" href="{ken.url(i)}">{pf}そのものの人口とお金を見る</a></p></div>''',bc
+def picker():
+    """まちの名前でさがす欄。動きは tools/assets/machi.js"""
+    return '<form class="mf" role="search" hidden><label>名前でさがす<input type="search" name="q" placeholder="例：佐倉、さくら" autocomplete="off" enterkeyhint="search"></label></form><p class="cnt" id="mc" role="status"></p><ul class="names" id="ml"></ul>'
+def prefs():
+    """地方ごとに分けた47都道府県のボタン。押すと、その中のまちの一覧へ進む"""
+    s=lambda p:p if p=='北海道' else p[:-1]
+    return f'<dl class="pk p47">{"".join(f'<div><dt>{a}</dt><dd><ul>{"".join(f'<li><a href="/machi/p{i}/" aria-label="{PREF[i-1]}のまち">{s(PREF[i-1])}</a></li>' for i in range(x,y+1))}</ul></dd></div>' for a,x,y in ken.AREA)}</dl>'
 def index():
+    from cities import CITIES
     bc=[('トップ','/'),('全国のまち',None)]
-    return '/machi/',f'全国{len(R):,}のまちの人口とお金の10年をさがす｜まちの今',f'全国{len(R):,}の市区町村について、人口、歳入、歳出の内訳と10年の動きを、似た規模のまちと比べて読めます。名前か都道府県から選べます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>あなたのまちは、お金をうまく使えている？</h1><p>全国{len(R):,}の市区町村のすべてに、1ページずつあります。人口、入ってきたお金、使ったお金の内訳と10年の動き、似たまちとの比較、良くなっているかどうかを読めます。</p>{picker()}</div></div></div></div>
-<div class="w machi"><h2>都道府県から選ぶ</h2><p>名前を選ぶと、その中のまちが並びます。都道府県そのものの人口とお金は、<a href="/ken/">47都道府県のページ</a>で読めます。</p><ul class="names pref47">{"".join(f'<li><a href="/machi/p{i}/">{p}</a></li>' for i,p in enumerate(PREF,1))}</ul></div><script src="/assets/machi.js?v=__VER__" defer></script>''',bc
+    return '/machi/',f'全国{len(R):,}のまちの人口とお金の10年をさがす｜まちの今',f'全国{len(R):,}の市区町村について、人口、歳入、歳出の内訳と10年の動きを、似た規模のまちと比べて読めます。名前か都道府県から選べます。',f'''<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>あなたのまちは、お金をうまく使えている？</h1><p>全国{len(R):,}の市区町村のすべてに、1ページずつあります。人口とお金の10年の動き、似たまちとの比較を読めます。</p>{picker()}</div></div></div></div>
+<div class="w machi"><h2>都道府県から選ぶ</h2>{prefs()}<h2 id="kiji">記事も読めるまち</h2>{cityindex(CITIES)}<p><a href="/ken/">都道府県そのものの人口とお金を見る</a></p></div><script src="/assets/machi.js?v=__VER__" defer></script>''',bc
 def pages():
     n=len(ranking.MUNI);yield (*index(),CHECKED)
     for i in range(1,48):yield (*prefpage(i),CHECKED)
@@ -193,4 +216,6 @@ def pages():
         u,t,d,h,b,bc=page(m,n);yield u,t,d,h,b,bc,CHECKED
 def link(name,pref=None):
     m=next(m for m in R.values() if m['name']==name and own(m['t']));return m['url']
-def client():return json.dumps([[m['c'][:5],PREF[m['t']['pref']-1],m['name']] for m in R.values()],ensure_ascii=False,separators=(',',':'))
+def client(kiji=True):
+    """名前でさがす欄の一覧。人口の多い順。[番号, 都道府県, 名前, 読み, 記事のページのid, 記事の数]。kiji=False は、記事が増えても変わらない形（build.py の mver に使う）"""
+    return json.dumps([[m['c'][:5],PREF[m['t']['pref']-1],m['name'],YOMI[m['c']],*(kiji and arts(m) or ())] for m in sorted(R.values(),key=lambda m:-m['t']['pop'])],ensure_ascii=False,separators=(',',':'))

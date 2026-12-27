@@ -70,9 +70,11 @@ def shelf(title,l,u=None,**k):
     h=f'<a href="{u}">{title}<span class="ar" aria-hidden="true"></span></a>' if u else title
     return f'<section class="shelf"><div class="sh"><h2>{h}</h2><div class="mv" hidden><button type="button" data-d="-1" aria-label="前へ"></button><button type="button" data-d="1" aria-label="次へ"></button></div></div><ul class="cards row">{"".join(card(a,**k) for a in l)}</ul></section>'
 def citybg(i):return f' style="--cb:{CITY_COLOR[i]}"' if i in CITY_COLOR else ''
-def cityindex(cities,cur=None):
-    """まちを選ぶボタン。絵と地の色は art.py。cur のまちは出さない。"""
-    return '<ul class="cities">'+''.join(f'<li><a href="/{c["id"]}/"{citybg(c["id"])}>{img("c-"+c["id"],96)}<b>{c["name"]}</b></a></li>' for c in cities if c['id']!=cur)+'</ul>'
+def cityindex(cities,cur=None,top=0):
+    """記事のあるまちの小さなボタン。絵と地の色は art.py。cur のまちは出さず、同じ都道府県のまちを先に出す。top を入れると、その数だけを横に送る1行にして、最後に全部の一覧へのリンクを付ける。"""
+    p=next((c['pref'] for c in cities if c['id']==cur),None);l=sorted((c for c in cities if c['id']!=cur),key=lambda c:c['pref']!=p)
+    li=''.join(f'<li><a href="/{c["id"]}/"{citybg(c["id"])}>{img("c-"+c["id"],40)}<b>{c["name"]}</b></a></li>' for c in (l[:top] if top else l))
+    return f'<ul class="cities{" one" if top else ""}">{li}'+(f'<li><a class="al" href="/machi/#kiji"><b>{len(cities)}のまちをすべて見る</b></a></li>' if top else '')+'</ul>'
 def strip(arts,cur=None,pick=False):
     """横に並ぶテーマのアイコン。pick=True はその場でしぼり込む（JSが動かないときはテーマのページへのリンク）。"""
     now=lambda k:' aria-current="true"' if (cur or '')==k and cur is not None else ''
@@ -91,7 +93,7 @@ def finder(cities,arts):
     ts=[k for k in THEMES if any(a['theme']==k for a in arts)]
     return f'''<dialog class="find" id="find" aria-labelledby="fh"><form method="dialog"><div class="fh"><h2 id="fh">記事をさがす</h2><button class="x" type="button" aria-label="閉じる"></button></div>
 <div class="fb"><label class="fq">言葉でさがす<input type="search" name="q" placeholder="例：給食、ごみ、借金" autocomplete="off" enterkeyhint="search"></label>
-<fieldset><legend>どのまち？</legend><div>{op("city","","すべて",on=" checked")}{"".join(op("city",c["id"],c["name"],cicon(c["id"],40)) for c in cities)}</div></fieldset>
+<fieldset><legend>どのまち？</legend><div>{op("city","","すべて",on=" checked")}{"".join(op("city",c["id"],c["name"],cicon(c["id"],40)) for c in cities)}</div><p class="n"><a href="/machi/">ここにないまちを、全国からさがす</a></p></fieldset>
 <fieldset><legend>何を知りたい？</legend><div>{op("theme","","すべて",on=" checked")}{"".join(op("theme",k,THEMES[k][0],img(k,40)) for k in ts)}</div></fieldset>
 <label class="sw"><input type="checkbox" name="due" value="1"><span>締め切りや日程がある記事だけ</span></label></div>
 <div class="ff"><button class="clr" type="button">すべて消す</button><button class="go" type="submit">記事を見る</button></div></form></dialog>'''

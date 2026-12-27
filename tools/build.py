@@ -31,9 +31,10 @@ due=sorted((a for a in ALL if a.get('until') and a.get('when')),key=lambda a:a['
 assert set(ASK)==set(THEMES)
 P.append(('/','まちの今｜市と東京の区の財政・公約・議会・くらしの記事','大きな市と東京の区の財政、市長や区長の公約、議会、子育て、交通、手続きの締め切りを、自治体とテーマで選んで読めます。公表された資料をもとに、くらしとの関わりが分かるように書いています。',
 f'''<div class="kv"><div class="ph"><img src="/assets/kv-1200.webp" srcset="/assets/kv-1200.webp 1200w,/assets/kv-2400.webp 2400w" sizes="100vw" width="2400" height="1165" alt="" fetchpriority="high"></div><div class="w"><div class="hero-copy"><h1>あなたのまちで、いま何が起きている？</h1><p>まちのお金、市長や議会の動き、くらしの制度。市や区が出した資料を、短い記事にまとめています。</p>{bar(True)}</div></div></div>
-<div class="home">{strip(ALL)}<div class="w"><section id="city"><h2>まちを選ぶ</h2>{cityindex(CITIES)}<p class="n">いま読めるのは、この{len(CITIES)}のまちです。</p></section>
-<section id="ken"><h2>都道府県を選ぶ</h2><p>高校、警察、大きな道や川は、都道府県の仕事です。47の都道府県の人口とお金の10年、犯罪や医師の数を読めます。</p><ul class="names">{"".join(f'<li><a href="{ken.url(i)}">{p}</a></li>' for i,p in enumerate(ranking.PREF,1))}</ul><p><a class="go" href="/ken/">47の都道府県を比べる</a></p></section>
-<section id="zenkoku"><div class="mbox"><h2>ほかのまちも、数字で読めます</h2><p>全国{len(ranking.T):,}の市区町村すべてについて、お金の使い道を前の年や似たまちと比べました。</p>{machi.picker()}<p><a class="go" href="/machi/">都道府県から選ぶ</a></p></div></section>
+<div class="home">{strip(ALL)}<div class="w"><section id="city"><h2>まちを選ぶ</h2><p>全国{len(ranking.T):,}の市区町村の、人口とお金の10年を読めます。</p>{machi.picker()}
+<h3>都道府県から選ぶ</h3>{machi.prefs()}
+<h3>記事も読めるまち</h3>{cityindex(CITIES,top=12)}</section>
+<section id="ken"><div class="mbox"><h2>都道府県のことも読めます</h2><p>高校、警察、大きな道や川は、都道府県の仕事です。人口とお金の10年、犯罪や医師の数を比べられます。</p><p><a class="go" href="/ken/">47の都道府県を見る</a></p></div></section>
 {shelf("注目の記事",top[:8])}
 {shelf("締め切りや日程が近い",due[:12])}
 {"".join(shelf(ASK[k],[a for a in mixed if a["theme"]==k and not a.get("until")][:10],f"/theme/{k}/",theme=False) for k in SHELVES[:3])}
@@ -54,7 +55,7 @@ for c in CITIES:
 <div class="w" id="data"><div class="body data">{machi.city(c["name"])}</div><p><a class="go" href="{machi.link(c["name"])}">1人あたりの額や、聞いてみたい所も見る</a></p>
 <section class="more"><h2>数字のもとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in zentai.src(c["id"])+suii.SRC+okane.SRC)}</ul></section>
 <section class="more"><h2>{c["name"]}の公式情報など</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in c["links"])}</ul></section>
-<section class="more"><h2>ほかのまちを見る</h2>{cityindex(CITIES,c["id"])}</section></div>''',None,max(a['date'] for a in c['arts']),bc))
+<section class="more"><h2>ほかのまちを見る</h2>{cityindex(CITIES,c["id"],8)}<p><a class="go" href="/machi/">全国のまちからさがす</a></p></section></div>''',None,max(a['date'] for a in c['arts']),bc))
 # ---- テーマ
 for k,(n,d) in THEMES.items():
     l=[a for a in mixed if a['theme']==k]
@@ -115,7 +116,7 @@ def ctx(p): # 検索バーに出す、いまのまちとテーマ
     q=p.strip('/').split('/');return (BY[q[0]]['name'],'') if q[0] in BY else ('',q[1]) if q[0]=='theme' else ('','')
 for p,t,d,b,date,mod,bc in P:wr(p+'index.html',shell(p,t,d,b.replace('__VER__',ver).replace('__YVER__',yver).replace('__FVER__',fver).replace('__SVER__',sver),date,ver,bc,find,ctx(p)))
 # 全国のまちのページは、記事が増えても書き変わらないように、番号（mver）を分け、さがす画面を付けない（検索バーは /search/ へのリンクになる）
-mver=hashlib.md5((css+js+mjs+mdata+rd('ken.js')).encode()).hexdigest()[:8];wr('/assets/ken.js',rd('ken.js'));wr('/assets/machi.js',mjs.replace('__VER__',mver));wr('/assets/machi.json',mdata);M=[]
+mver=hashlib.md5((css+js+mjs+machi.client(False)+rd('ken.js')).encode()).hexdigest()[:8];wr('/assets/ken.js',rd('ken.js'));wr('/assets/machi.js',mjs.replace('__VER__',mver));wr('/assets/machi.json',mdata);M=[]
 for u,t,d,h,*b,bc,mod in (*machi.pages(),*ken.pages()):
     if b:toc,x=with_toc(b[0]);h=h.replace('@@TOC@@',toc).replace('@@BODY@@',x)
     wr(u+'index.html',shell(u,t,d,h.replace('__VER__',mver),None,mver,bc));M.append((u,0,0,0,0,mod))
