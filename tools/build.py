@@ -8,7 +8,7 @@ from cities import CITIES
 import okane,ranking,machi,suii,ken
 import yosoku
 import shigoto,zentai
-import oudan
+import oudan,seisan
 from ken_kiji import KEN
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
 # ALLC は、まちの後に都道府県（tools/ken_kiji/）を並べたもの。記事、テーマ、さがす画面で使う
@@ -105,6 +105,7 @@ css,js,rjs,rdata=rd('style.css'),rd('pick.js'),rd('rank.js'),ranking.client();mj
 os.makedirs(OUT+'/assets/art')
 yjs,ydata=rd('yosoku.js'),yosoku.client();yver=hashlib.md5((yjs+ydata).encode()).hexdigest()[:8];wr('/assets/yosoku.js',yjs.replace('__VER__',yver));wr('/assets/yosoku.json',ydata)
 wr('/assets/hoshu.js',rd('hoshu.js').replace('__VER__',ver));wr('/assets/hoshu.json',oudan.client());sver=hashlib.md5((rd('suido.js')+oudan.sclient()).encode()).hexdigest()[:8];wr('/assets/suido.js',rd('suido.js').replace('__VER__',sver));wr('/assets/suido.json',oudan.sclient());fver=hashlib.md5((rd('furusato.js')+oudan.fclient()).encode()).hexdigest()[:8];wr('/assets/furusato.js',rd('furusato.js').replace('__VER__',fver));wr('/assets/furusato.json',oudan.fclient())
+zver=hashlib.md5((rd('seisan.js')+seisan.zclient()).encode()).hexdigest()[:8];wr('/assets/seisan.js',rd('seisan.js').replace('__VER__',zver));wr('/assets/seisan.json',seisan.zclient())
 for k,v in art.files().items():wr(f'/assets/art/{k}.svg',v)
 wr('/assets/style.css',css);wr('/assets/pick.js',js.replace('__VER__',ver));wr('/assets/rank.js',rjs.replace('__VER__',ver));wr('/assets/ranking.json',rdata);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
 for x in ('kv-1200.webp','kv-2400.webp','icon-64.png','icon-192.png'):shutil.copy(f'{HERE}/assets/{x}',OUT+'/assets/')

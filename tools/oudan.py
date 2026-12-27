@@ -2,7 +2,7 @@
 記事を足すときは、page を返す関数を作って ARTS に足す。一覧（/oudan/）とトップの入口には自動で入る。MORE は、横断して比べるほかのページへの入口。
 議員の給料の数字は tools/data/hoshu.json（tools/hoshu_data.py で作る）。記事のあるまちの「いまの額」は tools/shigoto.py の D から読む。"""
 import json,os
-import ranking,shigoto
+import ranking,seisan,shigoto
 from layout import table,bars,crumbs,with_toc,jd,img
 HERE=os.path.dirname(os.path.abspath(__file__));CHECKED='2026-12-26'
 J=json.load(open(HERE+'/data/hoshu.json'));R=J['rows'];N=len(R);A=J['avg']
@@ -680,7 +680,7 @@ def dare():
 ('市町村別決算状況調、2024年度（総務省）',P+'001061672.xlsx'),('1年ごとの職員の数と給料、2025年4月（総務省）',P+'001048564.pdf'),('仕事を外に頼んでいるまちの割合（総務省）',P+'001044370.pdf'),('値上がりに合わせた見直し（総務省）',P+'001044376.pdf'),('窓口の仕事を頼む時の調べ、2026年4月（総務省）',P+'001072608.pdf'),
 ('ごみの収集のこれから（京都市の審議会の資料）','https://www.city.kyoto.lg.jp/kankyo/cmsfiles/contents/0000350/350955/siryou4.pdf'),('給食の会社が止まった話（ビジネスジャーナル、2023年9月）','https://biz-journal.jp/2023/09/post_359050.html'),
 ('307万人分の情報もれへの指導（Web担当者Forum、2025年3月）','https://webtan.impress.co.jp/n/2025/03/25/48877'),('豊田市の情報もれ（ScanNetSecurity、2024年7月）','https://scan.netsecurity.ne.jp/article/2024/07/11/51288.html'),('物価の指数（e-Stat 統計ダッシュボード）','https://dashboard.e-stat.go.jp/')])
-ARTS=[dare(),suido(),mutohyo(),furusato(),chokin(),fukureru(),giin()]
+ARTS=[*seisan.ARTS,dare(),suido(),mutohyo(),furusato(),chokin(),fukureru(),giin()]
 MORE=[('/kyuyo/',f'市長と議員の給与、仕事に見合ってる？',f'{len(shigoto.D)}のまちで、月の額、出した議案、目標の結果を並べました。','gikai'),('/yosoku/','未来予測は当たる？','国の人口予測を、全国のまちの実際の人口と比べました。','kurashi'),('/ranking/','あなたのまちは全国で何位？',f'お金、待機児童、人口、ごみの量で、{len(ranking.T):,}の市区町村を比べました。','rank')]
 def client():
     return json.dumps([[ranking.PREF[r[1]-1],r[2],r[3][0],r[3][-1],r[4][0],r[4][-1],round(nen(r,0)/1e4),round(nen(r,-1)/1e4)] for r in R],ensure_ascii=False,separators=(',',':'))
@@ -689,9 +689,9 @@ def cards(more=MORE,n=None):
     return '<ul class="cards">'+''.join(f(f'/oudan/{a["slug"]}/',a['title'],a['ex'],a['icon']) for a in ARTS[:n])+''.join(f(*x) for x in more)+'</ul>'
 def pages():
     bc=[('トップ','/'),('全国のまちを見わたす',None)]
-    yield ('/oudan/','全国のまちを見わたす｜まちの今','1つのまちだけでは見えない、全国の市区町村に共通する動きと、考えたい問いをまとめた記事の一覧です。',f"""<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>全国のまちを見わたす</h1><p>1つのまちだけを見ていると、「うちだけの話」なのか「どこでも起きていること」なのか、わかりません。まちを並べて見えた動きと、考えたい問いを書いています。</p></div></div></div></div><div class="w" style="padding-top:32px">{cards()}</div>""",None,CHECKED,bc)
+    yield ('/oudan/','全国のまちを見わたす｜まちの今','1つのまちだけでは見えない、全国の市区町村に共通する動きと、考えたい問いをまとめた記事の一覧です。',f"""<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>全国のまちを見わたす</h1><p>1つのまちだけを見ていると、「うちだけの話」なのか「どこでも起きていること」なのか、わかりません。まちを並べて見えた動きと、考えたい問いを書いています。</p></div></div></div></div><div class="w" style="padding-top:32px">{cards()}</div>""",None,max(a.get("date",CHECKED) for a in ARTS),bc)
     for a in ARTS:
         bc=[('トップ','/'),('全国のまちを見わたす','/oudan/'),(a['title'],None)]
-        yield (f'/oudan/{a["slug"]}/',a['title']+'｜まちの今',a['desc'],f"""<article class="t-katsuyaku"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{img(a["icon"],150)}<header class="ah"><h1>{a["title"]}</h1><p class="n"><time datetime="{CHECKED}">{jd(CHECKED)}</time>に確認</p></header></div></div></div>
+        yield (f'/oudan/{a["slug"]}/',a['title']+'｜まちの今',a['desc'],f"""<article class="t-katsuyaku"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{img(a["icon"],150)}<header class="ah"><h1>{a["title"]}</h1><p class="n"><time datetime="{a.get("date",CHECKED)}">{jd(a.get("date",CHECKED))}</time>に確認</p></header></div></div></div>
 <div class="w read"><div class="intro"><p class="ld">{a["lead"]}</p><div class="sum"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div></div>{a["toc"]}<div class="main"><div class="body">{a["body"]}<p><a class="go" href="{a["go"][0]}">{a["go"][1]}</a></p></div>
-<section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in a["src"])}</ul><p class="n">公表された資料をもとに、AIが書いた記事です。まちごとの動きの資料は、各まちの記事にのせています。</p></section></div></div></article>{a["js"]}""",CHECKED,CHECKED,bc)
+<section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in a["src"])}</ul><p class="n">公表された資料をもとに、AIが書いた記事です。まちごとの動きの資料は、各まちの記事にのせています。</p></section></div></div></article>{a["js"]}""",a.get("date",CHECKED),a.get("date",CHECKED),bc)

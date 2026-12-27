@@ -14,6 +14,8 @@ https://local.shiokonbu.com の公開用ファイル。`CNAME` と `.nojekyll` �
 - 都道府県の記事は `tools/ken_kiji/` に1都道府県1ファイル（`tokyo.py` など）で置く。URLは `/ken/tokyo/<slug>/`。`/ken/tokyo/` のページ、テーマのページ、さがす画面に自動で入る。知事や議員の額が決算の表の後に大きく変わった県は、`ken.py` の `PAYNOTE` に書く。
 - `/kyuyo/` 記事のあるまちの市長と議員の給与と仕事の比較（`tools/shigoto.py`。まちの `kyuyo` か `kouka` の数字を直したら、ここの表も直す）
 - `/oudan/` 全国のまちを見わたす記事。1つのまちではなく、多くのまちに共通する動きと、考えたい問いを書く（`tools/oudan.py`。記事を足すときは関数を作って `ARTS` に足す）。議員の給料の数字は `python3 tools/hoshu_data.py`（年に1回、全国市議会議長会の調査が出たら。pymupdf と openpyxl が必要）で `tools/data/hoshu.json` に書く。名前でさがす欄は `tools/assets/hoshu.js`。ふるさと納税の数字は `python3 tools/furusato_data.py`（年に1回、7月の終わりに総務省の調査が出たら）で `tools/data/furusato.json` に書く。トップには新しい4本だけが出る 投票のない選挙の数字は `tools/data/mutohyo.json`。国が毎年春に前の年の件数を出したら1年分足し、記事の「4年分」の範囲も直す。 水道の料金の数字は `python3 tools/suido_data.py`（`xlrd` が必要。国の年鑑の新しい年度が出たら直す）。 「役所の仕事は誰が」の1年ごとの職員の数は、国が毎年1月ごろに出す調査から `dare()` に写す。
+- `/oudan/` の「公約を守った率」「少ないお金で結果を出しているまち」「よく働く議会と議員」は `tools/seisan.py`。お金と結果の数字は `python3 tools/seisan_data.py <取得したファイルを置くフォルダ>`（年に1回。openpyxl と pdftotext が必要）で `tools/data/seisan.json` に書く。まちの名前でさがす欄は `tools/assets/seisan.js`。公約の数は、まちの記事の印から自動で数える。約束の進み具合を直して組み立てが止まったら、`koyaku()` の `assert` と本文の数を直す。議会の数字は、全国市議会議長会の実態調査（毎年8月ごろ）が出たら写しなおす
+  - 率は「着手」と「実現」を分け、だれが数えたかを書く。議員に順位は付けない
 - `/yosoku/` 国の人口予測の答え合わせ（数字は `python3 tools/yosoku_data.py` で研究所と国勢調査の表から集めて `tools/data/yosoku.json` に書く。本文と計算は `tools/yosoku.py`、まちごとの答え合わせは `tools/assets/yosoku.js`）
 - `/theme/<テーマ>/` テーマごとのページ（自治体でしぼれる）
 - `/<自治体>/<記事>/`、佐倉市の期限つきの記事だけ `/n/<記事>/`
