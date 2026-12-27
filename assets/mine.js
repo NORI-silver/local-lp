@@ -54,6 +54,8 @@
   function dress(c){
     var a = one("a", c), city = one(".ct", c), h = one("h1");
     if (!a || one(".hrt", c) || !/^\/[a-z0-9\/-]+$/.test(a.getAttribute("href"))) return;
+    var w = (c.dataset.town || "").split("|");
+    if (w.length === 4) { c.append(heart(town(w[0], w[1], w[2], w[3]))); return; }
     // まちのページのカードには、まちの名前がないので補う
     var t = document.body.dataset.town;
     c.append(heart({u: a.getAttribute("href"), t: one("b", c).textContent, c: city ? city.textContent : t ? t.split("|")[1] : "", k: theme(c), i: c.dataset.theme || art(one(".pic img", c))}));

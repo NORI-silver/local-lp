@@ -28,6 +28,7 @@ HTMLは直接直さず、`tools/` を直して組み立てる。
 
 - 記事と自治体：`tools/cities/<自治体>.py`。同じ形のファイルを足すと、全部のページに自動で入る
 - さがす画面と検索バー：`finder` と `bar`（`tools/layout.py`）、動きは `tools/assets/pick.js`。トップに出すテーマの棚は `SHELVES`
+- まちの写真：`tools/assets/photo/<id>.webp`（960×720）と `<id>-s.webp`（480×360）、撮った人と使用条件は `tools/data/shashin.json`（表示は `tools/shashin.py`）。CC0、パブリックドメイン、CC BY、CC BY-SA だけを使い、作者、条件のリンク、元のページを必ず書く（まちのページと `/about/#shashin` に自動で出る）。人の顔が大きく写るものは使わない。写真のないまちにはイラストが出る
 - イラスト：`tools/art.py`。まちやテーマを足したら、絵と地の色も足す
 - テーマ：`tools/layout.py` の `THEMES` と `ASK`（色は `tools/assets/style.css` の `.t-<id>`）
 
