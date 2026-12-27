@@ -2,7 +2,7 @@
 from layout import *
 from ranking import kurabe
 import okane
-from dx import hikaku,GEN,HYO
+from dx import seika,seika_src,hikaku,GEN,HYO
 from tetsuzuki import iede,src
 D='2026-12-25';art=maker('nerima',D);N='https://www.city.nerima.tokyo.jp/'
 SHO=('区長の所信表明（ねりま区報 2026年6月21日号）',N+'kusei/koho/kuho/backnumber/2026/20260621.files/all.pdf')
@@ -361,7 +361,7 @@ maker('nerima','2026-12-26')('dx','dx','練馬区のAIに、区のことを何�
 ['生成AIのチャットは2026年4月13日に始まった。区のサイトとLINEから使える','オンラインの手続きは、2024年度末の995件から、2026年度に1,700件へふやす目標','2026年度のデジタル化の予算は、合わせて約38億9,000万円。その約87%は、役所の仕事の見直しに使う'],
 '''
 <p>練馬区の2026年度の予算には、デジタル化の仕事が2つの束になって載っています。区民が直接使うものと、役所の中の仕事を変えるものです。</p>
-'''+iede('nerima')+'''<h2>区民は、何が便利になる？</h2>'''+pl([
+'''+seika('nerima')+iede('nerima')+'''<h2>区民は、何が便利になる？</h2>'''+pl([
 ('a','生成AIのチャット','前は、決まった質問に決まった答えを返すだけでした。新しいAIは、区のサイトの情報から文章で答えます。',[('始まった日','2026年4月13日'),('使える場所','区のサイトとLINE'),('できないこと','サイトに載っていないことには答えられない。ごみの分け方は、別のチャットを使う')]),
 ('b','粗大ごみをキャッシュレスで','オンラインで申し込むときに、そのまま支払いも済ませられるようにします。',[]),
 ('b','産後ケアのカードをスマホで','紙のカードを電子化し、2026年度からスマホで見せて使えるようにする計画です。',[]),
@@ -388,7 +388,7 @@ maker('nerima','2026-12-26')('dx','dx','練馬区のAIに、区のことを何�
 <h2>これから、どうなる？</h2>
 <p>区議会では、来年度に全部の管理職と係へAIの利用を広げる考えが示されました。職員へのアンケートも予定しています。AIの方針の見直しについては、<a href="/nerima/katsuyaku/">議員の質問の記事</a>にも書きました。</p>
 ''',
-[('2026年度の予算案の説明（練馬区、2026年1月22日）',N+'kusei/koho/hodo/r8/r801/20260122.files/R8yosansiryo20260122.pdf'),('AIのチャットの案内（練馬区）',N+'kusei/goiken/aichatbot.html'),('区政の概要 2025年度版（練馬区）',N+'kusei/kunogaiyo/kuseigaiyo/kuseigaiyou07.files/R7-51.pdf'),('2025年9月の決算の委員会（高橋しんご区議のサイト。正式になる前の記録）','https://go2senkyo.com/seijika/166992/posts/1198250'),('2026年の一般質問（高橋しんご区議のサイト）','https://go2senkyo.com/seijika/166992/posts/1309952'),HYO,GEN,*src('nerima')],
+[('2026年度の予算案の説明（練馬区、2026年1月22日）',N+'kusei/koho/hodo/r8/r801/20260122.files/R8yosansiryo20260122.pdf'),('AIのチャットの案内（練馬区）',N+'kusei/goiken/aichatbot.html'),('区政の概要 2025年度版（練馬区）',N+'kusei/kunogaiyo/kuseigaiyo/kuseigaiyou07.files/R7-51.pdf'),('2025年9月の決算の委員会（高橋しんご区議のサイト。正式になる前の記録）','https://go2senkyo.com/seijika/166992/posts/1198250'),('2026年の一般質問（高橋しんご区議のサイト）','https://go2senkyo.com/seijika/166992/posts/1309952'),HYO,*seika_src('nerima'),GEN,*src('nerima')],
 fig_cols([('2024年度末',995,'995件'),('2026目標',1700,'1,700件')],'オンラインでできる手続き。2024年度末995件、2026年度の目標1,700件',0),'オンラインでできる手続きの数。'),
 ]
 CITY=dict(id='nerima',name='練馬区',pref='東京都',region='東京23区',order=120,updated=D,

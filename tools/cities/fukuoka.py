@@ -3,7 +3,7 @@ from layout import *
 from ranking import kurabe
 import okane
 from kyuyo import SRC as SRC_K,boubar,kurabe_kyuyo
-from dx import hikaku,GEN,HYO
+from dx import seika,seika_src,hikaku,GEN,HYO
 from tetsuzuki import iede,src
 D='2026-12-25';art=maker('fukuoka',D);F='https://www.city.fukuoka.lg.jp/'
 YOS=('令和8年度当初予算案の資料（福岡市）',F+'soki/kikaku/shisei/unei-kaigi/reiwa7nendo/documents/260206_siryou2_tousyoyosan.pdf')
@@ -379,7 +379,7 @@ maker('fukuoka','2026-12-26')('dx','dx','福岡市のオンライン申請は55%
 ['オンラインの申請は、2022年度の51.3%から2024年度に55%へ。途中の目標58%には届かなかった','原付の手続きは23.6%。目標の80%まで、大きな差がある','2026年9月に、中小企業の支援を探せるAIのチャットが始まった。24時間、6つの言葉で使える'],
 '''
 <p>福岡市は、デジタルの計画に数字の目標を置いています。2024年度は、ちょうど途中の目標を確かめる年でした。届いたものと、届かなかったものがあります。</p>
-'''+iede('fukuoka')+'''<h2>目標には、届いた？</h2>'''+table([['くらべるもの','2022年度','2024年度','途中の目標','2026年度の目標'],['オンラインでの申請の割合','51.3%','55%','58%','65%'],['引っこしの手続き','8.8%','17.8%','17.0%','20.0%'],['原付などの手続き','数字なし','23.6%','80%','80%'],['施設の予約の満足度','数字なし','63%','70%','75%'],['AIを使ったサービスや仕事の数','数字なし','9件','9件','15件']])+'''
+'''+seika('fukuoka')+iede('fukuoka')+'''<h2>目標には、届いた？</h2>'''+table([['くらべるもの','2022年度','2024年度','途中の目標','2026年度の目標'],['オンラインでの申請の割合','51.3%','55%','58%','65%'],['引っこしの手続き','8.8%','17.8%','17.0%','20.0%'],['原付などの手続き','数字なし','23.6%','80%','80%'],['施設の予約の満足度','数字なし','63%','70%','75%'],['AIを使ったサービスや仕事の数','数字なし','9件','9件','15件']])+'''
 <p>引っこしとAIの数は届きました。全体の申請、原付、施設の予約は届いていません。2025年度の結果は、確認できていません。</p>
 <h3>原付の手続きは、なぜ少ない？</h3>
 <p>市は、広報や納税の知らせに入れるチラシ、大学へのお願いで広めてきました。それでも23.6%です。使わない理由の調査は、この資料には見当たりません。</p>
@@ -405,7 +405,7 @@ maker('fukuoka','2026-12-26')('dx','dx','福岡市のオンライン申請は55%
 <p>いまの計画は2026年度までです。市は、2027年度から2030年度の新しい計画を作っています。年末ごろに最初の案、年度末ごろにまとめた案を出し、その後に市民の意見を聞く予定です。募集の日は、まだ確認できていません。</p>
 <h2>AIに聞くときの注意</h2>
 <p>名前や会社の秘密を入れず、最後は市のページで確かめてください。</p>''',
-[('デジタルの計画の2024年度の結果（福岡市）',F+'soki/dxsenryaku/shisei/documents/r6jisshijokyo.pdf'),('デジタルの計画（福岡市）',F+'soki/dxsenryaku/shisei/dx.html'),('中小企業向けのAIチャット（福岡市、2026年9月17日）',F+'shisei/kouhou-hodo/hodo-happyo/2026/documents/260917seiseiaiwokatsuyoushitachatbotnounyou.pdf'),('計画の見直しの予定（福岡市議会、2026年6月17日）',F+'gikaizimukyoku/giji/shisei/documents/2026.6.17-soumu-shiryo.pdf'),('保健所のAI電話（福岡市）',F+'hofuku/hokensho/contact/aioperator.html'),('保健所のAI電話の結果（グラファーの発表）','https://graffer.jp/govtech/articles/fukuoka-hokensho-call'),('生成AIの研修の結果（会社の発表、2024年2月）','https://prtimes.com/main/html/rd/p/000000009.000125579.html'),GEN,*src('fukuoka')],
+[('デジタルの計画の2024年度の結果（福岡市）',F+'soki/dxsenryaku/shisei/documents/r6jisshijokyo.pdf'),('デジタルの計画（福岡市）',F+'soki/dxsenryaku/shisei/dx.html'),('中小企業向けのAIチャット（福岡市、2026年9月17日）',F+'shisei/kouhou-hodo/hodo-happyo/2026/documents/260917seiseiaiwokatsuyoushitachatbotnounyou.pdf'),('計画の見直しの予定（福岡市議会、2026年6月17日）',F+'gikaizimukyoku/giji/shisei/documents/2026.6.17-soumu-shiryo.pdf'),('保健所のAI電話（福岡市）',F+'hofuku/hokensho/contact/aioperator.html'),('保健所のAI電話の結果（グラファーの発表）','https://graffer.jp/govtech/articles/fukuoka-hokensho-call'),('生成AIの研修の結果（会社の発表、2024年2月）','https://prtimes.com/main/html/rd/p/000000009.000125579.html'),*seika_src('fukuoka'),GEN,*src('fukuoka')],
 fig_cols([('2022年度',51.3,'51.3%'),('2024年度',55,'55%'),('途中の目標',58,'58%'),('2026目標',65,'65%')],'オンラインでの申請の割合。2022年度51.3%、2024年度55%、途中の目標58%、2026年度の目標65%',1),'オンラインでの申請の割合。青が2024年度の結果。'),
 ]
 CITY=dict(id='fukuoka',name='福岡市',pref='福岡県',region='政令指定都市',order=50,updated=D,

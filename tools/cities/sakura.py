@@ -1,7 +1,7 @@
 """佐倉市。締め切りや予定のある短い話題が中心。
 毎週すること: UPDATED を確認日に変える / N に話題を足す・直す / 確かめ直した話題の id と日付を CHECKED に書く。"""
 from layout import table,maker,fig_cols,fig_big,bars,pl
-from dx import hikaku,myna,MYNA,GEN,HYO
+from dx import seika,seika_src,hikaku,myna,MYNA,GEN,HYO
 from ranking import kurabe
 import okane
 OK=okane.parts('122122','佐倉市','c')  # 財政の記事で使う、お金の内訳の図と表
@@ -444,7 +444,7 @@ art2('dx','dx','佐倉市のオンラインサービス、何が使える？ 1�
 ['オンラインでできる手続きは469。ただし、アンケートや講座の申し込みも数に入っている','使えるのは、保育園の申し込み、介護の申請、施設の予約、コンビニの住民票など。転入は、いまも窓口へ行く','マイナポータルを通す申請は、不正アクセスのため12月19日から止まっている。急ぐ人は窓口か郵送で','システムを国の形にそろえる改修は約1億8,800万円。そのほとんどは国のお金'],
 '''
 <p>「オンラインでできる」と言われても、何のことかわかりにくいものです。このページでは、佐倉市のサービスを名前ごとに分けて、使い方と、できないことをまとめました。</p>
-'''+myna()+'''<h2>469の「オンラインでできる手続き」って、何のこと？</h2>
+'''+seika('sakura')+myna()+'''<h2>469の「オンラインでできる手続き」って、何のこと？</h2>
 <p>市は2026年3月に、2024年度の<a href="'''+U+'''material/files/group/8/R6_online.pdf">手続きの一覧</a>を公表しました。396の行に、手続きの名前と使うサイトが並んでいます。暮らしに関わるものを抜き出しました。</p>'''+table([['こんなとき','スマホやパソコンでできること','気をつけること'],
 ['引っ越す','市の外へ出る「転出届」。市に入るとき、市の中で動くときは、窓口へ行く日の連絡','転入届と転居届は、窓口で出す。マイナンバーカードがいる'],
 ['赤ちゃんが生まれる','妊娠届、産後ケアの申請、児童手当の請求','カードがいるものがある'],
@@ -485,7 +485,7 @@ art2('dx','dx','佐倉市のオンラインサービス、何が使える？ 1�
 <h2>あなたができること</h2>
 <ul><li><b>窓口へ行く前に</b>：くらしの手続きガイドで持ち物を確かめ、混みぐあいを見る</li><li><b>マイナンバーカードがある人</b>：住民票は、コンビニで取ると150円安い</li><li><b>スマホが苦手な人</b>：無料の講習会に申し込む。窓口や電話での手続きも、いままで通り使える</li></ul>
 ''',
-[*MYNA,('オンラインでできる手続きの一覧 2024年度（佐倉市）',U+'soshiki/joho_system/johoka/12959.html'),('佐倉市デジタル市役所ハンドブック 2026年4月（佐倉市）',U+'material/files/group/8/digital_handbook_202604.pdf'),('転出届、転入の連絡（佐倉市）',U+'soshiki/shiminka/1/17020.html'),('窓口の混みぐあい（佐倉市）',U+'soshiki/shiminka/gyomu_syokai/3968.html'),('2025年度の仕事と決算の報告（佐倉市）',U+'material/files/group/3/syuyousesaku.pdf'),('デジタル化の方針（佐倉市）',U+'material/files/group/8/00_DXsuishinhoushin_honpen.pdf'),('システムを移す実験の費用（デジタル庁、2023年12月）','https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/8c953d48-271d-467e-8e4c-f7baa8ec018b/5230aa17/20231222_news_local_governments_outline_03.pdf'),HYO,GEN],
+[*MYNA,('オンラインでできる手続きの一覧 2024年度（佐倉市）',U+'soshiki/joho_system/johoka/12959.html'),('佐倉市デジタル市役所ハンドブック 2026年4月（佐倉市）',U+'material/files/group/8/digital_handbook_202604.pdf'),('転出届、転入の連絡（佐倉市）',U+'soshiki/shiminka/1/17020.html'),('窓口の混みぐあい（佐倉市）',U+'soshiki/shiminka/gyomu_syokai/3968.html'),('2025年度の仕事と決算の報告（佐倉市）',U+'material/files/group/3/syuyousesaku.pdf'),('デジタル化の方針（佐倉市）',U+'material/files/group/8/00_DXsuishinhoushin_honpen.pdf'),('システムを移す実験の費用（デジタル庁、2023年12月）','https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/8c953d48-271d-467e-8e4c-f7baa8ec018b/5230aa17/20231222_news_local_governments_outline_03.pdf'),*seika_src('sakura'),HYO,GEN],
 fig_cols([('2023年度',288,'288'),('2024年度',392,'392'),('2025年度',469,'469')],'オンラインでできる手続きの数。2023年度288、2024年度392、2025年度469'),'オンラインでできる手続きの数。'),
 ]
 CITY=dict(id='sakura',name='佐倉市',pref='千葉県',region='そのほかの市',order=900,updated=UPDATED,weekly=True,

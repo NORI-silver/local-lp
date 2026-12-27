@@ -3,7 +3,7 @@ from layout import *
 from ranking import kurabe
 import okane
 from kyuyo import SRC as SRC_K,boubar,kurabe_kyuyo
-from dx import hikaku,GEN,HYO
+from dx import seika,seika_src,hikaku,GEN,HYO
 from tetsuzuki import iede,src
 D='2026-12-25';art=maker('kawasaki',D);K_='https://www.city.kawasaki.jp/'
 G151=('議会かわさき 第151号（川崎市議会）',K_+'980/cmsfiles/contents/0000186/186638/gikaikawasaki151.txt')
@@ -362,7 +362,7 @@ maker('kawasaki','2026-12-26')('dx','dx','川崎市のオンライン申請は4�
 ['電子申請は、2020年度の39万2,768件から2024年度に62万4,338件へ。約1.6倍','オンラインで申請した割合は25.6%。2029年度に40%以上が目標','生成AIは2025年7月から全庁で使える。同じ年の10月に使った職員は17%'],
 '''
 <p>川崎市は2023年4月から、手続きを原則としてオンラインでできるようにしました。それから、どれくらい使われるようになったのでしょうか。市の新しい計画には、出発点の数字が書いてあります。</p>
-'''+iede('kawasaki')+'''<h2>これまでに、何が変わった？</h2>'''+table([['くらべるもの','2020年度','2024年度','変化'],['電子申請の数','39万2,768件','62万4,338件','約1.6倍'],['キャッシュレスで払える施設と窓口','0','81','81ふえた'],['市役所で使う紙','1億632万枚','6,915万枚','約35%へった'],['AIや自動の入力を使う仕事','12','70','58ふえた']])+'''
+'''+seika('kawasaki')+iede('kawasaki')+'''<h2>これまでに、何が変わった？</h2>'''+table([['くらべるもの','2020年度','2024年度','変化'],['電子申請の数','39万2,768件','62万4,338件','約1.6倍'],['キャッシュレスで払える施設と窓口','0','81','81ふえた'],['市役所で使う紙','1億632万枚','6,915万枚','約35%へった'],['AIや自動の入力を使う仕事','12','70','58ふえた']])+'''
 <p>紙は、4年で約3,717万枚へりました。変化の割合と差は、このサイトの計算です。</p>
 <h2>市民は、何が便利になった？</h2>'''+pl([
 ('a','手続きをスマホで申請する','「オンライン手続かわさき」などから申請できます。引っこしの届けも対象です。',[('引っこしのサービス','2024年度は2,908件。2029年度に6,000件が目標')]),
@@ -386,7 +386,7 @@ maker('kawasaki','2026-12-26')('dx','dx','川崎市のオンライン申請は4�
 <h2>あなたができること</h2>
 <ul><li>窓口へ行く前に<a href="https://www.city.kawasaki.jp/main/eappdata/eappdata_list.html">手続きの一覧</a>で、家でできるかを見る</li><li>引っこしのときは、<a href="https://www.city.kawasaki.jp/170/page/0000172462.html">引越れんらく帳</a>で、電気や水道の連絡もまとめてする</li><li>スマホが苦手な人は、これまでどおり窓口や電話を使える</li></ul>
 ''',
-[('川崎市のデジタルの計画（2026年度から）',K_+'170/cmsfiles/contents/0000138/138942/dxplan2026.pdf'),('市長の方針の説明（川崎市）',K_+'170/page/0000184410.html'),('川崎市が生成AIを全庁で使い始める（神奈川新聞）','https://www.kanaloco.jp/news/government/article-1176989.html'),('川崎市の生成AIの試し（タウンニュース）','https://www.townnews.co.jp/one-page/entry?id=779723'),HYO,GEN,*src('kawasaki')],
+[('川崎市のデジタルの計画（2026年度から）',K_+'170/cmsfiles/contents/0000138/138942/dxplan2026.pdf'),('市長の方針の説明（川崎市）',K_+'170/page/0000184410.html'),('川崎市が生成AIを全庁で使い始める（神奈川新聞）','https://www.kanaloco.jp/news/government/article-1176989.html'),('川崎市の生成AIの試し（タウンニュース）','https://www.townnews.co.jp/one-page/entry?id=779723'),HYO,*seika_src('kawasaki'),GEN,*src('kawasaki')],
 fig_cols([('いま',25.6,'25.6%'),('2029目標',40,'40%以上')],'オンラインでの申請の割合。2024年度25.6%、2029年度の目標40%以上',0),'オンラインでの申請の割合。いまは2024年度の結果。'),
 ]
 CITY=dict(id='kawasaki',name='川崎市',pref='神奈川県',region='政令指定都市',order=60,updated=D,
