@@ -2,7 +2,7 @@
 記事を足すときは、page を返す関数を作って ARTS に足す。一覧（/oudan/）とトップの入口には自動で入る。MORE は、横断して比べるほかのページへの入口。
 議員の給料の数字は tools/data/hoshu.json（tools/hoshu_data.py で作る）。記事のあるまちの「いまの額」は tools/shigoto.py の D から読む。"""
 import json,os
-import ranking,shigoto,dx
+import ranking,seisan,shigoto,dx
 from layout import table,bars,crumbs,with_toc,jd,img
 HERE=os.path.dirname(os.path.abspath(__file__));CHECKED='2026-12-26'
 J=json.load(open(HERE+'/data/hoshu.json'));R=J['rows'];N=len(R);A=J['avg']
@@ -683,12 +683,12 @@ def dare():
 # ---- 8本目: 役所のデジタル化の結果。割合の数字は総務省の「自治体DX・情報化推進概要」（毎年秋ごろに新しい年が出る）、職員の数は tools/data/machi.json。まちごとの割合は tools/dx.py の S
 def dxs():
     title='役所のデジタル化は、うまくいっている？ 100件の申し込みのうち、オンラインは60件'
-    A,Z=dx.shokuin();ks=[k for k in dx.S];fue=sum(b>a for a,b in (dx.shokuin(dx.CODE[k]) for k in ks));na=lambda k:dx.T[k][0] if k in dx.T else {'koto':'江東区','chiyoda':'千代田区'}[k]
+    A,Z=dx.shokuin();ks=[*dx.S,'nagareyama'];rk=sorted(ks,key=lambda k:-(dx.wari('nozoku',k) or 0));fue=sum(b>a for a,b in (dx.shokuin(dx.CODE[k]) for k in ks));na=dx.NA.get
     # 2024年度の56の手続き: 全部の件数と、オンラインの件数（万件）。多い3つ（図書館、施設の予約、地方税の申告）をのぞいた割合も出す
     ALL,ONL=51026,30861;BIG=[(14862.1,72.0),(7210.6,64.5),(16511.3,77.1)];nk=(ONL-sum(a*b/100 for a,b in BIG))/(ALL-sum(a for a,_ in BIG))*100;sh=sum(a for a,_ in BIG)/ALL*100
     # 1時間へらすのに、1年でいくらかかったか（動かす費用 ÷ へった時間）
     naga,toyo=8969000/(23980-5377),19000000/11459
-    assert round(ONL/ALL*100,1)==60.5 and 21<nk<24 and Z>A and fue==9 and len(ks)==12 and round(sh)==76
+    assert round(ONL/ALL*100,1)==60.5 and 21<nk<24 and Z>A and len(ks)==13 and rk[-1]=='ota' and rk[-2]=='sakura' and dx.wari('nozoku','nagareyama')<20 and all(dx.wari('zentai',k)>60 for k in ('sakura','nagareyama')) and round(sh)==76
     toc,body=with_toc(f"""<h2>窓口から、ほんとうに移った？</h2>
 <p>窓口、郵送、オンラインを全部合わせて100件とします。そのうち、オンラインは何件だったのでしょうか。国が、56の手続きを調べた数字です。都道府県の手続きも、一部入っています。</p>
 {bars([('2020年度',52.7,'52.7件'),('2021年度',55.6,'55.6件'),('2022年度',57.6,'57.6件'),('2023年度',59.5,'59.5件'),('2024年度',60.5,'60.5件')],'2024年度','件',100)}
@@ -699,9 +699,11 @@ def dxs():
 <p>何度も使う予約は、オンラインに移りました。子育てや介護のように、人生で何度もない手続きは、まだほとんどが窓口や郵送です。</p>
 <h2>「できる」と「使われた」は、別の数字</h2>
 <p>まちの発表には、「オンラインでできる手続きは何割」という数字がよく出てきます。でも、できるようになっても、使われなければ窓口は空きません。</p>
-<p>DX・AIの記事がある{len(ks)}のまちで、窓口も入れた全体のうち何件がオンラインかを調べました。わかったのは4つです。残りの8つは、公表された資料で見つけられませんでした。</p>
-{table([['まち','100件のうちオンライン','数え方'],['<a href="/setagaya/dx/">世田谷区</a>','約76件（2025年度）','約140の手続きを、このサイトが足した。図書館と施設の予約をのぞくと約56件'],['<a href="/fukuoka/dx/">福岡市</a>','55件（2024年度）','もうオンラインでできる手続きだけを100とした数'],['<a href="/yokohama/dx/">横浜市</a>','約46件（2024年度）','2020年の件数をもとにした、このサイトの目安'],['<a href="/kawasaki/dx/">川崎市</a>','25.6件（2024年度）','市が使う3つの申請サイトに関わる手続き']])}
-<p>数え方が違うので、順位ではありません。</p>
+<p>国は、まちごとの件数も公表しています。DX・AIの記事がある{len(ks)}のまちを、同じ数え方で並べました。市区町村の49の手続きのうち、件数がわかる分の合計です。</p>
+{table([['まち','100件のうちオンライン','図書館と施設の予約をのぞくと'],*[[f'<a href="/{k}/dx/">{dx.NA[k]}</a>',dx.ken(dx.wari('zentai',k)),f"<b>{dx.ken(dx.wari('nozoku',k))}</b>"] for k in rk],['全国の合計',dx.ken(dx.wari('zentai')),f"<b>{dx.ken(dx.wari('nozoku'))}</b>"]],'num')}
+<p>予約をのぞいた数が多い順です。佐倉市と流山市は、全部では60件をこえますが、予約をのぞくと20件より少なくなります。大田区は、国の調べで件数を答えた手続きがありませんでした。</p>
+<p>まちによって、件数をつかんでいる手続きが違います。差が小さいまちどうしの順番に、大きな意味はありません。税の申告は、この表に入っていません。</p>
+<p>オンラインの割合と、まちの仕事にかかるお金との関係は、<a href="/oudan/seisansei/">少ないお金で、良い結果を出しているまちはどこ？</a>で見られます。</p>
 <h2>職員はへった？</h2>
 <p>全国の市区町村の職員は、2022年度の{A/1e4:.1f}万人から、2024年度は{Z/1e4:.1f}万人に、約{(Z-A)/1e4:.1f}万人<b>ふえました</b>。{len(ks)}のまちでも、ふえたのは{fue}、へったのは{len(ks)-fue}（{'、'.join(na(k) for k in ks if dx.shokuin(dx.CODE[k])[1]<dx.shokuin(dx.CODE[k])[0])}）です。水道や市立の病院の人は入っていません。</p>
 <p>福祉や子育ての仕事がふえれば、職員もふえます。だから、デジタル化に効果がなかったとは言い切れません。わかるのは、「人がへって、そのぶんお金がういた」とは、全体では言えないことです。</p>
@@ -733,16 +735,16 @@ def dxs():
 <h2>自分のまちで確かめるには？</h2>
 <ul><li>まちのサイトで「オンライン利用率」や「オンライン化の状況」をさがす。「できる」割合か、「使われた」割合かを見る</li><li>「何時間へった」とあれば、測った時間か、計算か、職員の感想かを見る</li><li>まちの職員の数とお金は、<a href="/machi/">まちの数字のページ</a>で見る</li></ul>
 <h2>わからないこと</h2>
-<ul><li>デジタル化で空いた時間が、市民のためのどの仕事に使われたか。全国でまとめた数字は見つけられませんでした</li><li>国の利用の割合は推計です。もうオンラインにしたまちの件数と、人口から計算しています</li><li>事例集にのるのは、うまくいった例が中心です。やめた例は、ほとんどのっていません</li></ul>""")
+<ul><li>デジタル化で空いた時間が、市民のためのどの仕事に使われたか。全国でまとめた数字は見つけられませんでした</li><li>60.5件などの全国の割合は、国の推計です。もうオンラインにしたまちの件数と、人口から計算しています。まちごとの表は、まちが答えた件数です</li><li>事例集にのるのは、うまくいった例が中心です。やめた例は、ほとんどのっていません</li></ul>""")
     J3,J4='https://www.soumu.go.jp/main_content/001084129.pdf','https://www.soumu.go.jp/main_content/001084130.pdf'
     return dict(slug='dx-seika',title=title,icon='dx',date='2026-12-27',desc=f'窓口や郵送も入れた100件の申し込みのうち、オンラインは全国で60.5件。職員はへったか、夜や休みの日も使えるか、クマや水もれを見つけるAIなど手続きのほかの使い方を、費用と一緒にまとめました。',
       ex='100件のうち60件がオンライン。でも予約と税の申告をのぞくと、約22件です。'.replace('22',f'{nk:.0f}'),
       lead='「オンラインでできます」という知らせは、よく見ます。では、窓口からどれだけ移ったのでしょうか。役所の人はへり、夜も使えるようになったのでしょうか。国とまちの数字で、結果を確かめます。',
-      points=[f'100件の申し込みのうち、オンラインは60.5件（2024年度）。図書館や施設の予約と、税の申告をのぞくと約{nk:.0f}件',f'全国の市区町村の職員は、2年で約{(Z-A)/1e4:.1f}万人ふえた。5年で775人へらした神戸市でも、区役所に来る人は1.2%ふえた','手続きのほかでは、クマを見つけて約3分で知らせるAIや、水もれをさがす調べを8割へらしたAIがある'],
-      toc=toc,body=body,go=('/theme/dx/','まちごとのDX・AIの記事を読む'),js='',src=[dx.RIYO,dx.KESSAN,
+      points=[f'100件の申し込みのうち、オンラインは60.5件（2024年度）。図書館や施設の予約と、税の申告をのぞくと約{nk:.0f}件',f'13のまちを同じ数え方でくらべた。予約をのぞくと、千代田区の63件から佐倉市の7件まで、大きな差がある',f'全国の市区町村の職員は、2年で約{(Z-A)/1e4:.1f}万人ふえた。5年で775人へらした神戸市でも、区役所に来る人は1.2%ふえた','手続きのほかでは、クマを見つけて約3分で知らせるAIや、水もれをさがす調べを8割へらしたAIがある'],
+      toc=toc,body=body,go=('/theme/dx/','まちごとのDX・AIの記事を読む'),js='',src=[dx.RIYO_Z,dx.RIYO,dx.KESSAN,
 ('神戸市の行財政改革の結果（2025年度）','https://www.city.kobe.lg.jp/documents/12444/2025_gyouzaiseikaikaku.pdf'),('国の事例集、住民サービス編（総務省、2026年7月。北見市、横須賀市、前橋市、北九州市）',J3),('国の事例集、役所の中の仕事編（総務省、2026年7月。長岡市、豊中市、山形市、富山市、大分県）',J4),
-('1年ごとの職員の数と給料、2025年4月（総務省）','https://www.soumu.go.jp/main_content/001048564.pdf'),('世田谷区の手続きごとの件数、2025年度','https://www.city.setagaya.lg.jp/01000/8046.html'),*dx.S['yokohama'][5],*dx.MYNA])
-ARTS=[dxs(),dare(),suido(),mutohyo(),furusato(),chokin(),fukureru(),giin()]
+('1年ごとの職員の数と給料、2025年4月（総務省）','https://www.soumu.go.jp/main_content/001048564.pdf'),*dx.MYNA])
+ARTS=[dxs(),*seisan.ARTS,dare(),suido(),mutohyo(),furusato(),chokin(),fukureru(),giin()]
 MORE=[('/kyuyo/',f'市長と議員の給与、仕事に見合ってる？',f'{len(shigoto.D)}のまちで、月の額、出した議案、目標の結果を並べました。','gikai'),('/yosoku/','未来予測は当たる？','国の人口予測を、全国のまちの実際の人口と比べました。','kurashi'),('/ranking/','あなたのまちは全国で何位？',f'お金、待機児童、人口、ごみの量で、{len(ranking.T):,}の市区町村を比べました。','rank')]
 def client():
     return json.dumps([[ranking.PREF[r[1]-1],r[2],r[3][0],r[3][-1],r[4][0],r[4][-1],round(nen(r,0)/1e4),round(nen(r,-1)/1e4)] for r in R],ensure_ascii=False,separators=(',',':'))
@@ -751,7 +753,7 @@ def cards(more=MORE,n=None):
     return '<ul class="cards">'+''.join(f(f'/oudan/{a["slug"]}/',a['title'],a['ex'],a['icon']) for a in ARTS[:n])+''.join(f(*x) for x in more)+'</ul>'
 def pages():
     bc=[('トップ','/'),('全国のまちを見わたす',None)]
-    yield ('/oudan/','全国のまちを見わたす｜まちの今','1つのまちだけでは見えない、全国の市区町村に共通する動きと、考えたい問いをまとめた記事の一覧です。',f"""<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>全国のまちを見わたす</h1><p>1つのまちだけを見ていると、「うちだけの話」なのか「どこでも起きていること」なのか、わかりません。まちを並べて見えた動きと、考えたい問いを書いています。</p></div></div></div></div><div class="w" style="padding-top:32px">{cards()}</div>""",None,CHECKED,bc)
+    yield ('/oudan/','全国のまちを見わたす｜まちの今','1つのまちだけでは見えない、全国の市区町村に共通する動きと、考えたい問いをまとめた記事の一覧です。',f"""<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>全国のまちを見わたす</h1><p>1つのまちだけを見ていると、「うちだけの話」なのか「どこでも起きていること」なのか、わかりません。まちを並べて見えた動きと、考えたい問いを書いています。</p></div></div></div></div><div class="w" style="padding-top:32px">{cards()}</div>""",None,max(a.get("date",CHECKED) for a in ARTS),bc)
     for a in ARTS:
         bc=[('トップ','/'),('全国のまちを見わたす','/oudan/'),(a['title'],None)]
         yield (f'/oudan/{a["slug"]}/',a['title']+'｜まちの今',a['desc'],f"""<article class="t-katsuyaku"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{img(a["icon"],150)}<header class="ah"><h1>{a["title"]}</h1><p class="n"><time datetime="{a.get("date",CHECKED)}">{jd(a.get("date",CHECKED))}</time>に確認</p></header></div></div></div>
