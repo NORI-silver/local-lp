@@ -518,11 +518,12 @@ def suido():
     assert 30<up10/len(ten)*100<40 and 55<ware/n*100<58 and 165<=kaeru<=172 and g(Q[0],7,5)>g(Q[3],7,5) and round(g(R,6,5))==27 and all(r[2]<med([x[2] for x in R]) for r in R if r[1] in ('横浜市','大阪市','名古屋市','札幌市','福岡市','川崎市','神戸市','京都市','さいたま市'))
     rk=lambda l:table([['水道','月10立方メートル','1人あたりの管','使う人'],*[[nm(r),f'<b>{y(r[2])}</b>',f'{m(r):.0f}メートル',f'{r[4]:,}人'] for r in l]],'num')
     KEN={'佐倉市':'千葉県','宝塚市':'兵庫県','那覇市':'沖縄県','鳥取市':'鳥取県','長崎市':'長崎県','琴浦町':'鳥取県'}
+    KUMI={'福津市':'宗像地区事務組合'} # となりのまちと一緒に水道をしているまち
     ME={'kawasaki':'2027年4月に平均11%、2028年4月に、いまより平均22%上げることが決まった','nagasaki':'<a href="/nagasaki/suido/">2029年4月から平均12.27%上げる案</a>','kotoura':'<a href="/kotoura/suido/">平均30%上げる案。1月7日まで意見を募集</a>','kobe':'2024年10月に上げた','yokohama':'2021年7月に上げた','sakura':'2022年4月に上げた','takarazuka':'2024年4月に上げた'}
     KU_=[k for k,v in shigoto.D.items() if v[0].endswith('区')];ot=[]
     for k,v in shigoto.D.items():
         if k in KU_:continue
-        r=next(r for r in R if r[1]==v[0] and KEN.get(v[0],r[0])==r[0]);ot.append((r,f'<a href="/{k}/">{v[0]}</a>'))
+        r=next(r for r in R if r[1]==KUMI.get(v[0],v[0]) and KEN.get(v[0],r[0])==r[0]);ot.append((r,f'<a href="/{k}/">{v[0]}</a>'))
     t=f('東京都');ot.append((t,'東京23区'));ot.sort(key=lambda x:x[0][2])
     ug=''.join(f'<li><b>{shigoto.D[k][0]}</b>：{b}</li>' for k,b in ME.items());ot=table([['まち','月10立方メートル','10年前'],*[[a,f'<b>{y(r[2])}</b>',y(r[3])] for r,a in ot]],'num')
     toc,body=with_toc(f"""<h2>ほんとうに、そんなにちがう？</h2>
