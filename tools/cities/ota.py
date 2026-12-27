@@ -2,7 +2,7 @@
 from layout import *
 from ranking import kurabe
 import okane
-from dx import hikaku,GEN,HYO
+from dx import seika,seika_src,hikaku,GEN,HYO
 from tetsuzuki import iede,src
 D='2026-12-25';art=maker('ota',D);O='https://www.city.ota.tokyo.jp/'
 SEN=('新空港線（大田区）',O+'seikatsu/sumaimachinami/koutsu/kamakamasen/shinkukosen-main.html')
@@ -399,7 +399,7 @@ maker('ota','2026-12-26')('dx','dx','大田区の証明書がコンビニで150�
 ['住民票などは、コンビニで150円。窓口の300円の半分','京急蒲田駅の「スマかま」は、平日19時まで。土日も引っこしの届けができる','2027年4月1日から、区役所などの受付は9時〜16時30分。いまより1時間短い'],
 '''
 <p>大田区は2026年の秋から、窓口のやり方を大きく変えています。名前は「おおたの窓口2.0」。行かない、書かない、待たない、回らない窓口を目指します。</p>
-<h2>もう使えるものは？</h2>'''+table([['いつから','何が変わった？','気をつけたい点'],['2026年9月1日','コンビニなどの証明書が150円に','マイナンバーカードがいる'],['2026年10月1日','住民票、戸籍、税の証明書をオンラインで申請できる','郵便で届く。急ぐときはコンビニや窓口へ'],['2026年10月13日','京急蒲田駅に「スマかま」が開いた','証明書は、窓口では出せない。機械を使う'],['2026年11月24日','本庁舎1階の受付が5つから12へ','混みやすい南フロアの話']])+'''
+'''+seika('ota')+'''<h2>もう使えるものは？</h2>'''+table([['いつから','何が変わった？','気をつけたい点'],['2026年9月1日','コンビニなどの証明書が150円に','マイナンバーカードがいる'],['2026年10月1日','住民票、戸籍、税の証明書をオンラインで申請できる','郵便で届く。急ぐときはコンビニや窓口へ'],['2026年10月13日','京急蒲田駅に「スマかま」が開いた','証明書は、窓口では出せない。機械を使う'],['2026年11月24日','本庁舎1階の受付が5つから12へ','混みやすい南フロアの話']])+'''
 '''+iede('ota')+'''<h2>「スマかま」は、どう使う？</h2>
 <ul><li><b>場所</b>：京急蒲田駅の中2階。改札の外</li><li><b>時間</b>：平日は11時〜19時、土日は9時〜17時</li><li><b>予約がない人の受付</b>：平日は18時30分、土日は16時30分まで</li><li><b>休み</b>：第3土曜とその次の日曜、祝日、年末年始、機械の手入れの日</li><li><b>できること</b>：区に入る、区を出る、区の中で引っこす届け。世帯の変更。それに合わせたマイナンバーカードの書きかえ</li></ul>
 <p>予約した人が優先です。申請の書類も、先にスマホで作れます。カードや免許証から名前と住所を写すので、書く手間もへります。</p>
@@ -412,7 +412,7 @@ maker('ota','2026-12-26')('dx','dx','大田区の証明書がコンビニで150�
 <h2>AIの電話は、役に立った？</h2>
 <p>区は2025年度に、防災の担当の電話でAIを試しました。報道によると、役に立つ応対ができたのは約40%です。</p>
 <p>次は、建物の審査の担当で試しています。期間は2026年10月1日から2027年2月末です。この担当は電話に年約1,000時間を使い、そのうち300時間をへらすのが目標です。</p>
-<p>最初の結果は、高いとは言えません。それでも、合う仕事をさがすために小さく試すやり方は、失敗の費用をおさえられます。大事なのは、2月に終わった後で結果を公表することです。</p>
+<p>最初の結果は、高いとは言えません。それでも、合う仕事をさがすために小さく試すやり方は、失敗の費用をおさえられます。</p>
 <h2>効果は、確かめられた？</h2>
 <p>区の計画にある実績を見ます。</p>
 <ul><li>オンラインにした手続きは165件。よく使う300の手続きを、オンラインにするのが目標</li><li>子育ての手続きは、20%がオンラインになった。2028年度に100%を目指す</li><li>子育ての仕事では、自動の入力で740時間をへらした。2028年度までに合わせて3,420時間が目標</li><li>仕事が効率よくなったと感じる職員は51%。2028年度に70%を目指す</li></ul>
@@ -421,7 +421,7 @@ maker('ota','2026-12-26')('dx','dx','大田区の証明書がコンビニで150�
 <p>区は職員の発表会も開きました。二十歳のつどいの入場をLINEにした例が、区長賞です。道路の図面をネットで見られる地図も選ばれました。区役所へ行かずに済む人がふえます。</p>
 <h2>ほかのまちと比べると？</h2>'''+hikaku('ota')+'''
 ''',
-[('おおたの窓口2.0（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/soshiki/annai/madoguchikaikaku.html'),('スマかまの案内（大田区）','https://www.city.ota.tokyo.jp/seikatsu/koseki_j/topics/ota-sumakama.html'),('窓口の時間が変わる知らせ（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/soshiki/annai/uketukezikan_henkou.html'),('2026年度の予算の説明（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r08-yosan.files/07r8_jigyousetsumei1.pdf'),('デジタルの計画（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/ota_plan/sougou_keikaku/joho-plan.files/DX_keikaku_honpen.pdf'),('職員の発表会（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/ota_plan/dxstrategy/20260225.html'),('大田区のAI電話の実験（キーマンズネット、2026年10月）','https://kn.itmedia.co.jp/kn/article/2610/23/2000002529/'),GEN,*src('ota')],
+[('おおたの窓口2.0（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/soshiki/annai/madoguchikaikaku.html'),('スマかまの案内（大田区）','https://www.city.ota.tokyo.jp/seikatsu/koseki_j/topics/ota-sumakama.html'),('窓口の時間が変わる知らせ（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/soshiki/annai/uketukezikan_henkou.html'),('2026年度の予算の説明（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/suuji/yosan_kessan/yosan/r08yosan/r08-yosan.files/07r8_jigyousetsumei1.pdf'),('デジタルの計画（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/ota_plan/sougou_keikaku/joho-plan.files/DX_keikaku_honpen.pdf'),('職員の発表会（大田区）','https://www.city.ota.tokyo.jp/kuseijoho/ota_plan/dxstrategy/20260225.html'),('大田区のAI電話の実験（キーマンズネット、2026年10月）','https://kn.itmedia.co.jp/kn/article/2610/23/2000002529/'),*seika_src('ota'),GEN,*src('ota')],
 fig_cols([('窓口',300,'300円'),('コンビニ',150,'150円')],'住民票などの証明書1通の値段。窓口300円、コンビニ150円'),'証明書1通の値段。コンビニは2026年9月1日から。'),
 maker('ota','2026-12-26')('kamata','news','蒲田駅の地下の駐輪場、89億円が111億円に。完成は2029年12月へおくれる','駅前の工事が長引いています。土の下の問題が見つかり、お金も期間もふえました。蒲田の駅前がどう変わるかも見ます。',
 ['2,800台の駐輪場。1台あたりにすると約396万円','終わる日は、2028年3月から2029年12月へ','駅の東と西をつなぐ広い通路は、2030年代から'],
