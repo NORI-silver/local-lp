@@ -1,1 +1,364 @@
-{}
+{
+ "chiyoda/akihabara": [
+  {
+   "f": "chiyoda-akihabara",
+   "alt": "ソーラーパネル付きのごみ箱が並んでいるところ",
+   "cap": "ごみを中でつぶすごみ箱「BigBelly」。秋葉原の「SmaGO」は、このアメリカ製のごみ箱をもとにしています。写真はアメリカのデトロイトのもので、秋葉原の実物とは色や絵がちがいます",
+   "by": "Mdkoeck",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bigbelly_Trash_and_Recycling_Stations.jpg",
+   "title": "Bigbelly Trash and Recycling Stations.jpg",
+   "year": 2015
+  },
+  {
+   "f": "chiyoda-akihabara-2",
+   "alt": "人が行き交う秋葉原駅の電気街口",
+   "cap": "秋葉原駅の電気街口の前",
+   "by": "Brancacube",
+   "lic": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Akihabara_Station_Electric_Town_Exit.jpg",
+   "title": "Akihabara Station Electric Town Exit.jpg",
+   "year": 2011,
+   "after": "秋葉原で、だれが困っている？"
+  }
+ ],
+ "chiyoda/iwamotocho": [
+  {
+   "f": "chiyoda-iwamotocho",
+   "alt": "都営新宿線の岩本町駅の出入り口",
+   "cap": "都営新宿線の岩本町駅",
+   "by": "Nesnad",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Iwamotocho_Station_A1_exit_Sep_28_2019_04-55PM.jpeg",
+   "title": "Iwamotocho Station A1 exit Sep 28 2019 04-55PM.jpeg",
+   "year": 2019
+  },
+  {
+   "f": "chiyoda-iwamotocho-2",
+   "alt": "和泉小学校の門",
+   "cap": "和泉小学校",
+   "by": "Irure veniam",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E7%AB%8B%E5%92%8C%E6%B3%89%E5%B0%8F%E5%AD%A6%E6%A0%A1.jpg",
+   "title": "千代田区立和泉小学校.jpg",
+   "year": 2025,
+   "after": "和泉小学校と和泉公園は？"
+  }
+ ],
+ "chiyoda/keisatsu": [
+  {
+   "f": "chiyoda-keisatsu",
+   "alt": "神田警察署の建物",
+   "cap": "神田警察通りの名前のもとになった、神田警察署",
+   "by": "Lbtvzbufutvp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:New_building_of_Kanda_Police_Station(2021-03-07).jpg",
+   "title": "New building of Kanda Police Station(2021-03-07).jpg",
+   "year": 2021
+  }
+ ],
+ "chiyoda/kurashi": [
+  {
+   "f": "chiyoda-kurashi",
+   "alt": "日比谷図書文化館の建物",
+   "cap": "日比谷図書文化館。2027年4月から開館時間が変わります",
+   "by": "PekePON",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hibiya_Library_%26_Museum_2016.JPG",
+   "title": "Hibiya Library & Museum 2016.JPG",
+   "year": 2016
+  }
+ ],
+ "yokohama/kosha": [
+  {
+   "f": "yokohama-kosha",
+   "alt": "坂の下から見た横浜市長公舎",
+   "cap": "坂の下から見た横浜市長公舎",
+   "by": "Syced",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%95%B7%E5%85%AC%E8%88%8E.jpg",
+   "title": "横浜市長公舎.jpg",
+   "year": 2022
+  }
+ ],
+ "yokohama/kotsu": [
+  {
+   "f": "yokohama-kotsu",
+   "alt": "横浜市営バスの車両",
+   "cap": "横浜市営バス",
+   "by": "東経待機",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%A8%AA%E6%B5%9C%E5%B8%82%E5%96%B6%E3%83%90%E3%82%B9_%E6%BB%9D%E9%A0%AD%E5%96%B6%E6%A5%AD%E6%89%80_7-4605_20221228_151037.jpg",
+   "title": "横浜市営バス 滝頭営業所 7-4605 20221228 151037.jpg",
+   "year": 2022
+  }
+ ],
+ "yokohama/gikai": [
+  {
+   "f": "yokohama-gikai",
+   "alt": "横浜市役所の建物",
+   "cap": "市議会も入っている横浜市役所",
+   "by": "Noukei314",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Yokohama_City_Hall_2021-8-30.jpg",
+   "title": "Yokohama City Hall 2021-8-30.jpg",
+   "year": 2021
+  }
+ ],
+ "yokohama/harassment-jorei": [
+  {
+   "f": "yokohama-harassment-jorei",
+   "alt": "前の横浜市会議事堂",
+   "cap": "市役所が移る前まで使われていた、横浜市会の議事堂",
+   "by": "ぴんつも (Pintsumo)",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%BC%9A%E8%AD%B0%E4%BA%8B%E5%A0%82.jpg",
+   "title": "横浜市会議事堂.jpg",
+   "year": 2016
+  }
+ ],
+ "yokohama/jinko": [
+  {
+   "f": "yokohama-jinko",
+   "alt": "港北ニュータウンの住宅地",
+   "cap": "都筑区の港北ニュータウンの街並み",
+   "by": "Konaine",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%83%BD%E7%AD%91%E5%8C%BA%E7%89%9B%E4%B9%85%E4%BF%9D%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E6%B8%AF%E5%8C%97%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%BF%E3%82%A6%E3%83%B3%E3%81%AE%E8%A1%97%E4%B8%A6%E3%81%BF151110.JPG",
+   "title": "都筑区牛久保における港北ニュータウンの街並み151110.JPG",
+   "year": 2015
+  }
+ ],
+ "yokohama/kyushoku": [
+  {
+   "f": "yokohama-kyushoku",
+   "alt": "横浜市立西谷中学校の校舎",
+   "cap": "横浜市立の中学校の1つ、西谷中学校",
+   "by": "与謝野鋼管",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%A8%AA%E6%B5%9C%E5%B8%82%E7%AB%8B%E8%A5%BF%E8%B0%B7%E4%B8%AD%E5%AD%A6%E6%A0%A1.jpg",
+   "title": "横浜市立西谷中学校.jpg",
+   "year": 2025
+  }
+ ],
+ "yokohama/dx": [
+  {
+   "f": "yokohama-dx",
+   "alt": "横浜市の港北区役所",
+   "cap": "横浜市の区役所の1つ、港北区役所",
+   "by": "ja:user:Hykw-a4",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Kouhokuwardoffice.jpg",
+   "title": "Kouhokuwardoffice.jpg",
+   "year": 2006
+  }
+ ],
+ "yokohama/kyushokuhi": [
+  {
+   "f": "yokohama-kyushokuhi",
+   "alt": "ごはん、汁物、おかず、牛乳の給食",
+   "cap": "日本の学校給食の例。横浜市の給食ではありません",
+   "by": "Douglas P Perkins",
+   "lic": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Japanese_school_lunch.jpg",
+   "title": "Japanese school lunch.jpg",
+   "year": 2010
+  }
+ ],
+ "yokohama/osaka-hikaku": [
+  {
+   "f": "yokohama-osaka-hikaku",
+   "alt": "川の向こうに見える大阪市役所",
+   "cap": "横浜市と比べた、大阪市の市役所",
+   "by": "Mc681",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Osaka_City_Hall_Main_Building_and_Yodoya-bashi_Bridge_in_201411.JPG",
+   "title": "Osaka City Hall Main Building and Yodoya-bashi Bridge in 201411.JPG",
+   "year": 2014
+  }
+ ],
+ "osaka/gomi": [
+  {
+   "f": "osaka-gomi",
+   "alt": "カラフルな建物の、ごみを燃やす舞洲工場",
+   "cap": "大阪市此花区にある、ごみを燃やす舞洲工場",
+   "by": "ignis",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Maishima_waste_treatment_center_Osaka_JPN_002.jpg",
+   "title": "Maishima waste treatment center Osaka JPN 002.jpg",
+   "year": 2007
+  }
+ ],
+ "osaka/gikai": [
+  {
+   "f": "osaka-gikai",
+   "alt": "大阪市役所の建物",
+   "cap": "市議会も入っている大阪市役所",
+   "by": "Sakai Yayoi",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Osaka_City_Hall_2026.jpg",
+   "title": "Osaka City Hall 2026.jpg",
+   "year": 2026
+  }
+ ],
+ "osaka/tokoso": [
+  {
+   "f": "osaka-tokoso",
+   "alt": "夜の街で「都構想」ののぼりを持つ人",
+   "cap": "2020年の、2度目の住民投票の前の街頭活動",
+   "by": "Mr.ちゅらさん",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Osaka_Election_2020_(2).jpg",
+   "title": "Osaka Election 2020 (2).jpg",
+   "year": 2020
+  }
+ ],
+ "osaka/dx": [
+  {
+   "f": "osaka-dx",
+   "alt": "大阪市の中央区役所",
+   "cap": "大阪市の区役所の1つ、中央区役所",
+   "by": "KENPEI",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Osaka_Chuo_Ward_Office.jpg",
+   "title": "Osaka Chuo Ward Office.jpg",
+   "year": 2008
+  }
+ ],
+ "nagoya/gikai": [
+  {
+   "f": "nagoya-gikai",
+   "alt": "名古屋市役所の建物",
+   "cap": "名古屋市役所の本庁舎",
+   "by": "Alpsdake",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagoya_City_Hall_2011-10-28.jpg",
+   "title": "Nagoya City Hall 2011-10-28.jpg",
+   "year": 2011
+  }
+ ],
+ "nagoya/muda": [
+  {
+   "f": "nagoya-muda",
+   "alt": "鶴舞中央図書館の建物",
+   "cap": "名古屋市の中心の図書館、鶴舞中央図書館。記事の、星が丘の新しい図書館とは別の建物です",
+   "by": "Asturio Cantabrio",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagoya_City_Tsuruma_Central_Library_exterior_ac_(1).jpg",
+   "title": "Nagoya City Tsuruma Central Library exterior ac (1).jpg",
+   "year": 2016
+  }
+ ],
+ "nagoya/katsuyaku": [
+  {
+   "f": "nagoya-katsuyaku",
+   "alt": "名古屋市図書館の移動図書館の車",
+   "cap": "名古屋市図書館の、本をのせて回る車",
+   "by": "円周率３パーセント",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagoya_City_Library_Book_Mobile_Minami_20160625.jpg",
+   "title": "Nagoya City Library Book Mobile Minami 20160625.jpg",
+   "year": 2016
+  }
+ ],
+ "nagoya/kouka": [
+  {
+   "f": "nagoya-kouka",
+   "alt": "地下鉄の名古屋駅のホーム",
+   "cap": "敬老パスで乗れる、名古屋市営地下鉄の名古屋駅",
+   "by": "Wpcpey",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagoya_Municipal_Subway_Nagoya_Station_Platform_2017.jpg",
+   "title": "Nagoya Municipal Subway Nagoya Station Platform 2017.jpg",
+   "year": 2017
+  }
+ ],
+ "nagoya/kosodate": [
+  {
+   "f": "nagoya-kosodate",
+   "alt": "名古屋市立鶴舞小学校の校舎",
+   "cap": "名古屋市立の小学校の1つ、鶴舞小学校",
+   "by": "D.KOUSHIROU",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%AB%8B%E9%B6%B4%E8%88%9E%E5%B0%8F%E5%AD%A6%E6%A0%A1.jpg",
+   "title": "名古屋市立鶴舞小学校.jpg",
+   "year": 2017
+  }
+ ],
+ "nagoya/kyushoku": [
+  {
+   "f": "nagoya-kyushoku",
+   "alt": "パン、牛乳、おかず、果物の給食",
+   "cap": "日本の学校給食の例。東京都府中市のもので、名古屋市の給食ではありません",
+   "by": "Osamu Iwasaki from Tokyo, Japan",
+   "lic": "CC BY-SA 2.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%B5%A6%E9%A3%9F_%E8%A9%A6%E9%A3%9F%E4%BC%9A_%E5%BA%9C%E4%B8%AD_(4041361999).jpg",
+   "title": "給食 試食会 府中 (4041361999).jpg",
+   "year": 2009
+  }
+ ],
+ "sapporo/gikai": [
+  {
+   "f": "sapporo-gikai",
+   "alt": "札幌市役所の建物",
+   "cap": "札幌市役所",
+   "by": "J o",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sapporo-City-Hall-01.jpg",
+   "title": "Sapporo-City-Hall-01.jpg",
+   "year": 2007
+  }
+ ],
+ "sapporo/keiro": [
+  {
+   "f": "sapporo-keiro",
+   "alt": "札幌の路面電車",
+   "cap": "札幌の路面電車",
+   "by": "Bjørn Christian Tørrissen",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sapporo-Streetcars-2018.jpg",
+   "title": "Sapporo-Streetcars-2018.jpg",
+   "year": 2018
+  }
+ ],
+ "sapporo/saikaihatsu": [
+  {
+   "f": "sapporo-saikaihatsu",
+   "alt": "札幌駅前にあった商業ビル「エスタ」",
+   "cap": "再開発の前に駅前にあった商業ビル「エスタ」。いまはありません",
+   "by": "663highland",
+   "lic": "CC BY 2.5",
+   "licurl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:ESTA_JR_Sapporo_Sta01n3200.jpg",
+   "title": "ESTA JR Sapporo Sta01n3200.jpg",
+   "year": 2009
+  }
+ ]
+}
