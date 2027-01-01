@@ -29,6 +29,10 @@ HTMLは直接直さず、`tools/` を直して組み立てる。
 - 記事と自治体：`tools/cities/<自治体>.py`。同じ形のファイルを足すと、全部のページに自動で入る
 - さがす画面と検索バー：`finder` と `bar`（`tools/layout.py`）、動きは `tools/assets/pick.js`。トップに出すテーマの棚は `SHELVES`
 - まちの写真：`tools/assets/photo/<id>.webp`（960×720）と `<id>-s.webp`（480×360）、撮った人と使用条件は `tools/data/shashin.json`（表示は `tools/shashin.py`）。CC0、パブリックドメイン、CC BY、CC BY-SA だけを使い、作者、条件のリンク、元のページを必ず書く（まちのページと `/about/#shashin` に自動で出る）。人の顔が大きく写るものは使わない。写真のないまちにはイラストが出る
+- 記事の絵と写真：`tools/kiji.py`。カードと記事の頭に出る画像は、記事ごとに必ず違うものにする（同じものを2回使うと、組み立てが止まる）。記事を足したら、次のどれかを足す
+  - 写真：`tools/data/kiji_shashin.json` に `"chiyoda/akihabara": [{f, alt, cap, by, lic, licurl, page, title, year, after}]`。画像は `tools/assets/kiji/<f>.webp`（960×720）と、1枚目だけ `<f>-s.webp`（480×360）。2枚目からは `after` に書いた見出しのすぐ下に出る。記事の話そのもの（その建物、乗り物、場所、物）が写っているものだけを使う。ほかの場所の同じ物を使うときは、どこの物かを `cap` に書く。使用条件の決まりは「まちの写真」と同じ。合う写真がなければ、入れなくてよい
+  - 絵：`tools/data/icon.json` の `kiji` に絵の名前、`e` に絵の中身。絵は [Fluent Emoji](https://github.com/microsoft/fluentui-emoji)（MIT License。npm の `@iconify-json/fluent-emoji-flat` から取れる）
+  - 数字の絵：`icon.json` の `num` に `[数字, 何の数字か]`。給与、財政、効果、議会のように、どのまちにもある記事に使う。まちの名前と絵、テーマの絵は自動で付く。本文の数字を直したら、ここも直す
 - イラスト：`tools/art.py`。まちやテーマを足したら、絵と地の色も足す
 - テーマ：`tools/layout.py` の `THEMES` と `ASK`（色は `tools/assets/style.css` の `.t-<id>`）
 
