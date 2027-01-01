@@ -313,7 +313,7 @@
   {
    "f": "nagoya-kyushoku",
    "alt": "パン、牛乳、おかず、果物の給食",
-   "cap": "日本の学校給食の例。東京都府中市のもので、名古屋市の給食ではありません",
+   "cap": "日本の学校給食の例。名古屋市の給食ではありません",
    "by": "Osamu Iwasaki from Tokyo, Japan",
    "lic": "CC BY-SA 2.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
@@ -359,6 +359,837 @@
    "page": "https://commons.wikimedia.org/wiki/File:ESTA_JR_Sapporo_Sta01n3200.jpg",
    "title": "ESTA JR Sapporo Sta01n3200.jpg",
    "year": 2009
+  }
+ ],
+ "sapporo/yuki": [
+  {
+   "f": "sapporo-yuki",
+   "alt": "高く積もった雪と、雪をとばす除雪車",
+   "cap": "雪をとばす除雪車の例。撮った場所はわかりません",
+   "by": "hashi photo",
+   "lic": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rotary_Clearing_snow_Machine001.JPG",
+   "title": "Rotary Clearing snow Machine001.JPG",
+   "year": 2006
+  }
+ ],
+ "kotoura/fence": [
+  {
+   "f": "kotoura-fence",
+   "alt": "コンクリートブロックを積んだ塀",
+   "cap": "ブロック塀の例。琴浦町の塀ではありません",
+   "by": "spinster cardigan",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%A1%80_(14144803775).jpg",
+   "title": "ブロック塀 (14144803775).jpg",
+   "year": 2014
+  }
+ ],
+ "fukuoka/shicho": [
+  {
+   "f": "fukuoka-shicho",
+   "alt": "福岡市役所の建物",
+   "cap": "福岡市役所",
+   "by": "Hirho",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Fukuoka_City_Hall_8-1_Tenjin-1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_City_20221124.jpg",
+   "title": "Façade of Fukuoka City Hall 8-1 Tenjin-1-chōme Chūō-ku Fukuoka City 20221124.jpg",
+   "year": 2022
+  }
+ ],
+ "fukuoka/gikai": [
+  {
+   "f": "fukuoka-gikai",
+   "alt": "夕方の天神中央公園と福岡市役所",
+   "cap": "天神中央公園から見た、夕方の福岡市役所",
+   "by": "Hirho",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tenjin_Central_Park_and_Fukuoka_City_Hall_Main_Bldg_Tenjin_1-ch%C5%8Dme_Ch%C5%AB%C5%8D-ku_Fukuoka_20231219_172201.jpg",
+   "title": "Tenjin Central Park and Fukuoka City Hall Main Bldg Tenjin 1-chōme Chūō-ku Fukuoka 20231219 172201.jpg",
+   "year": 2023
+  }
+ ],
+ "fukuoka/takashima": [
+  {
+   "f": "fukuoka-takashima",
+   "alt": "建て替え工事中の天神のビル",
+   "cap": "建て替えが進む天神。福岡ビルの跡の工事",
+   "by": "SuFlyer",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Tenjin_Big_Bang_Fukuoka_Bldg_Construction_Site_and_Tenjin_Aigan_Bldg_(Sep_2023).jpg",
+   "title": "Tenjin Big Bang Fukuoka Bldg Construction Site and Tenjin Aigan Bldg (Sep 2023).jpg",
+   "year": 2023
+  }
+ ],
+ "fukuoka/dx": [
+  {
+   "f": "fukuoka-dx",
+   "alt": "福岡市の博多区役所",
+   "cap": "福岡市の区役所の1つ、博多区役所",
+   "by": "都市高502",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hakata_Ward_Office_in_Fukuoka_City(2022).jpg",
+   "title": "Hakata Ward Office in Fukuoka City(2022).jpg",
+   "year": 2022
+  }
+ ],
+ "kawasaki/kouka": [
+  {
+   "f": "kawasaki-kouka",
+   "alt": "川崎市バスの車両",
+   "cap": "川崎市バス",
+   "by": "NatsufruAme",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_City_Bus_S-1017_ISUZU_ERGA_HYBRID_2SG-HL2ANBD.jpg",
+   "title": "Kawasaki City Bus S-1017 ISUZU ERGA HYBRID 2SG-HL2ANBD.jpg",
+   "year": 2021
+  }
+ ],
+ "kawasaki/shicho": [
+  {
+   "f": "kawasaki-shicho",
+   "alt": "川崎総合科学高校の校舎",
+   "cap": "高専をつくる計画がある、川崎総合科学高校",
+   "by": "Aimaimyi",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_City_High_School_for_Science_and_Technology_-01.jpg",
+   "title": "Kawasaki City High School for Science and Technology -01.jpg",
+   "year": 2011
+  }
+ ],
+ "kawasaki/dx": [
+  {
+   "f": "kawasaki-dx",
+   "alt": "川崎市の中原区役所",
+   "cap": "川崎市の区役所の1つ、中原区役所",
+   "by": "ja:user:Hykw-a4",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Nakahara_Ward_Office.jpg",
+   "title": "Kawasaki Nakahara Ward Office.jpg",
+   "year": 2006
+  }
+ ],
+ "kawasaki/zaisei": [
+  {
+   "f": "kawasaki-zaisei",
+   "alt": "川崎市役所の高い建物",
+   "cap": "川崎市役所",
+   "by": "Mikagekawase",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%B7%9D%E5%B4%8E%E5%B8%82%E7%A0%82%E5%AD%90_%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%BD%B9%E6%89%80_20260809.jpg",
+   "title": "川崎市砂子 川崎市役所 20260809.jpg",
+   "year": 2026
+  }
+ ],
+ "kyoto/byoin": [
+  {
+   "f": "kyoto-byoin",
+   "alt": "京都市立病院の建物",
+   "cap": "京都市立病院",
+   "by": "Abasaa",
+   "lic": "Public domain",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Kyoto_City_Hospital.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Kyoto_City_Hospital.JPG",
+   "title": "Kyoto City Hospital.JPG",
+   "year": 2013
+  }
+ ],
+ "kyoto/shibasu": [
+  {
+   "f": "kyoto-shibasu",
+   "alt": "京都市バスの車両",
+   "cap": "京都市バス",
+   "by": "ドルフィン大佐",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kyoto_City_Bus_3511.jpg",
+   "title": "Kyoto City Bus 3511.jpg",
+   "year": 2020
+  }
+ ],
+ "kyoto/gikai": [
+  {
+   "f": "kyoto-gikai",
+   "alt": "京都市役所の建物",
+   "cap": "京都市役所の本庁舎",
+   "by": "Jonashtand",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:202506_Kyoto_City_Hall_02.jpg",
+   "title": "202506 Kyoto City Hall 02.jpg",
+   "year": 2025
+  }
+ ],
+ "kyoto/muda": [
+  {
+   "f": "kyoto-muda",
+   "alt": "人でいっぱいの錦市場",
+   "cap": "観光客も多い、京都市の錦市場。大みそかの様子",
+   "by": "Nesnad",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nishiki_market_2024_Dec_31_various.jpeg",
+   "title": "Nishiki market 2024 Dec 31 various.jpeg",
+   "year": 2024
+  }
+ ],
+ "saitama/shinchosha": [
+  {
+   "f": "saitama-shinchosha",
+   "alt": "さいたま新都心の広場とビル",
+   "cap": "市役所が移る予定の、さいたま新都心",
+   "by": "掬茶",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Saitama_Shintoshin_20151101,_003.jpg",
+   "title": "Saitama Shintoshin 20151101, 003.jpg",
+   "year": 2015
+  }
+ ],
+ "saitama/chikatetsu": [
+  {
+   "f": "saitama-chikatetsu",
+   "alt": "浦和美園駅の建物",
+   "cap": "いまの終点の浦和美園駅。ここから岩槻まで延ばす計画です",
+   "by": "LERK",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Saitama-railway-SR26-Urawa-misono-station-building-west-20230505-140909.jpg",
+   "title": "Saitama-railway-SR26-Urawa-misono-station-building-west-20230505-140909.jpg",
+   "year": 2023
+  }
+ ],
+ "saitama/kurashi": [
+  {
+   "f": "saitama-kurashi",
+   "alt": "大宮区役所の入り口の看板",
+   "cap": "さいたま市の区役所の1つ、大宮区役所",
+   "by": "Orataw Sharp Aquos U SHV37",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Omiya_ward_office_and_library(Entrance).jpg",
+   "title": "Omiya ward office and library(Entrance).jpg",
+   "year": 2019
+  }
+ ],
+ "kobe/gikai": [
+  {
+   "f": "kobe-gikai",
+   "alt": "神戸市役所の高い建物",
+   "cap": "神戸市役所",
+   "by": "Ogiyoshisan",
+   "lic": "Public domain",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Kobe_City_Hall_DSCN3055_20120610.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Kobe_City_Hall_DSCN3055_20120610.JPG",
+   "title": "Kobe City Hall DSCN3055 20120610.JPG",
+   "year": 2012
+  }
+ ],
+ "kobe/sannomiya": [
+  {
+   "f": "kobe-sannomiya",
+   "alt": "三ノ宮駅の北口",
+   "cap": "ビルを建て替える前の、JR三ノ宮駅の北口",
+   "by": "othree",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:JR_West_Sannomiya_Station_north_entrance_2014-04-21.jpg",
+   "title": "JR West Sannomiya Station north entrance 2014-04-21.jpg",
+   "year": 2014
+  }
+ ],
+ "kobe/kosodate": [
+  {
+   "f": "kobe-kosodate",
+   "alt": "緑色の神戸市営地下鉄の電車",
+   "cap": "高校生が通学にも使う、神戸市営地下鉄",
+   "by": "Jr223~commonswiki",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kobe_city_subway_6000_series.jpg",
+   "title": "Kobe city subway 6000 series.jpg",
+   "year": 2018
+  }
+ ],
+ "kobe/kobekatsu": [
+  {
+   "f": "kobe-kobekatsu",
+   "alt": "神戸市立原田中学校の門と校舎",
+   "cap": "神戸市立の中学校の1つ、原田中学校",
+   "by": "Bakkai",
+   "lic": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kobe_city_Harada_jhs.jpg",
+   "title": "Kobe city Harada jhs.jpg",
+   "year": 2008
+  }
+ ],
+ "setagaya/muda": [
+  {
+   "f": "setagaya-muda",
+   "alt": "建て替える前の世田谷区役所",
+   "cap": "建て替えが始まる前の世田谷区役所",
+   "by": "Wiiii",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Setagaya_Ward_Office_2009.jpg",
+   "title": "Setagaya Ward Office 2009.jpg",
+   "year": 2009
+  }
+ ],
+ "setagaya/gikai": [
+  {
+   "f": "setagaya-gikai",
+   "alt": "世田谷区役所の新しい東棟",
+   "cap": "建て替えで新しくできた、世田谷区役所の東棟",
+   "by": "Souka Kinmei",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E5%BD%B9%E6%89%80%E3%83%BB%E6%9D%B1%E6%A3%9F_East_Wing.jpg",
+   "title": "世田谷区役所・東棟 East Wing.jpg",
+   "year": 2024
+  }
+ ],
+ "setagaya/sanka": [
+  {
+   "f": "setagaya-sanka",
+   "alt": "人でいっぱいの世田谷のボロ市",
+   "cap": "世田谷のボロ市",
+   "by": "Abasaa",
+   "lic": "Public domain",
+   "licurl": "https://commons.wikimedia.org/wiki/File:2012_Setagaya_Boro-Ichi_02.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:2012_Setagaya_Boro-Ichi_02.JPG",
+   "title": "2012 Setagaya Boro-Ichi 02.JPG",
+   "year": 2012
+  }
+ ],
+ "setagaya/pay": [
+  {
+   "f": "setagaya-pay",
+   "alt": "人でにぎわう下北沢の商店街",
+   "cap": "世田谷区の、下北沢の商店街",
+   "by": "Aw1805",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shimokitazawa_Street_2015.jpg",
+   "title": "Shimokitazawa Street 2015.jpg",
+   "year": 2015
+  }
+ ],
+ "nerima/gikai": [
+  {
+   "f": "nerima-gikai",
+   "alt": "練馬区役所の高い建物",
+   "cap": "練馬区役所",
+   "by": "Asanagi",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Nerima_Ward_Office_2023-02-12.jpg",
+   "title": "Nerima Ward Office 2023-02-12.jpg",
+   "year": 2023
+  }
+ ],
+ "nerima/muda": [
+  {
+   "f": "nerima-muda",
+   "alt": "練馬区立美術館の建物",
+   "cap": "建て替えの計画が白紙になった、練馬区立美術館",
+   "by": "jmho",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Nerima_art_museum.JPG",
+   "title": "Nerima art museum.JPG",
+   "year": 2007
+  }
+ ],
+ "nerima/oedo": [
+  {
+   "f": "nerima-oedo",
+   "alt": "光が丘駅のホーム",
+   "cap": "いまの終点の、大江戸線の光が丘駅",
+   "by": "Nesnad",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hikarigaoka_Station_platforms_-_Jan_8_2022_various_12_34_15_523000.jpeg",
+   "title": "Hikarigaoka Station platforms - Jan 8 2022 various 12 34 15 523000.jpeg",
+   "year": 2022
+  }
+ ],
+ "ota/kamata": [
+  {
+   "f": "ota-kamata",
+   "alt": "蒲田駅の東口の広場",
+   "cap": "蒲田駅の東口",
+   "by": "Real Estate Japan",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:JR_Kamata_Station_East_Exit_2020-08-29.jpg",
+   "title": "JR Kamata Station East Exit 2020-08-29.jpg",
+   "year": 2020
+  }
+ ],
+ "ota/gikai": [
+  {
+   "f": "ota-gikai",
+   "alt": "大田区役所の建物",
+   "cap": "大田区役所",
+   "by": "た！",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:OtaCityOffice.jpg",
+   "title": "OtaCityOffice.jpg",
+   "year": 2009
+  }
+ ],
+ "ota/shinkukosen": [
+  {
+   "f": "ota-shinkukosen",
+   "alt": "京急蒲田駅のホーム",
+   "cap": "新しい線でつなぐ計画の、京急蒲田駅",
+   "by": "Rsa",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Keikyu_Kamata_station_Platform_1-3_20130330.jpg",
+   "title": "Keikyu Kamata station Platform 1-3 20130330.jpg",
+   "year": 2013
+  }
+ ],
+ "ota/bosai": [
+  {
+   "f": "ota-bosai",
+   "alt": "コンクリートの岸にはさまれた呑川",
+   "cap": "大田区を流れる呑川",
+   "by": "GanMed64",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nomikawa,_Ikegami_1-Ch%C5%8Dme_(a).jpg",
+   "title": "Nomikawa, Ikegami 1-Chōme (a).jpg",
+   "year": 2011
+  }
+ ],
+ "edogawa/shinchosha": [
+  {
+   "f": "edogawa-shinchosha",
+   "alt": "船堀駅とタワーホール船堀",
+   "cap": "区役所が移る予定の、船堀駅の前",
+   "by": "しんぎんぐきゃっと",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Funabori_Tower_and_Funabori_station.jpg",
+   "title": "Funabori Tower and Funabori station.jpg",
+   "year": 2021
+  }
+ ],
+ "edogawa/shisetsu": [
+  {
+   "f": "edogawa-shisetsu",
+   "alt": "江戸川区の陸上競技場",
+   "cap": "球技場に建て替える計画の、いまの陸上競技場",
+   "by": "WAKA77",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Edogawa_Stadium_1.JPG",
+   "title": "Edogawa Stadium 1.JPG",
+   "year": 2011
+  }
+ ],
+ "koto/toyosu": [
+  {
+   "f": "koto-toyosu",
+   "alt": "有楽町線の豊洲駅のホーム",
+   "cap": "有楽町線の豊洲駅。ここから住吉まで線路をのばす計画です",
+   "by": "ほくほく超高速進行",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Toyosu_Y_track_1.jpg",
+   "title": "Toyosu Y track 1.jpg",
+   "year": 2024
+  }
+ ],
+ "koto/bus": [
+  {
+   "f": "koto-bus",
+   "alt": "ゆりかもめの新豊洲駅のあたり",
+   "cap": "BRTの停留所ができる、新豊洲。写真はゆりかもめの駅",
+   "by": "江戸村のとくぞう",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shin-Toyosu_Station_2019a.jpg",
+   "title": "Shin-Toyosu Station 2019a.jpg",
+   "year": 2019
+  }
+ ],
+ "koto/gikai": [
+  {
+   "f": "koto-gikai",
+   "alt": "江東区役所の建物",
+   "cap": "江東区役所",
+   "by": "Waka77",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Koto_Ward_Office.JPG",
+   "title": "Koto Ward Office.JPG",
+   "year": 2011
+  }
+ ],
+ "minato/gikai": [
+  {
+   "f": "minato-gikai",
+   "alt": "港区役所の建物",
+   "cap": "港区役所",
+   "by": "Rs1421",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Minato-Ward-Office-Tokyo-01.jpg",
+   "title": "Minato-Ward-Office-Tokyo-01.jpg",
+   "year": 2012
+  }
+ ],
+ "n/furusato-hiroba": [
+  {
+   "f": "n-furusato-hiroba",
+   "alt": "佐倉ふるさと広場の風車",
+   "cap": "ふるさと広場の風車",
+   "by": "jofutsu",
+   "lic": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Netherland_Windmill_(Sakura_Furusato_Square)_-_panoramio_-_jofutsu.jpg",
+   "title": "Netherland Windmill (Sakura Furusato Square) - panoramio - jofutsu.jpg",
+   "year": 2008
+  }
+ ],
+ "n/keisei-unchin": [
+  {
+   "f": "n-keisei-unchin",
+   "alt": "京成佐倉駅の北口",
+   "cap": "京成佐倉駅の北口",
+   "by": "Archiroid21",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Keisei_Sakura_Station_north_2024.jpg",
+   "title": "Keisei Sakura Station north 2024.jpg",
+   "year": 2024
+  }
+ ],
+ "n/inbanuma-mizukusa": [
+  {
+   "f": "n-inbanuma-mizukusa",
+   "alt": "印旛沼の水面",
+   "cap": "印旛沼。印西市の側から見たところ",
+   "by": "EXECUTOR",
+   "lic": "Public domain",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Lake_Inba.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_Inba.JPG",
+   "title": "Lake Inba.JPG",
+   "year": 2015
+  }
+ ],
+ "n/nenmatsu-shiyakusho": [
+  {
+   "f": "n-nenmatsu-shiyakusho",
+   "alt": "佐倉市役所の建物",
+   "cap": "佐倉市役所",
+   "by": "Higa4",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Sakura_City_Hall_(Chiba)_03.jpg",
+   "title": "Sakura City Hall (Chiba) 03.jpg",
+   "year": 2024
+  }
+ ],
+ "nagareyama/bus": [
+  {
+   "f": "nagareyama-bus",
+   "alt": "流山ぐりーんバスの車両",
+   "cap": "流山ぐりーんバス",
+   "by": "Suikotei",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagareyama_Green_Bus_01.jpg",
+   "title": "Nagareyama Green Bus 01.jpg",
+   "year": 2019
+  }
+ ],
+ "nagareyama/hito": [
+  {
+   "f": "nagareyama-hito",
+   "alt": "建物ができていく流山おおたかの森駅のまわり",
+   "cap": "まちづくりが進む、流山おおたかの森駅のまわり",
+   "by": "QBK",
+   "lic": "Public domain",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Otakanomori-tx-grandavenue-and-lifegarden.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Otakanomori-tx-grandavenue-and-lifegarden.jpg",
+   "title": "Otakanomori-tx-grandavenue-and-lifegarden.jpg",
+   "year": 2007
+  }
+ ],
+ "nagareyama/gesui": [
+  {
+   "f": "nagareyama-gesui",
+   "alt": "絵の入ったマンホールのふた",
+   "cap": "流山市のマンホールのふた",
+   "by": "Nako",
+   "lic": "CC BY-SA 2.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Manhole_cover_in_Nagareyama_City,_Chiba_Prefecture;_March_2018_(01).jpg",
+   "title": "Manhole cover in Nagareyama City, Chiba Prefecture; March 2018 (01).jpg",
+   "year": 2018
+  }
+ ],
+ "inzai/bus": [
+  {
+   "f": "inzai-bus",
+   "alt": "印西市ふれあいバスの車両",
+   "cap": "印西市ふれあいバス",
+   "by": "Suikotei",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Inzai_City_Fureai_Bus.jpg",
+   "title": "Inzai City Fureai Bus.jpg",
+   "year": 2019
+  }
+ ],
+ "inzai/datacenter": [
+  {
+   "f": "inzai-datacenter",
+   "alt": "BIG HOPの広場と観覧車",
+   "cap": "記事に出てくる、印西牧の原のお店の集まり「BIG HOP」",
+   "by": "Xser21",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BIG_HOP_Garden_Mall_Inzai2.jpg",
+   "title": "BIG HOP Garden Mall Inzai2.jpg",
+   "year": 2019
+  }
+ ],
+ "inzai/hito": [
+  {
+   "f": "inzai-hito",
+   "alt": "千葉ニュータウン中央駅のまわりの街並み",
+   "cap": "千葉ニュータウン中央駅のまわり",
+   "by": "Unaaari",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E8%91%89%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%BF%E3%82%A6%E3%83%B3%E4%B8%AD%E5%A4%AE%E9%A7%85%E5%91%A8%E8%BE%BA.JPG",
+   "title": "千葉ニュータウン中央駅周辺.JPG",
+   "year": 2012
+  }
+ ],
+ "akashi/bus": [
+  {
+   "f": "akashi-bus",
+   "alt": "Tacoバスの車両",
+   "cap": "明石市のTacoバス",
+   "by": "KishujiRapid",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Taco_Bus_31784_at_Okubo_Station.JPG",
+   "title": "Taco Bus 31784 at Okubo Station.JPG",
+   "year": 2015
+  }
+ ],
+ "akashi/hito": [
+  {
+   "f": "akashi-hito",
+   "alt": "大漁旗が並ぶ魚の棚商店街",
+   "cap": "明石市の魚の棚商店街。年末の様子",
+   "by": "松岡明芳",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Akashi-uontana,2010%E5%B9%B4%E6%9C%AB-%E9%AD%9A%E3%81%AE%E6%A3%9A%E5%95%86%E5%BA%97%E8%A1%97_DSCF0215.JPG",
+   "title": "Akashi-uontana,2010年末-魚の棚商店街 DSCF0215.JPG",
+   "year": 2010
+  }
+ ],
+ "akashi/suido": [
+  {
+   "f": "akashi-suido",
+   "alt": "夕方の明石川の河口",
+   "cap": "明石川の河口",
+   "by": "藤谷良秀",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Akashi_river.jpg",
+   "title": "Akashi river.jpg",
+   "year": 2016
+  }
+ ],
+ "fukutsu/bus": [
+  {
+   "f": "fukutsu-bus",
+   "alt": "ふくつミニバスの車両",
+   "cap": "福津市のふくつミニバス",
+   "by": "Muyo",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fukutsu_Mini_bus03.jpg",
+   "title": "Fukutsu Mini bus03.jpg",
+   "year": 2016
+  }
+ ],
+ "fukutsu/ooame": [
+  {
+   "f": "fukutsu-ooame",
+   "alt": "田んぼの中の新原・奴山古墳群",
+   "cap": "大雨で被害を受けた、世界遺産の新原・奴山古墳群。被害の前の写真です",
+   "by": "Heartoftheworld",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shinbaru-Nuyama_Necropolis_20161014.jpg",
+   "title": "Shinbaru-Nuyama Necropolis 20161014.jpg",
+   "year": 2016
+  }
+ ],
+ "nagasaki/suido": [
+  {
+   "f": "nagasaki-suido",
+   "alt": "草におおわれた本河内高部ダム",
+   "cap": "長崎市の水をためてきた、本河内高部ダムの古い部分",
+   "by": "河川一等兵",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:42-%E9%95%B7%E5%B4%8E%E3%83%BB%E6%9C%AC%E6%B2%B3%E5%86%85%E9%AB%98%E9%83%A8%E3%83%80%E3%83%A0%EF%BC%88%E6%97%A7%EF%BC%89.JPG",
+   "title": "42-長崎・本河内高部ダム（旧）.JPG",
+   "year": 2008
+  }
+ ],
+ "nagasaki/bunka": [
+  {
+   "f": "nagasaki-bunka",
+   "alt": "前の長崎市公会堂",
+   "cap": "いまはなくなった、前の長崎市公会堂",
+   "by": "ぱちょぴ（投稿者）撮影",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagasaki_Civic_Auditorium_2010.jpg",
+   "title": "Nagasaki Civic Auditorium 2010.jpg"
+  }
+ ],
+ "nagasaki/bus": [
+  {
+   "f": "nagasaki-bus",
+   "alt": "長崎バスの新地ターミナル",
+   "cap": "長崎バスの新地ターミナル",
+   "by": "Marine-Blue",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagasaki_bus_Shinchi_terminal.JPG",
+   "title": "Nagasaki bus Shinchi terminal.JPG",
+   "year": 2012
+  }
+ ],
+ "nagasaki/koreikotsu": [
+  {
+   "f": "nagasaki-koreikotsu",
+   "alt": "長崎の路面電車",
+   "cap": "長崎の路面電車",
+   "by": "Jakub Hałun",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nagasaki_Electric_Tramway_Type_360,_20240814_0801_3179.jpg",
+   "title": "Nagasaki Electric Tramway Type 360, 20240814 0801 3179.jpg",
+   "year": 2024
+  }
+ ],
+ "nagasaki/ryokin": [
+  {
+   "f": "nagasaki-ryokin",
+   "alt": "高い所から見た長崎の港と街",
+   "cap": "グラバー園の近くから見た長崎のまち",
+   "by": "Jakub Hałun",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:View_of_Nagasaki_from_the_Glover_Sky_Road,_20240814_1623_3497.jpg",
+   "title": "View of Nagasaki from the Glover Sky Road, 20240814 1623 3497.jpg",
+   "year": 2024
+  }
+ ],
+ "takarazuka/byoin": [
+  {
+   "f": "takarazuka-byoin",
+   "alt": "宝塚市立病院の建物",
+   "cap": "いまの宝塚市立病院",
+   "by": "KishujiRapid",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Takarazuka_City_Hospital.JPG",
+   "title": "Takarazuka City Hospital.JPG",
+   "year": 2012
+  }
+ ],
+ "takarazuka/onsen": [
+  {
+   "f": "takarazuka-onsen",
+   "alt": "旧ナチュールスパ宝塚の建物",
+   "cap": "休む前の、ナチュールスパ宝塚",
+   "by": "もんじゃ",
+   "lic": "Public domain",
+   "licurl": "https://commons.wikimedia.org/wiki/File:%E3%83%8A%E3%83%81%E3%83%A5%E3%83%BC%E3%83%AB%E3%82%B9%E3%83%91%E5%AE%9D%E5%A1%9A.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%8A%E3%83%81%E3%83%A5%E3%83%BC%E3%83%AB%E3%82%B9%E3%83%91%E5%AE%9D%E5%A1%9A.JPG",
+   "title": "ナチュールスパ宝塚.JPG",
+   "year": 2010
+  }
+ ],
+ "takarazuka/ryokin": [
+  {
+   "f": "takarazuka-ryokin",
+   "alt": "手塚治虫記念館の建物",
+   "cap": "3月から料金が上がる、手塚治虫記念館",
+   "by": "Asturio Cantabrio",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Osamu_Tezuka_Manga_Museum_ac_(1).jpg",
+   "title": "Osamu Tezuka Manga Museum ac (1).jpg",
+   "year": 2023
+  }
+ ],
+ "ken/hyogo/daigaku-kouka": [
+  {
+   "f": "ken-hyogo-daigaku-kouka",
+   "alt": "兵庫県立大学の建物",
+   "cap": "兵庫県立大学の姫路のキャンパス",
+   "by": "663highland",
+   "lic": "CC BY 2.5",
+   "licurl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:University_of_Hyogo01s3200.jpg",
+   "title": "University of Hyogo01s3200.jpg",
+   "year": 2007
+  }
+ ],
+ "ken/tokyo/kosodate-kouka": [
+  {
+   "f": "ken-tokyo-kosodate-kouka",
+   "alt": "東京都庁の高い建物",
+   "cap": "東京都庁",
+   "by": "Kakidai",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Tokyo_Metropolitan_Government_Building_No.1.jpg",
+   "title": "2024 Tokyo Metropolitan Government Building No.1.jpg",
+   "year": 2024
+  }
+ ],
+ "minato/kouka": [
+  {
+   "f": "minato-kouka",
+   "alt": "夜の六本木を走るちぃばす",
+   "cap": "港区の小さなバス、ちぃばす",
+   "by": "Comyu",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fuji_Express_T1072_Chii-Bus_Azabu_Route_at_Roppongi_Hills.jpg",
+   "title": "Fuji Express T1072 Chii-Bus Azabu Route at Roppongi Hills.jpg",
+   "year": 2011
   }
  ]
 }
