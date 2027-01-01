@@ -842,6 +842,19 @@
    "year": 2011
   }
  ],
+ "saitama/gikai": [
+  {
+   "f": "saitama-gikai",
+   "alt": "さいたま市役所の建物",
+   "cap": "さいたま市役所",
+   "by": "No machine-readable author provided. SKD assumed (based on c",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E5%B8%82%E5%BD%B9%E6%89%802.jpg",
+   "title": "さいたま市役所2.jpg",
+   "year": 2005
+  }
+ ],
  "minato/gikai": [
   {
    "f": "minato-gikai",
@@ -853,19 +866,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:Minato-Ward-Office-Tokyo-01.jpg",
    "title": "Minato-Ward-Office-Tokyo-01.jpg",
    "year": 2012
-  }
- ],
- "n/furusato-hiroba": [
-  {
-   "f": "n-furusato-hiroba",
-   "alt": "佐倉ふるさと広場の風車",
-   "cap": "ふるさと広場の風車",
-   "by": "jofutsu",
-   "lic": "CC BY 3.0",
-   "licurl": "https://creativecommons.org/licenses/by/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Netherland_Windmill_(Sakura_Furusato_Square)_-_panoramio_-_jofutsu.jpg",
-   "title": "Netherland Windmill (Sakura Furusato Square) - panoramio - jofutsu.jpg",
-   "year": 2008
   }
  ],
  "n/keisei-unchin": [
@@ -1015,7 +1015,7 @@
   {
    "f": "akashi-suido",
    "alt": "夕方の明石川の河口",
-   "cap": "明石川の河口",
+   "cap": "明石川の河口。市は、明石川浄水場をやめる考えです",
    "by": "藤谷良秀",
    "lic": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1040,7 +1040,7 @@
  "fukutsu/ooame": [
   {
    "f": "fukutsu-ooame",
-   "alt": "田んぼの中の新原・奴山古墳群",
+   "alt": "草の原にある新原・奴山古墳群",
    "cap": "大雨で被害を受けた、世界遺産の新原・奴山古墳群。被害の前の写真です",
    "by": "Heartoftheworld",
    "lic": "CC BY-SA 4.0",
@@ -1048,6 +1048,162 @@
    "page": "https://commons.wikimedia.org/wiki/File:Shinbaru-Nuyama_Necropolis_20161014.jpg",
    "title": "Shinbaru-Nuyama Necropolis 20161014.jpg",
    "year": 2016
+  }
+ ],
+ "fukutsu/hito": [
+  {
+   "f": "fukutsu-hito",
+   "alt": "宮地嶽神社の石段から見た、海へのびる道",
+   "cap": "宮地嶽神社の石段から見た福津市",
+   "by": "Naokijp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Miyajidake-jinja_Sando_001.jpg",
+   "title": "Miyajidake-jinja Sando 001.jpg",
+   "year": 2021
+  }
+ ],
+ "fukutsu/gakko": [
+  {
+   "f": "fukutsu-gakko",
+   "alt": "福間中学校の校舎",
+   "cap": "福津市立福間中学校",
+   "by": "hyolee2",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fukutsu_Fukuma_Junior_High_School.JPG",
+   "title": "Fukutsu Fukuma Junior High School.JPG",
+   "year": 2024
+  }
+ ],
+ "naha/byoin": [
+  {
+   "f": "naha-byoin",
+   "alt": "建てかえる前の那覇市立病院",
+   "cap": "建てかえる前の、古い那覇市立病院",
+   "by": "Ray_go",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Naha_City_Hospital.jpg",
+   "title": "Naha City Hospital.jpg",
+   "year": 2008
+  }
+ ],
+ "naha/ryokin": [
+  {
+   "f": "naha-ryokin",
+   "alt": "那覇文化芸術劇場なはーとの建物",
+   "cap": "那覇文化芸術劇場なはーと",
+   "by": "Kugel~commonswiki",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Naha_Cultural_Arts_Theater_NAHArt_202202.jpg",
+   "title": "Naha Cultural Arts Theater NAHArt 202202.jpg",
+   "year": 2022
+  }
+ ],
+ "naha/shukuhaku": [
+  {
+   "f": "naha-shukuhaku",
+   "alt": "那覇の国際通り",
+   "cap": "観光の中心の、国際通り",
+   "by": "Kugel~commonswiki",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Naha_Kokusai_Street_202005_05.jpg",
+   "title": "Naha Kokusai Street 202005 05.jpg",
+   "year": 2020
+  }
+ ],
+ "naha/kurashi": [
+  {
+   "f": "naha-kurashi",
+   "alt": "段々の形をした那覇市役所の建物",
+   "cap": "那覇市役所",
+   "by": "地図帳",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:New_Naha_City_Hall_2013.JPG",
+   "title": "New Naha City Hall 2013.JPG",
+   "year": 2013
+  }
+ ],
+ "tottori/eki": [
+  {
+   "f": "tottori-eki",
+   "alt": "鳥取駅の北口",
+   "cap": "作りかえる計画がある、鳥取駅の北口",
+   "by": "Asturio Cantabrio",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tottori_Station_north_side_ac.jpg",
+   "title": "Tottori Station north side ac.jpg",
+   "year": 2020
+  }
+ ],
+ "tottori/bus": [
+  {
+   "f": "tottori-bus",
+   "alt": "100円循環バス「くる梨」の車両",
+   "cap": "100円循環バス「くる梨」",
+   "by": "Cassiopeia sweet",
+   "lic": "Public domain",
+   "licurl": "https://commons.wikimedia.org/wiki/File:BDG-HX6JLAE_NikkoTottori_Kururi.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BDG-HX6JLAE_NikkoTottori_Kururi.jpg",
+   "title": "BDG-HX6JLAE NikkoTottori Kururi.jpg",
+   "year": 2010
+  }
+ ],
+ "tottori/kurashi": [
+  {
+   "f": "tottori-kurashi",
+   "alt": "鳥取市役所の本庁舎",
+   "cap": "鳥取市役所の本庁舎",
+   "by": "Phronimoi",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tottori_City_Hall_Main_Building_(2019)_-01.jpg",
+   "title": "Tottori City Hall Main Building (2019) -01.jpg",
+   "year": 2019
+  }
+ ],
+ "higashikawa/mizu": [
+  {
+   "f": "higashikawa-mizu",
+   "alt": "雪の残る旭岳",
+   "cap": "町の地下水のもとになる、旭岳の雪",
+   "by": "Tzu-hsun, Hsu",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Remote_views_of_Mount_Asahi_from_Tsudatami.jpg",
+   "title": "Remote views of Mount Asahi from Tsudatami.jpg",
+   "year": 2010
+  }
+ ],
+ "kotoura/kosodate": [
+  {
+   "f": "kotoura-kosodate",
+   "alt": "浦安小学校の校舎",
+   "cap": "琴浦町立浦安小学校",
+   "by": "KASEI",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kotoura_town_Urayasu_elementary_school.jpg",
+   "title": "Kotoura town Urayasu elementary school.jpg",
+   "year": 2013
+  }
+ ],
+ "kotoura/kotsu": [
+  {
+   "f": "kotoura-kotsu",
+   "alt": "浦安駅の駅舎",
+   "cap": "琴浦町の浦安駅",
+   "by": "Saigen Jiro",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Urayasu_Station_(Tottori),_ekisha-2.jpg",
+   "title": "Urayasu Station (Tottori), ekisha-2.jpg",
+   "year": 2023
   }
  ],
  "nagasaki/suido": [
@@ -1190,6 +1346,58 @@
    "page": "https://commons.wikimedia.org/wiki/File:Fuji_Express_T1072_Chii-Bus_Azabu_Route_at_Roppongi_Hills.jpg",
    "title": "Fuji Express T1072 Chii-Bus Azabu Route at Roppongi Hills.jpg",
    "year": 2011
+  }
+ ],
+ "kotoura/sanka": [
+  {
+   "f": "kotoura-sanka",
+   "alt": "琴浦町役場の建物と看板",
+   "cap": "琴浦町役場の本庁舎",
+   "by": "Phronimoi",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kotoura_town_office.jpg",
+   "title": "Kotoura town office.jpg",
+   "year": 2014
+  }
+ ],
+ "edogawa/gikai": [
+  {
+   "f": "edogawa-gikai",
+   "alt": "江戸川区役所の建物",
+   "cap": "江戸川区役所",
+   "by": "あばさー",
+   "lic": "Public domain",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Edogawa_Ward_Office.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Edogawa_Ward_Office.JPG",
+   "title": "Edogawa Ward Office.JPG",
+   "year": 2010
+  }
+ ],
+ "adachi/gikai": [
+  {
+   "f": "adachi-gikai",
+   "alt": "夕方の足立区役所の建物",
+   "cap": "夕方の足立区役所",
+   "by": "Nesnad",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Adachi_city_hall_2015_11_28.jpg",
+   "title": "Adachi city hall 2015 11 28.jpg",
+   "year": 2015
+  }
+ ],
+ "n/furusato-hiroba": [
+  {
+   "f": "n-furusato-hiroba",
+   "alt": "ヒマワリと、佐倉ふるさと広場の風車",
+   "cap": "佐倉ふるさと広場の風車",
+   "by": "タマジョン",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%AA%E3%83%BC%E3%83%95%E3%83%87.jpg",
+   "title": "リーフデ.jpg",
+   "year": 2025
   }
  ]
 }
