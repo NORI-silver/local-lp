@@ -522,7 +522,7 @@ def suido():
     ME={'kawasaki':'2027年4月に平均11%、2028年4月に、いまより平均22%上げることが決まった','nagasaki':'<a href="/nagasaki/suido/">2029年4月から平均12.27%上げる案</a>','kotoura':'<a href="/kotoura/suido/">平均30%上げる案。1月7日まで意見を募集</a>','kobe':'2024年10月に上げた','yokohama':'2021年7月に上げた','sakura':'2022年4月に上げた','takarazuka':'2024年4月に上げた'}
     KU_=[k for k,v in shigoto.D.items() if v[0].endswith('区')];ot=[]
     for k,v in shigoto.D.items():
-        if k in KU_:continue
+        if k in KU_ or k=='higashikawa':continue
         r=next(r for r in R if r[1]==KUMI.get(v[0],v[0]) and KEN.get(v[0],r[0])==r[0]);ot.append((r,f'<a href="/{k}/">{v[0]}</a>'))
     t=f('東京都');ot.append((t,'東京23区'));ot.sort(key=lambda x:x[0][2])
     ug=''.join(f'<li><b>{shigoto.D[k][0]}</b>：{b}</li>' for k,b in ME.items());ot=table([['まち','月10立方メートル','10年前'],*[[a,f'<b>{y(r[2])}</b>',y(r[3])] for r,a in ot]],'num')
@@ -536,7 +536,7 @@ def suido():
 <p>水道は、電気や携帯電話のように、会社を選んで変えることができません。住む場所で、料金が決まります。</p>
 <h2>あなたのまちの水道は、いくら？</h2>
 <form class="mf" id="sf" role="search" hidden><label>まちの名前<input type="search" name="q" placeholder="例：佐倉" autocomplete="off" enterkeyhint="search"></label></form><p class="cnt" id="sc" role="status"></p><div id="sl"></div>
-<p class="n">2024年度の終わり（2025年3月）の額で、消費税こみです。その後に値上げしたまちもあります。いまの額は、まちの水道のページで確かめてください。</p>
+<p class="n">2024年度の終わり（2025年3月）の額で、消費税こみです。その後に値上げしたまちもあります。いまの額は、まちの水道のページで確かめてください。上水道のない<a href="/higashikawa/mizu/">北海道東川町</a>は、入っていません。</p>
 <h2>なぜ、まちでちがう？</h2>
 <p>水道は、税金ではなく、使う人の料金でまかなうのが基本です。まちごとに、かかった費用をその水道を使う人で分けます。だから、費用と人数で、料金が変わります。</p>
 <h3>理由1：1人が支える管の長さがちがう</h3>
