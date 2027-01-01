@@ -122,6 +122,9 @@
     k.forEach(function(x){
       var li = el("li", "card t-" + id(x.k)), a = el("a"), p = el("span", "pic"), t = el("span", "tx"), g = el("span", "tags");
       a.href = x.u; if (id(x.i)) p.append(pic(x.i, 150));
+      // 記事ごとの絵。名前はURLから決まる。なければテーマの絵のまま
+      var q = el("img"); q.width = q.height = 150; q.alt = "";
+      q.onload = function(){ p.textContent = ""; p.append(q); }; q.src = "/assets/icon/" + x.u.replace(/^\/|\/$/g, "").replace(/\//g, "-") + ".svg";
       if (x.c) { g.append(el("span", "ct", x.c)); t.append(g); }
       t.append(el("b", "", x.t)); a.append(p, t); li.append(a, heart(x)); u2.append(li);
     });

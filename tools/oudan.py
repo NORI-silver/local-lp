@@ -2,7 +2,7 @@
 記事を足すときは、page を返す関数を作って ARTS に足す。一覧（/oudan/）とトップの入口には自動で入る。MORE は、横断して比べるほかのページへの入口。
 議員の給料の数字は tools/data/hoshu.json（tools/hoshu_data.py で作る）。記事のあるまちの「いまの額」は tools/shigoto.py の D から読む。"""
 import json,os
-import ranking,seisan,shigoto,dx
+import ranking,seisan,shigoto,dx,kiji
 from layout import table,bars,crumbs,with_toc,jd,img
 HERE=os.path.dirname(os.path.abspath(__file__));CHECKED='2026-12-26'
 J=json.load(open(HERE+'/data/hoshu.json'));R=J['rows'];N=len(R);A=J['avg']
@@ -750,13 +750,13 @@ MORE=[('/kyuyo/',f'市長と議員の給与、仕事に見合ってる？',f'{le
 def client():
     return json.dumps([[ranking.PREF[r[1]-1],r[2],r[3][0],r[3][-1],r[4][0],r[4][-1],round(nen(r,0)/1e4),round(nen(r,-1)/1e4)] for r in R],ensure_ascii=False,separators=(',',':'))
 def cards(more=MORE,n=None):
-    f=lambda u,t,d,i:f'<li class="card t-katsuyaku"><a href="{u}"><span class="pic">{img(i,150)}</span><span class="tx"><b>{t}</b><span class="ex">{d}</span></span></a></li>'
-    return '<ul class="cards">'+''.join(f(f'/oudan/{a["slug"]}/',a['title'],a['ex'],a['icon']) for a in ARTS[:n])+''.join(f(*x) for x in more)+'</ul>'
+    f=lambda u,t,d,i:f'<li class="card t-katsuyaku"><a href="{u}"><span class="pic">{i}</span><span class="tx"><b>{t}</b><span class="ex">{d}</span></span></a></li>'
+    return '<ul class="cards">'+''.join(f(f'/oudan/{a["slug"]}/',a['title'],a['ex'],kiji.thumb('/oudan/'+a['slug']+'/')) for a in ARTS[:n])+''.join(f(*x[:3],img(x[3],150)) for x in more)+'</ul>'
 def pages():
     bc=[('トップ','/'),('全国のまちを見わたす',None)]
     yield ('/oudan/','全国のまちを見わたす｜まちの今','1つのまちだけでは見えない、全国の市区町村に共通する動きと、考えたい問いをまとめた記事の一覧です。',f"""<div class="head hr"><div class="w">{crumbs(bc)}<div class="in"><div class="themehead"><h1>全国のまちを見わたす</h1><p>1つのまちだけを見ていると、「うちだけの話」なのか「どこでも起きていること」なのか、わかりません。まちを並べて見えた動きと、考えたい問いを書いています。</p></div></div></div></div><div class="w" style="padding-top:32px">{cards()}</div>""",None,max(a.get("date",CHECKED) for a in ARTS),bc)
     for a in ARTS:
         bc=[('トップ','/'),('全国のまちを見わたす','/oudan/'),(a['title'],None)]
-        yield (f'/oudan/{a["slug"]}/',a['title']+'｜まちの今',a['desc'],f"""<article class="t-katsuyaku"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{img(a["icon"],150)}<header class="ah"><h1>{a["title"]}</h1><p class="n"><time datetime="{a.get("date",CHECKED)}">{jd(a.get("date",CHECKED))}</time>に確認</p></header></div></div></div>
+        yield (f'/oudan/{a["slug"]}/',a['title']+'｜まちの今',a['desc'],f"""<article class="t-katsuyaku"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{kiji.hero("/oudan/"+a["slug"]+"/")}<header class="ah"><h1>{a["title"]}</h1><p class="n"><time datetime="{a.get("date",CHECKED)}">{jd(a.get("date",CHECKED))}</time>に確認</p></header></div></div></div>
 <div class="w read"><div class="intro"><p class="ld">{a["lead"]}</p><div class="sum"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div></div>{a["toc"]}<div class="main"><div class="body">{a["body"]}<p><a class="go" href="{a["go"][0]}">{a["go"][1]}</a></p></div>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{n}</a></li>' for n,u in a["src"])}</ul><p class="n">公表された資料をもとに、AIが書いた記事です。まちごとの動きの資料は、各まちの記事にのせています。</p></section></div></div></article>{a["js"]}""",a.get("date",CHECKED),a.get("date",CHECKED),bc)

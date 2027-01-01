@@ -1,7 +1,7 @@
 """ページの部品。shell の town は「番号|名前|都道府県|記事のあるまちのid」（最近見たまちと保存に使う）。見た目は tools/assets/style.css、テーマと自治体の選択は tools/assets/pick.js。"""
 import datetime,html,json,re
 from art import img,CITY_COLOR
-import shashin
+import shashin,kiji
 HOST='local.shiokonbu.com';NAME='まちの今'
 # id: (名前, 説明)。色は style.css の .t-<id>
 THEMES={
@@ -60,9 +60,8 @@ def cicon(i,n,c=''):
     """まちの小さな絵。白い絵も見えるように、まちの色の丸に置く"""
     return img('c-'+i,n,('cc '+c).strip()).replace('<img ',f'<img{citybg(i)} ')
 def card(a,city=True,theme=True,ex=None):
-    """画像が主役のカード。theme=False のときは、まちの写真（なければ絵）を大きく出す。city と theme の両方を出すときは、まちの絵を小さく添える。"""
-    cc="c-"+a["cid"]
-    pic=(f'<span class="pic">{img(a["theme"],150)}{cicon(a["cid"],44,"ci") if city else ""}' if theme else f'<span class="pic"{citybg(a["cid"])}>{shashin.pic(a["cid"]) or img(cc,150)}')+(f'<span class="when">{a["when"]}</span>' if a.get('when') else '')+'</span>'
+    """画像が主役のカード。画像は記事ごとに違う写真か絵（kiji.py）。theme=False のときは地の色をまちの色にする。city と theme の両方を出すときは、まちの絵を小さく添える。"""
+    pic=(f'<span class="pic">{kiji.thumb(a["u"])}{cicon(a["cid"],44,"ci") if city else ""}' if theme else f'<span class="pic"{citybg(a["cid"])}>{kiji.thumb(a["u"])}')+(f'<span class="when">{a["when"]}</span>' if a.get('when') else '')+'</span>'
     return (f'<li class="card t-{a["theme"]}" data-theme="{a["theme"]}" data-city="{a["cid"]}"'+(f' data-until="{a["until"]}"' if a.get('until') else '')+
       f'><a href="{a["u"]}">{pic}<span class="tx"><span class="tags">{f"<span class=ct>{a['city']}</span>" if city else ""}{tag(a["theme"]) if theme else ""}</span><b>{a["title"]}</b><span class="ex">{ex or a["lead"]}</span></span></a></li>')
 def cards(l,city=True,theme=True):return f'<ul class="cards">{"".join(card(a,city,theme) for a in l)}</ul>'

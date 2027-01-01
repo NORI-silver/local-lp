@@ -18,4 +18,4 @@ def hero(i,alt):
     return f'<figure class="hp">{pic(i,True)}<figcaption>{by(i)}</figcaption></figure>' if i in S else alt
 def credits(names):
     e=html.escape
-    return '<h2 id="shashin">まちの写真について</h2><p>まちの写真は、Wikimedia Commonsで公開されているものを、大きさを変え、切り抜いて使っています。撮った人と使用条件は次のとおりです。「CC BY-SA」の写真は、切り抜いたものも同じ条件で使えます。いまの景色とは違うことがあります。</p><ul>'+''.join(f'<li>{names[i]}：{e(x["alt"])}。{by(i)[3:]}</li>' for i,x in S.items() if i in names)+'</ul>'
+    return '<h2 id="shashin">まちの写真について</h2><p>まちの写真は、Wikimedia Commonsで公開されているものを、大きさを変え、切り抜いて使っています。撮った人と使用条件は次のとおりです。「CC BY-SA」の写真は、切り抜いたものも同じ条件で使えます。いまの景色とは違うことがあります。</p><p>記事の中の写真も、Wikimedia Commonsのものを同じように切り抜いて使い、撮った人と使用条件を、それぞれの写真の下に書いています。記事ごとの小さな絵は、Microsoftの<a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a>（<a href="/assets/icon/LICENSE.txt">MIT License</a>）です。</p><ul>'+''.join(f'<li>{names[i]}：{e(x["alt"])}。{by(i)[3:]}</li>' for i,x in S.items() if i in names)+'</ul>'

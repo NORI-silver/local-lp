@@ -7,7 +7,7 @@ import art
 from cities import CITIES
 import okane,ranking,machi,suii,ken
 import yosoku
-import shigoto,zentai,chizu,shashin
+import shigoto,zentai,chizu,shashin,kiji
 import oudan,seisan
 from ken_kiji import KEN
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/local-out'
@@ -66,12 +66,12 @@ for k,(n,d) in THEMES.items():
 # ---- 記事
 KURABERU=f'<p><a class="go" href="/kyuyo/">{len(shigoto.D)}のまちの給与と仕事を比べる</a></p><p><a href="/oudan/giin-kyuyo/">議員の給料は、全国で上がっている？</a></p>'
 for a in ALL:
-    c=BY[a['cid']];n=THEMES[a['theme']][0];zb={x['slug']:x for x in c['arts']};toc,body=with_toc(a['body']+zentai.tail(c['id'],a['slug'],zb));bc=[('トップ','/'),(c['name'],f'/{c["id"]}/'),(a['title'],None)]
+    c=BY[a['cid']];n=THEMES[a['theme']][0];zb={x['slug']:x for x in c['arts']};toc,body=with_toc(kiji.inside(a['u'],a['body'])+zentai.tail(c['id'],a['slug'],zb));bc=[('トップ','/'),(c['name'],f'/{c["id"]}/'),(a['title'],None)]
     rel=sorted((x for x in c['arts'] if x is not a),key=lambda x:x['theme']!=a['theme'])[:8 if c.get('weekly') else 4]
     fig=f'<figure>{a["fig"]}'+(f'<figcaption>{a["cap"]}</figcaption>' if a.get('cap') else '')+'</figure>' if a.get('fig') else ''
     old=f'<p class="old" data-end="{a["until"]}" hidden>この話題は終わっています。最新の情報は、下のリンク先で確かめてください。</p>' if a.get('until') else ''
     desc=a['lead'].rstrip('。')+f'。{a["when"]}。{c["name"]}の公式情報をもとに、することを短くまとめました。' if a.get('when') else a['lead']
-    P.append((a['u'],f'{a["title"]}｜{c["name"]}｜まちの今',desc,f'''<article class="t-{a["theme"]}"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{img(a["theme"],150)}<header class="ah"><p class="tags">{tag(a["theme"],True)}<a class="ct" href="/{c["id"]}/">{c["name"]}</a></p><h1>{a["title"]}</h1><p class="n"><time datetime="{a["date"]}">{jd(a["date"])}</time>に確認</p></header></div></div></div>
+    P.append((a['u'],f'{a["title"]}｜{c["name"]}｜まちの今',desc,f'''<article class="t-{a["theme"]}"><div class="head"><div class="w">{crumbs(bc)}<div class="in">{kiji.hero(a["u"])}<header class="ah"><p class="tags">{tag(a["theme"],True)}<a class="ct" href="/{c["id"]}/">{c["name"]}</a></p><h1>{a["title"]}</h1><p class="n"><time datetime="{a["date"]}">{jd(a["date"])}</time>に確認</p></header></div></div></div>
 <div class="w read"><div class="intro">{old}{"" if a.get("when") else f'<p class="ld">{a["lead"]}</p>'}<div class="sum"><p>この記事のポイント</p><ul>{"".join(f"<li>{x}</li>" for x in a["points"])}</ul></div>{fig}{zentai.head(c["id"],a["slug"],c["name"])}</div>{toc}<div class="main"><div class="body">{body}{KURABERU if a["slug"]=="kyuyo" and c["id"] in shigoto.D else ""}</div>
 <section class="src"><h2>もとの情報</h2><ul>{"".join(f'<li><a href="{u}">{t}</a></li>' for t,u in [*a["src"],*zentai.src(c["id"],a["slug"])])}</ul><p class="n">公表された資料と報道をもとに、AIが書いた記事です。変わることがあるので、手続きの前にリンク先を確かめてください。</p></section></div></div></article>
 <div class="w rel"><h2>{c["name"]}のほかの記事</h2><ul class="cards" data-max="4">{"".join(card(x,False) for x in rel)}</ul><p><a class="go" href="/{c["id"]}/">{c["name"]}の記事をすべて見る</a></p></div>''',a['date'],a['date'],bc))
@@ -111,6 +111,7 @@ zver=hashlib.md5((rd('seisan.js')+seisan.zclient()).encode()).hexdigest()[:8];wr
 for k,v in art.files().items():wr(f'/assets/art/{k}.svg',v)
 shver=hashlib.md5(chizu.shapes().encode()).hexdigest()[:8];cver=hashlib.md5((rd('chizu.js')+chizu.client()+shver).encode()).hexdigest()[:8];wr('/assets/chizu.js',rd('chizu.js').replace('__CVER__',cver).replace('__SHVER__',shver));wr('/assets/chizu.json',chizu.shapes());wr('/assets/chizu-v.json',chizu.client());wr('/assets/nihon.svg',rd('nihon.svg'));wr('/assets/mine.js',rd('mine.js'))
 os.makedirs(OUT+'/assets/photo')
+KU=ALL+[dict(u=f'/oudan/{a["slug"]}/') for a in oudan.ARTS];kiji.check(KU,shashin.S);kiji.write(OUT,KU)
 for i in shashin.S:
     for x in (i,i+'-s'):shutil.copy(f'{HERE}/assets/photo/{x}.webp',OUT+'/assets/photo/')
 wr('/assets/style.css',css);wr('/assets/pick.js',js.replace('__VER__',ver));wr('/assets/rank.js',rjs.replace('__VER__',ver));wr('/assets/ranking.json',rdata);wr('/assets/ga.js',rd('ga.tpl.js').replace('__HOST__',HOST).replace('__TOOLS__','["b"]'))
